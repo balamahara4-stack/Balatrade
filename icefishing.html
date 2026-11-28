@@ -1,0 +1,1220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ice Fishing - BALATRADE</title>
+
+<style>
+:root{
+  --bg:#07111e;
+  --panel:#102238;
+  --panel2:#152d45;
+  --text:#f4f8ff;
+  --muted:#9fb5ca;
+  --gold:#ffc94a;
+  --ice1:#dff7ff;
+  --ice2:#65bde8;
+  --blue:#1765c5;
+  --orange:#f07818;
+  --red:#d52b32;
+  --green:#19b879;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#163c5b 0,#07111e 55%,#030911 100%);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+}
+button{font:inherit;cursor:pointer}
+.app{
+  width:min(100%,540px);
+  margin:auto;
+  padding:12px 12px 28px;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+.brand{
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:#bfeeff;
+  text-shadow:0 0 14px #46bdf5;
+}
+.demo-tag{
+  font-size:10px;
+  padding:6px 9px;
+  border-radius:20px;
+  background:#553b14;
+  color:#ffdc82;
+  border:1px solid #a67a2a;
+}
+.balance-card{
+  background:linear-gradient(135deg,#173a58,#10253b);
+  border:1px solid #315674;
+  border-radius:15px;
+  padding:12px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+  box-shadow:0 8px 22px #0005;
+}
+.balance-label{font-size:12px;color:var(--muted)}
+.balance-value{font-size:25px;font-weight:900;color:#ffdc74;margin-top:4px}
+.reset-btn{
+  background:#244762;
+  border:1px solid #527895;
+  color:white;
+  padding:8px 11px;
+  border-radius:9px;
+  font-size:12px;
+}
+.game-panel{
+  background:linear-gradient(160deg,#10283f,#091827);
+  border:1px solid #294b68;
+  border-radius:18px;
+  padding:14px 10px 16px;
+  box-shadow:0 12px 28px #0006;
+}
+.status-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+  gap:10px;
+}
+.status{
+  color:#bdeaff;
+  font-size:13px;
+  font-weight:bold;
+}
+.timer{
+  border-radius:30px;
+  background:#183d58;
+  color:#fff;
+  padding:7px 12px;
+  font-weight:bold;
+  font-size:13px;
+  border:1px solid #4a7796;
+}
+.wheel-wrap{
+  width:min(88vw,390px);
+  aspect-ratio:1;
+  margin:8px auto 14px;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+.wheel-frame{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  padding:10px;
+  background:linear-gradient(145deg,#ffdf7a,#a56b19,#ffcf50,#68420e);
+  box-shadow:0 0 0 3px #593d17,0 0 25px #50c7ff55,0 12px 24px #0009;
+}
+.wheel{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  position:relative;
+  overflow:hidden;
+  border:4px solid #f5d27c;
+  background:#183d58;
+  transition:transform 5s cubic-bezier(.10,.72,.12,1);
+  box-shadow:inset 0 0 18px #0009;
+}
+.wheel-labels{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.wheel-label{
+  position:absolute;
+  width:34px;
+  height:34px;
+  margin:-17px 0 0 -17px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-size:20px;
+  text-shadow:0 2px 4px #000;
+  filter:drop-shadow(0 2px 2px #0008);
+}
+.wheel-label.ice-label{
+  color:#fff;
+  font-size:18px;
+  text-shadow:0 1px 4px #123;
+}
+.wheel-center{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  z-index:4;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle,#fff3b0,#e8a72e 60%,#74460b);
+  border:5px solid #fff0b5;
+  color:#472b08;
+  font-size:13px;
+  font-weight:1000;
+  text-align:center;
+  box-shadow:0 0 15px #0009;
+}
+.pointer{
+  position:absolute;
+  top:-3px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:8;
+  width:0;height:0;
+  border-left:17px solid transparent;
+  border-right:17px solid transparent;
+  border-top:30px solid #ffdf66;
+  filter:drop-shadow(0 3px 3px #000);
+}
+.wheel-caption{
+  text-align:center;
+  color:#a9c6db;
+  font-size:11px;
+  margin-top:4px;
+}
+.bet-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:16px 2px 9px;
+  font-weight:900;
+  font-size:15px;
+}
+.bet-title small{font-size:11px;color:#a8bfd2;font-weight:normal}
+.bet-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+.bet-card{
+  border:2px solid #36516a;
+  border-radius:13px;
+  background:#10253a;
+  padding:10px 9px;
+  min-height:94px;
+  transition:.15s;
+}
+.bet-card.selected{
+  border-color:#ffda65;
+  background:#263b3e;
+  box-shadow:0 0 13px #ffcf4b33;
+}
+.bet-head{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-weight:900;
+  font-size:13px;
+  margin-bottom:9px;
+}
+.bet-icon{font-size:23px}
+.bet-card.ice-left{background:linear-gradient(135deg,#17425e,#10283d)}
+.bet-card.ice-right{background:linear-gradient(135deg,#1d5277,#10283d)}
+.bet-card.red{background:linear-gradient(135deg,#64242c,#281b2b)}
+.bet-card.orange{background:linear-gradient(135deg,#693a19,#2b2630)}
+.bet-card.blue{background:linear-gradient(135deg,#163e79,#182b47)}
+.bet-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px;
+}
+.bet-controls button{
+  width:29px;height:27px;
+  border:1px solid #62829c;
+  border-radius:7px;
+  background:#244761;
+  color:white;
+  font-weight:bold;
+}
+.bet-amount{
+  flex:1;
+  text-align:center;
+  font-weight:900;
+  font-size:14px;
+  color:#ffe18a;
+}
+.chip-title{
+  margin:16px 2px 8px;
+  font-size:13px;
+  color:#b9d3e7;
+  font-weight:bold;
+}
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.chip{
+  border:2px solid #e7c36a;
+  border-radius:50%;
+  width:43px;height:43px;
+  background:radial-gradient(circle,#fff1b2,#e5a62e);
+  color:#4b3008;
+  font-size:12px;
+  font-weight:1000;
+  box-shadow:0 3px 5px #0007;
+}
+.chip.active{
+  outline:3px solid #66d5ff;
+  outline-offset:2px;
+}
+.action-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:14px;
+}
+.action-btn{
+  border:1px solid #52718b;
+  border-radius:10px;
+  padding:10px 5px;
+  background:#1b3b56;
+  color:white;
+  font-weight:bold;
+  font-size:12px;
+}
+.action-btn:disabled{opacity:.4;cursor:not-allowed}
+.spin-btn{
+  width:100%;
+  border:0;
+  border-radius:13px;
+  padding:15px;
+  margin-top:11px;
+  background:linear-gradient(180deg,#ffe58c,#e5a62b);
+  color:#422a08;
+  font-size:18px;
+  font-weight:1000;
+  box-shadow:0 5px 0 #8b5d12,0 8px 15px #0006;
+}
+.spin-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8b5d12}
+.spin-btn:disabled{opacity:.55}
+.total-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:13px;
+  background:#0a1b2b;
+  border:1px solid #29445c;
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:13px;
+}
+.total-value{color:#ffdc78;font-weight:900}
+.result-message{
+  text-align:center;
+  min-height:22px;
+  margin-top:12px;
+  color:#bcecff;
+  font-weight:bold;
+  font-size:13px;
+}
+.rules{
+  color:#91aabe;
+  font-size:11px;
+  line-height:1.6;
+  margin:14px 3px 0;
+}
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#000d;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.modal.show{display:flex}
+.modal-box{
+  width:min(100%,430px);
+  background:#10263a;
+  border:1px solid #5c8aaa;
+  border-radius:17px;
+  padding:14px;
+  text-align:center;
+  box-shadow:0 15px 50px #000b;
+}
+.modal-title{
+  font-size:20px;
+  font-weight:1000;
+  color:#ffe08a;
+  margin:3px 0 10px;
+}
+#prizeVideo{
+  width:100%;
+  max-height:55vh;
+  background:#000;
+  border-radius:11px;
+}
+.prize-text{
+  font-size:18px;
+  font-weight:900;
+  color:#aaf0c9;
+  margin:10px 0;
+}
+.close-btn{
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  background:#e8b43e;
+  color:#342107;
+  font-weight:1000;
+  margin-top:8px;
+}
+.notice{
+  font-size:11px;
+  color:#9bb4c7;
+  margin-top:8px;
+}
+@media(max-width:360px){
+  .wheel-wrap{width:84vw}
+  .bet-card{padding:8px 6px}
+  .bet-head{font-size:12px}
+  .wheel-label{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="brand">❄ ICE FISHING</div>
+    <div class="demo-tag">DEMO GAME</div>
+  </div>
+
+  <div class="balance-card">
+    <div>
+      <div class="balance-label">YOUR DEMO BALANCE</div>
+      <div class="balance-value">Rs. <span id="balance">1000</span></div>
+    </div>
+    <button class="reset-btn" id="resetBalance">Reset Balance</button>
+  </div>
+
+  <div class="game-panel">
+    <div class="status-row">
+      <div class="status" id="gameStatus">Place your bets</div>
+      <div class="timer">AUTO SPIN: <span id="timerNum">12</span>s</div>
+    </div>
+
+    <div class="wheel-wrap">
+      <div class="pointer"></div>
+      <div class="wheel-frame">
+        <div class="wheel" id="wheel">
+          <div class="wheel-labels" id="wheelLabels"></div>
+        </div>
+      </div>
+      <div class="wheel-center">ICE<br>FISHING</div>
+    </div>
+    <div class="wheel-caption">Wheel spins automatically every 12 seconds</div>
+
+    <div class="bet-title">
+      <span>🎯 PLACE YOUR BET</span>
+      <small>Minimum Rs.20</small>
+    </div>
+
+    <div class="bet-grid">
+
+      <div class="bet-card ice-left" data-bet="iceLeft">
+        <div class="bet-head"><span class="bet-icon">❄️</span> ICE LEFT 1:1</div>
+        <div class="bet-controls">
+          <button data-change="-1" data-key="iceLeft">−</button>
+          <div class="bet-amount" id="amount-iceLeft">Rs.0</div>
+          <button data-change="1" data-key="iceLeft">+</button>
+        </div>
+      </div>
+
+      <div class="bet-card ice-right" data-bet="iceRight">
+        <div class="bet-head"><span class="bet-icon">🧊</span> ICE RIGHT 1:1</div>
+        <div class="bet-controls">
+          <button data-change="-1" data-key="iceRight">−</button>
+          <div class="bet-amount" id="amount-iceRight">Rs.0</div>
+          <button data-change="1" data-key="iceRight">+</button>
+        </div>
+      </div>
+
+      <div class="bet-card red" data-bet="hugeReds">
+        <div class="bet-head"><span class="bet-icon">🐟</span> HUGE REDS</div>
+        <div class="bet-controls">
+          <button data-change="-1" data-key="hugeReds">−</button>
+          <div class="bet-amount" id="amount-hugeReds">Rs.0</div>
+          <button data-change="1" data-key="hugeReds">+</button>
+        </div>
+      </div>
+
+      <div class="bet-card orange" data-bet="bigOranges">
+        <div class="bet-head"><span class="bet-icon">🐠</span> BIG ORANGES</div>
+        <div class="bet-controls">
+          <button data-change="-1" data-key="bigOranges">−</button>
+          <div class="bet-amount" id="amount-bigOranges">Rs.0</div>
+          <button data-change="1" data-key="bigOranges">+</button>
+        </div>
+      </div>
+
+      <div class="bet-card blue" data-bet="lilBlues">
+        <div class="bet-head"><span class="bet-icon">🐟</span> LIL BLUES</div>
+        <div class="bet-controls">
+          <button data-change="-1" data-key="lilBlues">−</button>
+          <div class="bet-amount" id="amount-lilBlues">Rs.0</div>
+          <button data-change="1" data-key="lilBlues">+</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="chip-title">SELECT BET CHIP</div>
+    <div class="chips">
+      <button class="chip active" data-chip="20">20</button>
+      <button class="chip" data-chip="50">50</button>
+      <button class="chip" data-chip="100">100</button>
+      <button class="chip" data-chip="500">500</button>
+      <button class="chip" data-chip="1000">1K</button>
+    </div>
+
+    <div class="action-row">
+      <button class="action-btn" id="undoBtn">↩ Undo</button>
+      <button class="action-btn" id="doubleBtn">×2 Double</button>
+      <button class="action-btn" id="rebetBtn">🔁 Rebet</button>
+    </div>
+
+    <button class="spin-btn" id="spinBtn">🎡 SPIN NOW</button>
+
+    <div class="total-row">
+      <span>Total Bet Amount</span>
+      <span class="total-value">Rs. <span id="totalBet">0</span></span>
+    </div>
+
+    <div class="result-message" id="resultMessage">Choose your bet to play</div>
+
+    <div class="rules">
+      • Minimum bet per selection: Rs.20.<br>
+      • Auto Spin starts every 12 seconds.<br>
+      • Ice Left and Ice Right are separate betting selections.<br>
+      • Fish prize is paid only when you bet on the winning fish category.<br>
+      • Demo game only. Results are random and prizes are not guaranteed.
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="videoModal">
+  <div class="modal-box">
+    <div class="modal-title" id="videoTitle">🎉 YOU WIN!</div>
+    <video id="prizeVideo" playsinline muted autoplay controls></video>
+    <div class="prize-text" id="prizeText"></div>
+    <button class="close-btn" id="closeVideo">CONTINUE</button>
+    <div class="notice" id="videoNotice">Video plays automatically with sound muted.</div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* --------------------------------
+   GAME SETTINGS
+--------------------------------- */
+
+const START_BALANCE = 1000;
+const MIN_BET = 20;
+const AUTO_SPIN_SECONDS = 12;
+
+const fishVideos = {
+  hugeReds: [
+    {file:"hugereds50.mp4", prize:50},
+    {file:"hugereds20.mp4", prize:20},
+    {file:"hugereds130.mp4", prize:130}
+  ],
+  bigOranges: [
+    {file:"bigoranges24.mp4", prize:24},
+    {file:"bigoranges102.mp4", prize:102},
+    {file:"bigoranges22.mp4", prize:22},
+    {file:"bigoranges20.mp4", prize:20}
+  ],
+  lilBlues: [
+    {file:"lilblues126.mp4", prize:126},
+    {file:"lilblues40.mp4", prize:40}
+  ]
+};
+
+/*
+  Wheel has 36 segments.
+  ice and iceDark are the two different Ice colors.
+*/
+const segments = [
+  "hugeReds","ice","iceDark","lilBlues","ice","iceDark",
+  "ice","iceDark","bigOranges","ice","iceDark","ice",
+  "lilBlues","iceDark","ice","iceDark","ice","iceDark",
+  "bigOranges","ice","iceDark","lilBlues","ice","iceDark",
+  "ice","iceDark","bigOranges","ice","iceDark","lilBlues",
+  "ice","iceDark","ice","iceDark","ice","hugeReds"
+];
+
+const colors = {
+  ice:"#dff7ff",
+  iceDark:"#65bde8",
+  lilBlues:"#1765c5",
+  bigOranges:"#f07818",
+  hugeReds:"#d52b32"
+};
+
+const icons = {
+  ice:"❄️",
+  iceDark:"🧊",
+  lilBlues:"🐟",
+  bigOranges:"🐠",
+  hugeReds:"🐡"
+};
+
+const betKeys = [
+  "iceLeft",
+  "iceRight",
+  "hugeReds",
+  "bigOranges",
+  "lilBlues"
+];
+
+/* --------------------------------
+   GAME STATE
+--------------------------------- */
+
+let balance = loadBalance();
+let bets = emptyBets();
+let lastBets = emptyBets();
+let selectedChip = 20;
+let history = [];
+let spinning = false;
+let videoPending = false;
+let countdown = AUTO_SPIN_SECONDS;
+let currentRotation = 0;
+let lastResult = null;
+let currentPrize = 0;
+let currentVideoFile = "";
+
+/* --------------------------------
+   HTML ELEMENTS
+--------------------------------- */
+
+const $ = id => document.getElementById(id);
+
+const wheel = $("wheel");
+const wheelLabels = $("wheelLabels");
+const balanceText = $("balance");
+const totalBetText = $("totalBet");
+const timerText = $("timerNum");
+const statusText = $("gameStatus");
+const messageText = $("resultMessage");
+const spinBtn = $("spinBtn");
+const videoModal = $("videoModal");
+const prizeVideo = $("prizeVideo");
+
+/* --------------------------------
+   BALANCE STORAGE
+--------------------------------- */
+
+function loadBalance(){
+  const saved = localStorage.getItem("iceFishingDemoBalance");
+  if(saved === null) return START_BALANCE;
+
+  const value = Number(saved);
+  return Number.isFinite(value) && value >= 0 ? value : START_BALANCE;
+}
+
+function saveBalance(){
+  localStorage.setItem("iceFishingDemoBalance", String(balance));
+}
+
+function updateBalance(){
+  balanceText.textContent = formatMoney(balance);
+  saveBalance();
+}
+
+function formatMoney(value){
+  return Number(value).toLocaleString("en-IN",{
+    maximumFractionDigits:2
+  });
+}
+
+function emptyBets(){
+  return {
+    iceLeft:0,
+    iceRight:0,
+    hugeReds:0,
+    bigOranges:0,
+    lilBlues:0
+  };
+}
+
+function totalBets(source=bets){
+  return betKeys.reduce((sum,key)=>sum + source[key],0);
+}
+
+/* --------------------------------
+   BUILD WHEEL
+--------------------------------- */
+
+function buildWheel(){
+  const step = 360 / segments.length;
+
+  const gradientParts = segments.map((type,index)=>{
+    const start = index * step;
+    const end = (index + 1) * step;
+    return `${colors[type]} ${start}deg ${end}deg`;
+  });
+
+  wheel.style.background =
+    `conic-gradient(from 0deg,${gradientParts.join(",")})`;
+
+  wheelLabels.innerHTML = "";
+
+  segments.forEach((type,index)=>{
+    const angle = (index + 0.5) * step - 90;
+    const radius = 42;
+    const rad = angle * Math.PI / 180;
+
+    const x = 50 + Math.cos(rad) * radius;
+    const y = 50 + Math.sin(rad) * radius;
+
+    const label = document.createElement("div");
+    label.className =
+      "wheel-label " +
+      ((type === "ice" || type === "iceDark") ? "ice-label" : "");
+
+    label.textContent = icons[type];
+    label.style.left = x + "%";
+    label.style.top = y + "%";
+
+    wheelLabels.appendChild(label);
+  });
+}
+
+/* --------------------------------
+   BET DISPLAY
+--------------------------------- */
+
+function updateBetDisplay(){
+  betKeys.forEach(key=>{
+    $("amount-" + key).textContent =
+      "Rs." + formatMoney(bets[key]);
+
+    const card = document.querySelector(`[data-bet="${key}"]`);
+    if(card){
+      card.classList.toggle("selected",bets[key] > 0);
+    }
+  });
+
+  totalBetText.textContent = formatMoney(totalBets());
+  updateActionButtons();
+}
+
+function updateActionButtons(){
+  $("undoBtn").disabled = history.length === 0;
+  $("doubleBtn").disabled = totalBets() === 0;
+  $("rebetBtn").disabled = totalBets(lastBets) === 0;
+}
+
+/* --------------------------------
+   BET ACTIONS
+--------------------------------- */
+
+function addBet(key,amount){
+  if(spinning || videoPending) return;
+
+  if(!betKeys.includes(key)) return;
+
+  if(amount <= 0) return;
+
+  if(bets[key] === 0 && amount < MIN_BET){
+    messageText.textContent = "Minimum bet is Rs.20";
+    return;
+  }
+
+  if(totalBets() + amount > balance){
+    messageText.textContent = "Not enough balance!";
+    return;
+  }
+
+  history.push({...bets});
+  bets[key] += amount;
+
+  updateBetDisplay();
+  messageText.textContent = "Bet added: Rs." + formatMoney(amount);
+}
+
+function removeBet(key,amount){
+  if(spinning || videoPending) return;
+  if(!betKeys.includes(key)) return;
+
+  if(bets[key] <= 0) return;
+
+  history.push({...bets});
+  bets[key] = Math.max(0,bets[key] - amount);
+
+  updateBetDisplay();
+  messageText.textContent = "Bet updated";
+}
+
+document.querySelectorAll("[data-change]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const key = button.dataset.key;
+    const direction = Number(button.dataset.change);
+
+    if(direction > 0){
+      addBet(key,selectedChip);
+    }else{
+      removeBet(key,selectedChip);
+    }
+  });
+});
+
+document.querySelectorAll("[data-chip]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    selectedChip = Number(button.dataset.chip);
+
+    document.querySelectorAll("[data-chip]").forEach(chip=>{
+      chip.classList.toggle(
+        "active",
+        Number(chip.dataset.chip) === selectedChip
+      );
+    });
+  });
+});
+
+$("undoBtn").addEventListener("click",()=>{
+  if(spinning || videoPending || history.length === 0) return;
+
+  bets = {...history.pop()};
+  updateBetDisplay();
+  messageText.textContent = "Last bet undone";
+});
+
+$("doubleBtn").addEventListener("click",()=>{
+  if(spinning || videoPending) return;
+
+  const total = totalBets();
+
+  if(total <= 0) return;
+
+  if(total * 2 > balance){
+    messageText.textContent = "Not enough balance to double";
+    return;
+  }
+
+  history.push({...bets});
+
+  betKeys.forEach(key=>{
+    bets[key] *= 2;
+  });
+
+  updateBetDisplay();
+  messageText.textContent = "All bets doubled";
+});
+
+$("rebetBtn").addEventListener("click",()=>{
+  if(spinning || videoPending) return;
+
+  const previousTotal = totalBets(lastBets);
+
+  if(previousTotal <= 0) return;
+
+  if(previousTotal > balance){
+    messageText.textContent = "Not enough balance for Rebet";
+    return;
+  }
+
+  history.push({...bets});
+  bets = {...lastBets};
+
+  updateBetDisplay();
+  messageText.textContent = "Previous bets restored";
+});
+
+/* --------------------------------
+   SPIN LOGIC
+--------------------------------- */
+
+function spinWheel(){
+  if(spinning || videoPending) return;
+
+  const betTotal = totalBets();
+
+  if(betTotal > balance){
+    messageText.textContent = "Not enough balance";
+    return;
+  }
+
+  spinning = true;
+  countdown = AUTO_SPIN_SECONDS;
+
+  /*
+    Save the previous bet layout for Rebet.
+    Deduct all current bets at the start of the spin.
+  */
+  if(betTotal > 0){
+    lastBets = {...bets};
+    balance -= betTotal;
+    updateBalance();
+  }
+
+  bets = emptyBets();
+  history = [];
+  updateBetDisplay();
+
+  statusText.textContent = "Wheel is spinning...";
+  messageText.textContent = betTotal > 0
+    ? "Good luck! Your bet is Rs." + formatMoney(betTotal)
+    : "Free demo spin - no bet placed";
+
+  spinBtn.disabled = true;
+
+  const resultIndex = Math.floor(Math.random() * segments.length);
+  const step = 360 / segments.length;
+
+  /*
+    Align the selected segment center with the top pointer.
+  */
+  const targetAngle = -(resultIndex + 0.5) * step;
+  const extraTurns = 360 * (5 + Math.floor(Math.random() * 3));
+
+  currentRotation += extraTurns + targetAngle -
+    (currentRotation % 360);
+
+  wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+  const spinDuration = 5100;
+
+  setTimeout(()=>{
+    finishSpin(resultIndex);
+  },spinDuration);
+}
+
+function finishSpin(resultIndex){
+  const result = segments[resultIndex];
+
+  spinning = false;
+  lastResult = result;
+
+  statusText.textContent = "Result: " + resultName(result);
+
+  if(result === "ice" || result === "iceDark"){
+    finishIceResult();
+    return;
+  }
+
+  finishFishResult(result);
+}
+
+function resultName(result){
+  const names = {
+    ice:"ICE LEFT",
+    iceDark:"ICE RIGHT",
+    hugeReds:"HUGE REDS",
+    bigOranges:"BIG ORANGES",
+    lilBlues:"LIL BLUES"
+  };
+  return names[result] || result;
+}
+
+/* --------------------------------
+   ICE RESULT
+--------------------------------- */
+
+function finishIceResult(){
+  /*
+    Two Ice colors have separate bets:
+    ice segment = ICE LEFT
+    iceDark segment = ICE RIGHT
+
+    1:1 means the winning selection receives
+    its stake back plus an equal amount.
+  */
+
+  let winningBet = 0;
+  let losingBet = 0;
+
+  if(lastResult === "ice"){
+    winningBet = lastBets.iceLeft;
+    losingBet = lastBets.iceRight;
+  }else{
+    winningBet = lastBets.iceRight;
+    losingBet = lastBets.iceLeft;
+  }
+
+  const fishBetTotal =
+    lastBets.hugeReds +
+    lastBets.bigOranges +
+    lastBets.lilBlues;
+
+  const returnAmount = winningBet * 2;
+
+  if(returnAmount > 0){
+    balance += returnAmount;
+    updateBalance();
+
+    messageText.textContent =
+      "🎉 " + resultName(lastResult) +
+      " WIN! You receive Rs." + formatMoney(returnAmount);
+  }else{
+    messageText.textContent =
+      resultName(lastResult) +
+      " landed. No winning bet on this Ice.";
+  }
+
+  statusText.textContent = "Spin completed";
+  spinBtn.disabled = false;
+
+  countdown = AUTO_SPIN_SECONDS;
+}
+
+/* --------------------------------
+   FISH RESULT + VIDEO PRIZE
+--------------------------------- */
+
+function finishFishResult(result){
+  const selectedBet = lastBets[result] || 0;
+
+  if(selectedBet <= 0){
+    messageText.textContent =
+      resultName(result) + " landed. No bet on this fish.";
+
+    statusText.textContent = "Spin completed";
+    spinBtn.disabled = false;
+    countdown = AUTO_SPIN_SECONDS;
+    return;
+  }
+
+  const videoList = fishVideos[result];
+
+  if(!videoList || videoList.length === 0){
+    messageText.textContent = "No prize video configured.";
+    spinBtn.disabled = false;
+    countdown = AUTO_SPIN_SECONDS;
+    return;
+  }
+
+  const chosen =
+    videoList[Math.floor(Math.random() * videoList.length)];
+
+  currentPrize = chosen.prize;
+  currentVideoFile = chosen.file;
+
+  /*
+    The listed Fish Prize is the total return amount.
+    Example: a Rs.100 bet was already deducted.
+    If the selected prize is Rs.190, Rs.190 is credited.
+    Net gain in that example is Rs.90.
+  */
+  openResultVideo(result,chosen);
+}
+
+function openResultVideo(result,prizeData){
+  videoPending = true;
+  spinBtn.disabled = true;
+  statusText.textContent = "Fish prize video";
+
+  $("videoTitle").textContent =
+    "🎉 " + resultName(result) + " WIN!";
+
+  $("prizeText").textContent =
+    "Prize: Rs." + formatMoney(prizeData.prize);
+
+  $("videoNotice").textContent =
+    "Video is set to autoplay with sound muted.";
+
+  videoModal.classList.add("show");
+
+  prizeVideo.pause();
+  prizeVideo.removeAttribute("src");
+  prizeVideo.innerHTML = "";
+
+  prizeVideo.muted = true;
+  prizeVideo.autoplay = true;
+  prizeVideo.playsInline = true;
+  prizeVideo.setAttribute("muted","");
+  prizeVideo.setAttribute("autoplay","");
+  prizeVideo.setAttribute("playsinline","");
+
+  const source = document.createElement("source");
+  source.src = prizeData.file;
+  source.type = "video/mp4";
+
+  prizeVideo.appendChild(source);
+  prizeVideo.load();
+
+  /*
+    Try autoplay. Browser may block it,
+    so the user can press the video play button.
+  */
+  const playPromise = prizeVideo.play();
+
+  if(playPromise && typeof playPromise.catch === "function"){
+    playPromise.catch(()=>{
+      $("videoNotice").textContent =
+        "If video does not start, press the Play button.";
+    });
+  }
+
+  prizeVideo.onended = ()=>{
+    creditPrize();
+  };
+
+  prizeVideo.onerror = ()=>{
+    $("videoNotice").textContent =
+      "Video file not found. Press CONTINUE to receive the demo prize.";
+  };
+}
+
+function creditPrize(){
+  if(!videoPending) return;
+
+  balance += currentPrize;
+  updateBalance();
+
+  messageText.textContent =
+    "🎉 Prize credited: Rs." + formatMoney(currentPrize);
+
+  $("prizeText").textContent =
+    "Prize credited: Rs." + formatMoney(currentPrize);
+
+  $("videoNotice").textContent =
+    "Your demo prize has been added to your balance.";
+}
+
+/* --------------------------------
+   CLOSE VIDEO
+--------------------------------- */
+
+function closePrizeVideo(){
+  if(!videoPending) return;
+
+  /*
+    If the video has ended, the prize has already
+    been credited. If the file is missing or the
+    user closes early, this demo credits the prize
+    when Continue is pressed.
+  */
+  if(currentPrize > 0){
+    const alreadyCredited =
+      $("videoNotice").textContent.includes("added to your balance");
+
+    if(!alreadyCredited){
+      creditPrize();
+    }
+  }
+
+  prizeVideo.pause();
+  prizeVideo.removeAttribute("src");
+  prizeVideo.innerHTML = "";
+  prizeVideo.load();
+
+  videoModal.classList.remove("show");
+
+  videoPending = false;
+  currentPrize = 0;
+  currentVideoFile = "";
+
+  statusText.textContent = "Place your bets";
+  spinBtn.disabled = false;
+  countdown = AUTO_SPIN_SECONDS;
+}
+
+$("closeVideo").addEventListener("click",closePrizeVideo);
+
+/* --------------------------------
+   MANUAL SPIN BUTTON
+--------------------------------- */
+
+spinBtn.addEventListener("click",()=>{
+  if(spinning || videoPending) return;
+
+  spinWheel();
+});
+
+/* --------------------------------
+   AUTO SPIN TIMER
+--------------------------------- */
+
+setInterval(()=>{
+  if(spinning || videoPending){
+    return;
+  }
+
+  countdown--;
+
+  if(countdown <= 0){
+    countdown = AUTO_SPIN_SECONDS;
+    spinWheel();
+  }
+
+  timerText.textContent = countdown;
+},1000);
+
+/* --------------------------------
+   RESET DEMO BALANCE
+--------------------------------- */
+
+$("resetBalance").addEventListener("click",()=>{
+  if(spinning || videoPending){
+    messageText.textContent =
+      "Wait until the current spin is finished.";
+    return;
+  }
+
+  const confirmed = confirm(
+    "Reset demo balance to Rs." + START_BALANCE + "?"
+  );
+
+  if(!confirmed) return;
+
+  balance = START_BALANCE;
+  bets = emptyBets();
+  lastBets = emptyBets();
+  history = [];
+
+  updateBalance();
+  updateBetDisplay();
+
+  messageText.textContent = "Demo balance reset";
+});
+
+/* --------------------------------
+   INITIALIZE GAME
+--------------------------------- */
+
+function initializeGame(){
+  buildWheel();
+  updateBalance();
+  updateBetDisplay();
+
+  timerText.textContent = countdown;
+
+  statusText.textContent = "Place your bets";
+  messageText.textContent =
+    "Select your bet. Auto Spin starts in 12 seconds.";
+}
+
+initializeGame();
+
+</script>
+</body>
+</html>
