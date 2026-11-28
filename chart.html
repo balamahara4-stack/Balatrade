@@ -1,1 +1,606 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BALATRADE - Trading Chart</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<style>
+:root{
+ --bg:#0b0e14;
+ --card:#131722;
+ --border:#2a2e39;
+ --text:#d1d4dc;
+ --muted:#787b86;
+ --blue:#2962ff;
+ --green:#089981;
+ --red:#f23645;
+}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:'Plus Jakarta Sans',sans-serif;
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ padding-bottom:75px;
+}
+
+.hidden{display:none!important;}
+
+#loading{
+ position:fixed;
+ inset:0;
+ background:var(--bg);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ gap:15px;
+ z-index:9999;
+ color:white;
+}
+
+#loading i{
+ color:var(--blue);
+ font-size:35px;
+}
+
+header{
+ height:62px;
+ background:var(--card);
+ border-bottom:1px solid var(--border);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 15px;
+ position:sticky;
+ top:0;
+ z-index:100;
+}
+
+.logo{
+ font-size:22px;
+ font-weight:800;
+ color:white;
+}
+
+.logo span{color:#f23645;}
+
+.back{
+ color:white;
+ text-decoration:none;
+ background:#252b38;
+ padding:10px 14px;
+ border-radius:8px;
+ font-size:13px;
+}
+
+.container{
+ max-width:850px;
+ margin:auto;
+ padding:15px;
+}
+
+.page-title{
+ font-size:21px;
+ font-weight:800;
+ color:white;
+ margin:8px 0 15px;
+}
+
+.wallet{
+ background:linear-gradient(120deg,#123d77,#173e72,#09244a);
+ border-radius:13px;
+ padding:17px;
+ margin-bottom:16px;
+ border:1px solid #254e80;
+}
+
+.wallet-label{
+ color:#b9d4f7;
+ font-size:12px;
+}
+
+.wallet-amount{
+ font-size:27px;
+ color:white;
+ font-weight:800;
+ margin:8px 0;
+}
+
+.wallet-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-size:11px;
+ color:#b9d4f7;
+}
+
+.referral{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:14px;
+ margin-bottom:17px;
+}
+
+.referral h3{
+ font-size:14px;
+ color:white;
+ margin-bottom:10px;
+}
+
+.referral-row{
+ display:flex;
+ gap:7px;
+}
+
+.referral input{
+ flex:1;
+ min-width:0;
+ background:#0b0e14;
+ border:1px solid var(--border);
+ border-radius:7px;
+ padding:10px;
+ color:#ddd;
+ font-size:11px;
+}
+
+.referral button{
+ border:0;
+ background:var(--blue);
+ color:white;
+ padding:0 14px;
+ border-radius:7px;
+ font-weight:bold;
+}
+
+.market-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:18px 0 12px;
+}
+
+.market-heading h3{
+ color:white;
+ font-size:15px;
+}
+
+.market-heading span{
+ font-size:10px;
+ color:var(--muted);
+}
+
+.assets{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ padding-bottom:12px;
+}
+
+.asset{
+ flex-shrink:0;
+ background:var(--card);
+ color:var(--text);
+ border:1px solid var(--border);
+ padding:11px 16px;
+ border-radius:8px;
+ font-weight:700;
+ font-size:12px;
+}
+
+.asset.active{
+ background:var(--blue);
+ border-color:var(--blue);
+ color:white;
+}
+
+.chart-box{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:12px;
+ overflow:hidden;
+}
+
+.chart-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:14px;
+ border-bottom:1px solid var(--border);
+}
+
+.chart-header h3{
+ color:white;
+ font-size:14px;
+}
+
+.live-label{
+ color:#12c99f;
+ font-size:10px;
+}
+
+#tradingview_chart{
+ width:100%;
+ height:470px;
+}
+
+.chart-note{
+ padding:12px;
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.6;
+}
+
+.quick-links{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin-top:17px;
+}
+
+.quick-links a{
+ text-decoration:none;
+ color:white;
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:9px;
+ text-align:center;
+ padding:15px 5px;
+ font-size:11px;
+}
+
+.quick-links i{
+ display:block;
+ font-size:19px;
+ color:var(--blue);
+ margin-bottom:8px;
+}
+
+.footer{
+ text-align:center;
+ padding:25px 10px;
+ font-size:10px;
+ color:var(--muted);
+}
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ height:65px;
+ background:var(--card);
+ border-top:1px solid var(--border);
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ z-index:500;
+}
+
+.nav-link{
+ color:var(--muted);
+ text-decoration:none;
+ text-align:center;
+ flex:1;
+ font-size:10px;
+}
+
+.nav-link i{
+ display:block;
+ font-size:19px;
+ margin-bottom:4px;
+}
+
+.nav-link.active{color:var(--blue);}
+
+@media(max-width:400px){
+ #tradingview_chart{height:410px;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+ <i class="fa-solid fa-spinner fa-spin"></i>
+ <p>Loading BALATRADE...</p>
+</div>
+
+<header>
+ <div class="logo">BALA<span>TRADE</span></div>
+ <a href="index.html" class="back">
+  <i class="fa-solid fa-house"></i> Home
+ </a>
+</header>
+
+<main class="container">
+
+ <h2 class="page-title">
+  <i class="fa-solid fa-chart-line"></i>
+  Trading Chart
+ </h2>
+
+ <!-- WALLET -->
+ <section class="wallet">
+  <div class="wallet-label">REAL WALLET BALANCE</div>
+  <div class="wallet-amount" id="balance">रु. 0</div>
+  <div class="wallet-bottom">
+   <span>Account Balance</span>
+   <span><i class="fa-solid fa-shield-halved"></i> Firebase Account</span>
+  </div>
+ </section>
+
+ <!-- REFERRAL -->
+ <section class="referral">
+  <h3><i class="fa-solid fa-users"></i> Invite Friends</h3>
+  <div class="referral-row">
+   <input id="refLink" value="https://balatrade.netlify.app/" readonly>
+   <button onclick="copyReferral()">
+    <i class="fa-solid fa-copy"></i> Copy
+   </button>
+  </div>
+ </section>
+
+ <!-- MARKET SELECTOR -->
+ <div class="market-heading">
+  <h3>Market Assets</h3>
+  <span>TRADINGVIEW CHART</span>
+ </div>
+
+ <div class="assets">
+  <button class="asset active" data-symbol="BINANCE:BTCUSDT">BTC / USD</button>
+  <button class="asset" data-symbol="BINANCE:ETHUSDT">ETH / USD</button>
+  <button class="asset" data-symbol="OANDA:XAUUSD">GOLD</button>
+  <button class="asset" data-symbol="OANDA:EURUSD">EUR / USD</button>
+  <button class="asset" data-symbol="BINANCE:BNBUSDT">BNB / USD</button>
+ </div>
+
+ <!-- CHART -->
+ <section class="chart-box">
+
+  <div class="chart-header">
+   <h3 id="chartTitle">BTC / USD</h3>
+   <span class="live-label">
+    <i class="fa-solid fa-circle"></i> Market Chart
+   </span>
+  </div>
+
+  <div id="tradingview_chart"></div>
+
+  <div class="chart-note">
+   <i class="fa-solid fa-circle-info"></i>
+   Charts are provided by TradingView. Market data may be delayed.
+   This page displays market information and does not execute trades.
+  </div>
+
+ </section>
+
+ <!-- QUICK LINKS -->
+ <div class="quick-links">
+
+  <a href="demolive.html">
+   <i class="fa-solid fa-bolt"></i>
+   Trade
+  </a>
+
+  <a href="deposit.html">
+   <i class="fa-solid fa-wallet"></i>
+   Deposit
+  </a>
+
+  <a href="withdrawal.html">
+   <i class="fa-solid fa-money-bill-transfer"></i>
+   Withdraw
+  </a>
+
+ </div>
+
+ <div class="footer">
+  BALATRADE<br><br>
+  Market Chart Platform<br>
+  Created by Shatrudhan Mahara Chamar
+ </div>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+
+ <a href="index.html" class="nav-link">
+  <i class="fa-solid fa-house"></i>
+  Home
+ </a>
+
+ <a href="chart.html" class="nav-link active">
+  <i class="fa-solid fa-chart-line"></i>
+  Chart
+ </a>
+
+ <a href="demolive.html" class="nav-link">
+  <i class="fa-solid fa-bolt"></i>
+  Trade
+ </a>
+
+ <a href="deposit.html" class="nav-link">
+  <i class="fa-solid fa-wallet"></i>
+  Deposit
+ </a>
+
+ <a href="withdrawal.html" class="nav-link">
+  <i class="fa-solid fa-money-bill-transfer"></i>
+  Withdraw
+ </a>
+
+</nav>
+
+<script>
+/* FIREBASE CONFIG */
+
+const firebaseConfig = {
+ apiKey: "AIzaSyCxADbw9ZmSHzfoNdt2eJLqBjYFaj3xJ7w",
+ authDomain: "trading-ca98c.firebaseapp.com",
+ projectId: "trading-ca98c",
+ storageBucket: "trading-ca98c.firebasestorage.app",
+ messagingSenderId: "62562061669",
+ appId: "1:62062061669:web:0e6763b05e6ebb6aa3658c",
+ measurementId: "G-945BEYMN47"
+};
+
+if(!firebase.apps.length){
+ firebase.initializeApp(firebaseConfig);
+}
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+/* AUTHENTICATION CHECK */
+
+auth.onAuthStateChanged(async user => {
+
+ if(!user){
+  window.location.replace("index.html");
+  return;
+ }
+
+ try{
+
+  const wallet = await db.collection("wallets")
+   .doc(user.uid).get();
+
+  let balance = 0;
+
+  if(wallet.exists){
+   balance = Number(wallet.data().realBalance || 0);
+  }
+
+  document.getElementById("balance").innerText =
+   "रु. " + balance.toLocaleString("en-IN");
+
+ }catch(error){
+  console.error(error);
+  document.getElementById("balance").innerText = "रु. 0";
+ }
+
+ document.getElementById("loading").classList.add("hidden");
+
+});
+
+/* TRADINGVIEW CHART */
+
+let currentSymbol = "BINANCE:BTCUSDT";
+
+function loadChart(symbol){
+
+ currentSymbol = symbol;
+
+ const container = document.getElementById("tradingview_chart");
+ container.innerHTML = "";
+
+ const widget = document.createElement("script");
+
+ widget.src =
+ "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+
+ widget.async = true;
+
+ widget.innerHTML = JSON.stringify({
+
+  autosize:true,
+  symbol:symbol,
+  interval:"15",
+  timezone:"Asia/Kathmandu",
+  theme:"dark",
+  style:"1",
+  locale:"en",
+  allow_symbol_change:true,
+  calendar:false,
+  support_host:"https://www.tradingview.com"
+
+ });
+
+ container.appendChild(widget);
+
+ const titles = {
+  "BINANCE:BTCUSDT":"BTC / USD",
+  "BINANCE:ETHUSDT":"ETH / USD",
+  "OANDA:XAUUSD":"GOLD",
+  "OANDA:EURUSD":"EUR / USD",
+  "BINANCE:BNBUSDT":"BNB / USD"
+ };
+
+ document.getElementById("chartTitle").innerText =
+ titles[symbol] || symbol;
+
+}
+
+document.querySelectorAll(".asset").forEach(button=>{
+
+ button.addEventListener("click",()=>{
+
+  document.querySelectorAll(".asset").forEach(b=>
+   b.classList.remove("active")
+  );
+
+  button.classList.add("active");
+
+  loadChart(button.dataset.symbol);
+
+ });
+
+});
+
+/* REFERRAL COPY */
+
+function copyReferral(){
+
+ const link = "https://balatrade.netlify.app/";
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(link).then(()=>{
+   alert("Referral link copied!");
+  }).catch(()=>{
+   fallbackCopy(link);
+  });
+ }else{
+  fallbackCopy(link);
+ }
+
+}
+
+function fallbackCopy(text){
+
+ const input = document.createElement("textarea");
+ input.value = text;
+ document.body.appendChild(input);
+ input.select();
+ document.execCommand("copy");
+ input.remove();
+
+ alert("Referral link copied!");
+
+}
+
+/* FIRST CHART */
+
+loadChart("BINANCE:BTCUSDT");
+
+</script>
+
+</body>
+</html>
+
