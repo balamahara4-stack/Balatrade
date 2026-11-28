@@ -3,8 +3,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BALATRADE - Trading Chart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a35">
+<title>BALATRADE | Games</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,14 +16,16 @@
 
 <style>
 :root{
- --bg:#0b0e14;
- --card:#131722;
- --border:#2a2e39;
- --text:#d1d4dc;
- --muted:#787b86;
- --blue:#2962ff;
- --green:#089981;
- --red:#f23645;
+ --bg:#071426;
+ --panel:#10243e;
+ --panel2:#152e4d;
+ --blue:#247cff;
+ --green:#08c58a;
+ --red:#f04458;
+ --gold:#ffc64b;
+ --white:#fff;
+ --muted:#9bb0c9;
+ --border:#203b5c;
 }
 
 *{
@@ -34,113 +37,336 @@
 
 body{
  background:var(--bg);
- color:var(--text);
- padding-bottom:75px;
+ color:white;
+ padding-bottom:85px;
 }
 
-.hidden{display:none!important;}
+.hidden{display:none!important}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
 
 #loading{
  position:fixed;
  inset:0;
  background:var(--bg);
  display:flex;
+ flex-direction:column;
  justify-content:center;
  align-items:center;
- flex-direction:column;
- gap:15px;
  z-index:9999;
+ gap:15px;
+}
+
+#loading .brand{
+ font-size:30px;
+ font-weight:800;
  color:white;
 }
 
+#loading .brand span{color:var(--gold)}
+
 #loading i{
- color:var(--blue);
- font-size:35px;
+ color:var(--green);
+ font-size:28px;
 }
 
+/* HEADER */
+
 header{
- height:62px;
- background:var(--card);
- border-bottom:1px solid var(--border);
+ height:65px;
+ padding:0 15px;
  display:flex;
  align-items:center;
  justify-content:space-between;
- padding:0 15px;
+ background:#0c1d33;
+ border-bottom:1px solid var(--border);
  position:sticky;
  top:0;
  z-index:100;
 }
 
 .logo{
- font-size:22px;
+ font-size:24px;
  font-weight:800;
- color:white;
+ letter-spacing:-1px;
 }
 
-.logo span{color:#f23645;}
+.logo span{color:var(--gold)}
 
-.back{
- color:white;
- text-decoration:none;
- background:#252b38;
- padding:10px 14px;
- border-radius:8px;
- font-size:13px;
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:10px;
 }
+
+.icon-btn{
+ height:38px;
+ width:38px;
+ border-radius:10px;
+ border:1px solid var(--border);
+ background:var(--panel);
+ color:white;
+ display:grid;
+ place-items:center;
+}
+
+/* PAGE */
 
 .container{
  max-width:850px;
  margin:auto;
- padding:15px;
 }
 
-.page-title{
- font-size:21px;
- font-weight:800;
- color:white;
- margin:8px 0 15px;
-}
+/* WALLET */
 
 .wallet{
- background:linear-gradient(120deg,#123d77,#173e72,#09244a);
- border-radius:13px;
- padding:17px;
- margin-bottom:16px;
- border:1px solid #254e80;
+ margin:15px;
+ padding:20px;
+ border-radius:16px;
+ background:linear-gradient(120deg,#1452a0,#087c91);
+ border:1px solid #ffffff20;
+ box-shadow:0 8px 25px #0003;
 }
 
-.wallet-label{
- color:#b9d4f7;
+.wallet-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.wallet-top span{
+ color:#d9edff;
  font-size:12px;
+ font-weight:600;
 }
 
-.wallet-amount{
- font-size:27px;
- color:white;
+.wallet-icon{
+ width:39px;
+ height:39px;
+ display:grid;
+ place-items:center;
+ background:#ffffff20;
+ border-radius:12px;
+ font-size:19px;
+}
+
+.balance{
+ font-size:32px;
  font-weight:800;
- margin:8px 0;
+ margin:12px 0;
 }
 
 .wallet-bottom{
  display:flex;
  justify-content:space-between;
  align-items:center;
+ color:#d6eaff;
  font-size:11px;
- color:#b9d4f7;
 }
 
+.wallet-actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin-top:17px;
+}
+
+.wallet-actions a{
+ padding:12px;
+ text-align:center;
+ border-radius:9px;
+ font-size:12px;
+ font-weight:800;
+}
+
+.deposit{
+ background:white;
+ color:#1553a0;
+}
+
+.withdraw{
+ background:#ef4055;
+ color:white;
+}
+
+/* BANNER */
+
+.banner{
+ margin:15px;
+ padding:20px;
+ min-height:145px;
+ border-radius:15px;
+ background:linear-gradient(115deg,#192f72,#6a2b93,#bd315e);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ overflow:hidden;
+}
+
+.banner h1{
+ font-size:22px;
+ font-weight:800;
+ margin-bottom:8px;
+}
+
+.banner p{
+ color:#e6e8ff;
+ font-size:11px;
+ line-height:1.8;
+}
+
+.banner-icon{
+ font-size:70px;
+}
+
+/* NOTICE */
+
+.notice{
+ margin:15px;
+ padding:13px;
+ background:#152b48;
+ border:1px solid var(--border);
+ border-radius:10px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:11px;
+ color:#d6e5f8;
+}
+
+.notice i{
+ color:var(--gold);
+ font-size:19px;
+}
+
+/* SECTION */
+
+.section{
+ padding:12px 15px;
+}
+
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:14px;
+}
+
+.section-head h2{
+ font-size:17px;
+ font-weight:800;
+}
+
+.section-head span{
+ font-size:11px;
+ color:var(--muted);
+}
+
+/* GAME CARDS */
+
+.games{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+
+.game{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:13px;
+ overflow:hidden;
+ transition:.2s;
+}
+
+.game:active{transform:scale(.97)}
+
+.game-image{
+ height:135px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ position:relative;
+}
+
+.game-image .emoji{
+ font-size:70px;
+ filter:drop-shadow(0 5px 8px #0005);
+}
+
+.game-image small{
+ position:absolute;
+ bottom:0;
+ left:0;
+ width:100%;
+ padding:8px;
+ text-align:center;
+ background:#0005;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+
+.plane{background:linear-gradient(140deg,#064b8d,#16a4da)}
+.ice{background:linear-gradient(140deg,#4bafd4,#b6edff)}
+.frog{background:linear-gradient(140deg,#17652f,#90d54c)}
+.chicken{background:linear-gradient(140deg,#df741b,#ffbd42)}
+
+.game-info{
+ padding:12px;
+}
+
+.game-info h3{
+ font-size:14px;
+ font-weight:800;
+ margin-bottom:5px;
+}
+
+.game-info p{
+ font-size:10px;
+ color:var(--muted);
+ line-height:1.5;
+}
+
+.game-footer{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-top:12px;
+}
+
+.available{
+ color:var(--green);
+ font-size:10px;
+ font-weight:700;
+}
+
+.play{
+ background:var(--blue);
+ padding:7px 13px;
+ border-radius:6px;
+ font-size:10px;
+ font-weight:800;
+}
+
+/* REFERRAL */
+
 .referral{
- background:var(--card);
+ margin:15px;
+ padding:16px;
+ background:var(--panel);
  border:1px solid var(--border);
  border-radius:12px;
- padding:14px;
- margin-bottom:17px;
 }
 
 .referral h3{
- font-size:14px;
- color:white;
- margin-bottom:10px;
+ font-size:15px;
+ margin-bottom:8px;
+}
+
+.referral p{
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:12px;
 }
 
 .referral-row{
@@ -148,143 +374,46 @@ header{
  gap:7px;
 }
 
-.referral input{
- flex:1;
+.referral-row input{
  min-width:0;
- background:#0b0e14;
+ flex:1;
+ background:#071426;
  border:1px solid var(--border);
  border-radius:7px;
- padding:10px;
- color:#ddd;
- font-size:11px;
+ padding:11px;
+ color:white;
+ font-size:10px;
 }
 
-.referral button{
+.referral-row button{
+ background:var(--blue);
+ color:white;
  border:0;
- background:var(--blue);
- color:white;
- padding:0 14px;
+ padding:0 13px;
  border-radius:7px;
- font-weight:bold;
-}
-
-.market-heading{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin:18px 0 12px;
-}
-
-.market-heading h3{
- color:white;
- font-size:15px;
-}
-
-.market-heading span{
- font-size:10px;
- color:var(--muted);
-}
-
-.assets{
- display:flex;
- gap:8px;
- overflow-x:auto;
- padding-bottom:12px;
-}
-
-.asset{
- flex-shrink:0;
- background:var(--card);
- color:var(--text);
- border:1px solid var(--border);
- padding:11px 16px;
- border-radius:8px;
- font-weight:700;
- font-size:12px;
-}
-
-.asset.active{
- background:var(--blue);
- border-color:var(--blue);
- color:white;
-}
-
-.chart-box{
- background:var(--card);
- border:1px solid var(--border);
- border-radius:12px;
- overflow:hidden;
-}
-
-.chart-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:14px;
- border-bottom:1px solid var(--border);
-}
-
-.chart-header h3{
- color:white;
- font-size:14px;
-}
-
-.live-label{
- color:#12c99f;
- font-size:10px;
-}
-
-#tradingview_chart{
- width:100%;
- height:470px;
-}
-
-.chart-note{
- padding:12px;
  font-size:11px;
- color:var(--muted);
- line-height:1.6;
+ font-weight:800;
 }
 
-.quick-links{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
- margin-top:17px;
-}
-
-.quick-links a{
- text-decoration:none;
- color:white;
- background:var(--card);
- border:1px solid var(--border);
- border-radius:9px;
- text-align:center;
- padding:15px 5px;
- font-size:11px;
-}
-
-.quick-links i{
- display:block;
- font-size:19px;
- color:var(--blue);
- margin-bottom:8px;
-}
+/* FOOTER */
 
 .footer{
+ padding:22px 15px;
  text-align:center;
- padding:25px 10px;
  font-size:10px;
  color:var(--muted);
+ line-height:2;
 }
+
+/* BOTTOM NAV */
 
 .bottom-nav{
  position:fixed;
  bottom:0;
  left:0;
- width:100%;
- height:65px;
- background:var(--card);
+ right:0;
+ height:68px;
+ background:#0c1d33;
  border-top:1px solid var(--border);
  display:flex;
  justify-content:space-around;
@@ -292,24 +421,24 @@ header{
  z-index:500;
 }
 
-.nav-link{
- color:var(--muted);
- text-decoration:none;
- text-align:center;
+.nav-item{
  flex:1;
+ text-align:center;
+ color:var(--muted);
  font-size:10px;
 }
 
-.nav-link i{
+.nav-item i{
  display:block;
  font-size:19px;
- margin-bottom:4px;
+ margin-bottom:5px;
 }
 
-.nav-link.active{color:var(--blue);}
+.nav-item.active{color:var(--gold)}
 
-@media(max-width:400px){
- #tradingview_chart{height:410px;}
+@media(min-width:650px){
+ .games{grid-template-columns:repeat(4,1fr)}
+ .game-image{height:155px}
 }
 </style>
 </head>
@@ -317,131 +446,201 @@ header{
 <body>
 
 <div id="loading">
+ <div class="brand">BALA<span>TRADE</span></div>
  <i class="fa-solid fa-spinner fa-spin"></i>
- <p>Loading BALATRADE...</p>
+ <small>Loading account...</small>
 </div>
 
 <header>
  <div class="logo">BALA<span>TRADE</span></div>
- <a href="index.html" class="back">
-  <i class="fa-solid fa-house"></i> Home
- </a>
+
+ <div class="header-right">
+  <a href="deposit.html" class="icon-btn">
+   <i class="fa-solid fa-wallet"></i>
+  </a>
+
+  <button class="icon-btn" id="logout">
+   <i class="fa-solid fa-right-from-bracket"></i>
+  </button>
+ </div>
 </header>
 
 <main class="container">
 
- <h2 class="page-title">
-  <i class="fa-solid fa-chart-line"></i>
-  Trading Chart
- </h2>
+<!-- REAL BALANCE -->
 
- <!-- WALLET -->
- <section class="wallet">
-  <div class="wallet-label">REAL WALLET BALANCE</div>
-  <div class="wallet-amount" id="balance">रु. 0</div>
-  <div class="wallet-bottom">
-   <span>Account Balance</span>
-   <span><i class="fa-solid fa-shield-halved"></i> Firebase Account</span>
-  </div>
- </section>
+<section class="wallet">
 
- <!-- REFERRAL -->
- <section class="referral">
-  <h3><i class="fa-solid fa-users"></i> Invite Friends</h3>
-  <div class="referral-row">
-   <input id="refLink" value="https://balatrade.netlify.app/" readonly>
-   <button onclick="copyReferral()">
-    <i class="fa-solid fa-copy"></i> Copy
-   </button>
-  </div>
- </section>
-
- <!-- MARKET SELECTOR -->
- <div class="market-heading">
-  <h3>Market Assets</h3>
-  <span>TRADINGVIEW CHART</span>
- </div>
-
- <div class="assets">
-  <button class="asset active" data-symbol="BINANCE:BTCUSDT">BTC / USD</button>
-  <button class="asset" data-symbol="BINANCE:ETHUSDT">ETH / USD</button>
-  <button class="asset" data-symbol="OANDA:XAUUSD">GOLD</button>
-  <button class="asset" data-symbol="OANDA:EURUSD">EUR / USD</button>
-  <button class="asset" data-symbol="BINANCE:BNBUSDT">BNB / USD</button>
- </div>
-
- <!-- CHART -->
- <section class="chart-box">
-
-  <div class="chart-header">
-   <h3 id="chartTitle">BTC / USD</h3>
-   <span class="live-label">
-    <i class="fa-solid fa-circle"></i> Market Chart
-   </span>
-  </div>
-
-  <div id="tradingview_chart"></div>
-
-  <div class="chart-note">
-   <i class="fa-solid fa-circle-info"></i>
-   Charts are provided by TradingView. Market data may be delayed.
-   This page displays market information and does not execute trades.
-  </div>
-
- </section>
-
- <!-- QUICK LINKS -->
- <div class="quick-links">
-
-  <a href="demolive.html">
-   <i class="fa-solid fa-bolt"></i>
-   Trade
-  </a>
-
-  <a href="deposit.html">
+ <div class="wallet-top">
+  <span><i class="fa-solid fa-shield-halved"></i> REAL WALLET BALANCE</span>
+  <div class="wallet-icon">
    <i class="fa-solid fa-wallet"></i>
-   Deposit
+  </div>
+ </div>
+
+ <div class="balance">
+  रु. <span id="balance">0</span>
+ </div>
+
+ <div class="wallet-bottom">
+  <span>Account Balance</span>
+  <span><i class="fa-solid fa-circle-check"></i> Firebase Connected</span>
+ </div>
+
+ <div class="wallet-actions">
+  <a href="deposit.html" class="deposit">
+   <i class="fa-solid fa-plus"></i> DEPOSIT
   </a>
 
-  <a href="withdrawal.html">
-   <i class="fa-solid fa-money-bill-transfer"></i>
-   Withdraw
+  <a href="withdrawal.html" class="withdraw">
+   <i class="fa-solid fa-arrow-up"></i> WITHDRAW
+  </a>
+ </div>
+
+</section>
+
+<!-- BANNER -->
+
+<section class="banner">
+ <div>
+  <h1>WELCOME TO<br>BALATRADE</h1>
+  <p>Explore exciting games.<br>Choose your favorite and play!</p>
+ </div>
+ <div class="banner-icon">🎮</div>
+</section>
+
+<!-- NOTICE -->
+
+<div class="notice">
+ <i class="fa-solid fa-circle-info"></i>
+ <div>
+  Welcome to BALATRADE Gaming Platform.
+  <br>Choose a game below to get started.
+ </div>
+</div>
+
+<!-- GAMES -->
+
+<section class="section" id="games">
+
+ <div class="section-head">
+  <h2><i class="fa-solid fa-fire" style="color:#ffc64b"></i> Popular Games</h2>
+  <span>4 Games</span>
+ </div>
+
+ <div class="games">
+
+  <a href="planecrash.html" class="game">
+   <div class="game-image plane">
+    <span class="emoji">✈️</span>
+    <small>PLANE CRASH</small>
+   </div>
+   <div class="game-info">
+    <h3>Plane Crash</h3>
+    <p>Experience an exciting flying game.</p>
+    <div class="game-footer">
+     <span class="available">● Available</span>
+     <span class="play">PLAY ›</span>
+    </div>
+   </div>
+  </a>
+
+  <a href="icefishing.html" class="game">
+   <div class="game-image ice">
+    <span class="emoji">🐟</span>
+    <small>ICE FISHING</small>
+   </div>
+   <div class="game-info">
+    <h3>Ice Fishing</h3>
+    <p>Discover the frozen fishing adventure.</p>
+    <div class="game-footer">
+     <span class="available">● Available</span>
+     <span class="play">PLAY ›</span>
+    </div>
+   </div>
+  </a>
+
+  <a href="frog.html" class="game">
+   <div class="game-image frog">
+    <span class="emoji">🐸</span>
+    <small>FROG ROAD</small>
+   </div>
+   <div class="game-info">
+    <h3>Frog</h3>
+    <p>Jump across obstacles and enjoy the game.</p>
+    <div class="game-footer">
+     <span class="available">● Available</span>
+     <span class="play">PLAY ›</span>
+    </div>
+   </div>
+  </a>
+
+  <a href="chicken.html" class="game">
+   <div class="game-image chicken">
+    <span class="emoji">🐔</span>
+    <small>CHICKEN ROAD</small>
+   </div>
+   <div class="game-info">
+    <h3>Chicken</h3>
+    <p>Cross the road in this arcade adventure.</p>
+    <div class="game-footer">
+     <span class="available">● Available</span>
+     <span class="play">PLAY ›</span>
+    </div>
+   </div>
   </a>
 
  </div>
+</section>
 
- <div class="footer">
-  BALATRADE<br><br>
-  Market Chart Platform<br>
-  Created by Shatrudhan Mahara Chamar
+<!-- REFERRAL -->
+
+<section class="referral">
+ <h3><i class="fa-solid fa-users" style="color:#ffc64b"></i> Invite Friends</h3>
+ <p>Share your referral website link with friends.</p>
+
+ <div class="referral-row">
+  <input
+   id="referral"
+   value="https://balatrade.netlify.app/"
+   readonly
+  >
+  <button id="copy">
+   <i class="fa-solid fa-copy"></i> COPY
+  </button>
  </div>
+</section>
+
+<footer class="footer">
+ <strong style="color:white">BALATRADE</strong>
+ <br>Gaming Platform
+ <br>Created by Shatrudhan Mahara Chamar
+ <br>© BALATRADE. All rights reserved.
+ <br><br>Real wallet balance is displayed from your account.
+</footer>
 
 </main>
 
-<!-- BOTTOM NAVIGATION -->
+<!-- NAVIGATION -->
+
 <nav class="bottom-nav">
 
- <a href="index.html" class="nav-link">
+ <a href="index.html" class="nav-item">
   <i class="fa-solid fa-house"></i>
   Home
  </a>
 
- <a href="chart.html" class="nav-link active">
-  <i class="fa-solid fa-chart-line"></i>
-  Chart
+ <a href="chart.html" class="nav-item active">
+  <i class="fa-solid fa-gamepad"></i>
+  Games
  </a>
 
- <a href="demolive.html" class="nav-link">
-  <i class="fa-solid fa-bolt"></i>
-  Trade
- </a>
-
- <a href="deposit.html" class="nav-link">
+ <a href="deposit.html" class="nav-item">
   <i class="fa-solid fa-wallet"></i>
   Deposit
  </a>
 
- <a href="withdrawal.html" class="nav-link">
+ <a href="withdrawal.html" class="nav-item">
   <i class="fa-solid fa-money-bill-transfer"></i>
   Withdraw
  </a>
@@ -449,6 +648,7 @@ header{
 </nav>
 
 <script>
+
 /* FIREBASE CONFIG */
 
 const firebaseConfig = {
@@ -468,7 +668,10 @@ if(!firebase.apps.length){
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-/* AUTHENTICATION CHECK */
+const loading = document.getElementById("loading");
+const balanceElement = document.getElementById("balance");
+
+/* AUTH CHECK + REAL BALANCE */
 
 auth.onAuthStateChanged(async user => {
 
@@ -479,128 +682,89 @@ auth.onAuthStateChanged(async user => {
 
  try{
 
-  const wallet = await db.collection("wallets")
-   .doc(user.uid).get();
+  const walletRef = db.collection("wallets").doc(user.uid);
 
-  let balance = 0;
+  // Live balance updates from Firestore
+  walletRef.onSnapshot(snapshot=>{
 
-  if(wallet.exists){
-   balance = Number(wallet.data().realBalance || 0);
-  }
+   if(!snapshot.exists){
+    balanceElement.innerText = "0";
+    return;
+   }
 
-  document.getElementById("balance").innerText =
-   "रु. " + balance.toLocaleString("en-IN");
+   const data = snapshot.data();
+
+   const realBalance = Number(data.realBalance || 0);
+
+   balanceElement.innerText =
+    realBalance.toLocaleString("en-IN",{
+     minimumFractionDigits:0,
+     maximumFractionDigits:2
+    });
+
+  },error=>{
+   console.error("Wallet listener:",error);
+   alert("Unable to load wallet balance.");
+  });
+
+  loading.classList.add("hidden");
 
  }catch(error){
-  console.error(error);
-  document.getElementById("balance").innerText = "रु. 0";
- }
 
- document.getElementById("loading").classList.add("hidden");
+  console.error(error);
+  loading.classList.add("hidden");
+  alert("Account loading failed: "+error.message);
+
+ }
 
 });
 
-/* TRADINGVIEW CHART */
+/* LOGOUT */
 
-let currentSymbol = "BINANCE:BTCUSDT";
+document.getElementById("logout").addEventListener("click",async()=>{
 
-function loadChart(symbol){
+ if(confirm("Are you sure you want to logout?")){
 
- currentSymbol = symbol;
+  try{
+   await auth.signOut();
+   window.location.replace("index.html");
+  }catch(error){
+   alert(error.message);
+  }
 
- const container = document.getElementById("tradingview_chart");
- container.innerHTML = "";
-
- const widget = document.createElement("script");
-
- widget.src =
- "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
-
- widget.async = true;
-
- widget.innerHTML = JSON.stringify({
-
-  autosize:true,
-  symbol:symbol,
-  interval:"15",
-  timezone:"Asia/Kathmandu",
-  theme:"dark",
-  style:"1",
-  locale:"en",
-  allow_symbol_change:true,
-  calendar:false,
-  support_host:"https://www.tradingview.com"
-
- });
-
- container.appendChild(widget);
-
- const titles = {
-  "BINANCE:BTCUSDT":"BTC / USD",
-  "BINANCE:ETHUSDT":"ETH / USD",
-  "OANDA:XAUUSD":"GOLD",
-  "OANDA:EURUSD":"EUR / USD",
-  "BINANCE:BNBUSDT":"BNB / USD"
- };
-
- document.getElementById("chartTitle").innerText =
- titles[symbol] || symbol;
-
-}
-
-document.querySelectorAll(".asset").forEach(button=>{
-
- button.addEventListener("click",()=>{
-
-  document.querySelectorAll(".asset").forEach(b=>
-   b.classList.remove("active")
-  );
-
-  button.classList.add("active");
-
-  loadChart(button.dataset.symbol);
-
- });
+ }
 
 });
 
 /* REFERRAL COPY */
 
-function copyReferral(){
+document.getElementById("copy").addEventListener("click",async()=>{
 
  const link = "https://balatrade.netlify.app/";
 
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(link).then(()=>{
-   alert("Referral link copied!");
-  }).catch(()=>{
-   fallbackCopy(link);
-  });
- }else{
-  fallbackCopy(link);
+ try{
+
+  await navigator.clipboard.writeText(link);
+
+ }catch(error){
+
+  const input = document.getElementById("referral");
+  input.select();
+  document.execCommand("copy");
+
  }
 
-}
+ const button = document.getElementById("copy");
 
-function fallbackCopy(text){
+ button.innerHTML = '<i class="fa-solid fa-check"></i> COPIED';
 
- const input = document.createElement("textarea");
- input.value = text;
- document.body.appendChild(input);
- input.select();
- document.execCommand("copy");
- input.remove();
+ setTimeout(()=>{
+  button.innerHTML = '<i class="fa-solid fa-copy"></i> COPY';
+ },2000);
 
- alert("Referral link copied!");
-
-}
-
-/* FIRST CHART */
-
-loadChart("BINANCE:BTCUSDT");
+});
 
 </script>
 
 </body>
 </html>
-
