@@ -30,14 +30,16 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
 body{background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:12px}
 button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
 .hidden{display:none!important}
 
 #loading{
  position:fixed;inset:0;background:var(--bg);z-index:9999;
- display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:12px;padding:20px;text-align:center
 }
 #loading i{font-size:30px;color:var(--green)}
-#loading p{font-size:13px;color:var(--muted)}
+#loading p{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 
 header{
  height:55px;background:#0c2037;border-bottom:1px solid var(--border);
@@ -80,17 +82,19 @@ header{
  width:100%;height:100%;border-radius:50%;
  border:7px solid #d7eaff;
  background:conic-gradient(
- #f04458 0deg 45deg,
- #ff9d32 45deg 90deg,
- #318dff 90deg 135deg,
- #f04458 135deg 180deg,
- #ff9d32 180deg 225deg,
- #318dff 225deg 270deg,
- #f04458 270deg 315deg,
- #ff9d32 315deg 360deg
+ #f04458 0deg 36deg,
+ #ff9d32 36deg 72deg,
+ #318dff 72deg 108deg,
+ #f04458 108deg 144deg,
+ #ff9d32 144deg 180deg,
+ #318dff 180deg 216deg,
+ #f04458 216deg 252deg,
+ #ff9d32 252deg 288deg,
+ #20b8d2 288deg 324deg,
+ #17647c 324deg 360deg
  );
  box-shadow:0 0 0 4px #153b5d,0 7px 20px #0008;
- transition:transform 5s cubic-bezier(.12,.72,.12,1);
+ transition:transform 5.1s cubic-bezier(.12,.72,.12,1);
  position:relative;overflow:hidden
 }
 .wheel-label{
@@ -99,14 +103,16 @@ header{
  padding-left:15px;font-size:11px;font-weight:800;color:white;
  text-shadow:0 1px 3px #000
 }
-.wheel-label:nth-child(1){transform:rotate(22.5deg)}
-.wheel-label:nth-child(2){transform:rotate(67.5deg)}
-.wheel-label:nth-child(3){transform:rotate(112.5deg)}
-.wheel-label:nth-child(4){transform:rotate(157.5deg)}
-.wheel-label:nth-child(5){transform:rotate(202.5deg)}
-.wheel-label:nth-child(6){transform:rotate(247.5deg)}
-.wheel-label:nth-child(7){transform:rotate(292.5deg)}
-.wheel-label:nth-child(8){transform:rotate(337.5deg)}
+.wheel-label:nth-child(1){transform:rotate(18deg)}
+.wheel-label:nth-child(2){transform:rotate(54deg)}
+.wheel-label:nth-child(3){transform:rotate(90deg)}
+.wheel-label:nth-child(4){transform:rotate(126deg)}
+.wheel-label:nth-child(5){transform:rotate(162deg)}
+.wheel-label:nth-child(6){transform:rotate(198deg)}
+.wheel-label:nth-child(7){transform:rotate(234deg)}
+.wheel-label:nth-child(8){transform:rotate(270deg)}
+.wheel-label:nth-child(9){transform:rotate(306deg)}
+.wheel-label:nth-child(10){transform:rotate(342deg)}
 .wheel-center{
  position:absolute;width:65px;height:65px;border-radius:50%;
  background:#09213b;border:4px solid #e8f5ff;
@@ -142,7 +148,6 @@ header{
 }
 .bet-zone strong{display:block;font-size:15px;margin-top:4px}
 .bet-zone.selected{border:2px solid var(--gold);background:#3a351e}
-.bet-zone:disabled{opacity:.5}
 .bet-zone .zone-bet{font-size:9px;color:var(--green)}
 
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
@@ -161,7 +166,6 @@ header{
 .action-btn.primary{background:var(--blue)}
 .action-btn.green{background:#087d60}
 .action-btn.red{background:#8f2c3a}
-.action-btn:disabled{opacity:.4}
 
 .bet-summary{
  display:flex;justify-content:space-between;gap:8px;
@@ -181,8 +185,7 @@ header{
 .player-list{display:flex;flex-direction:column;gap:6px}
 .player{
  display:flex;align-items:center;gap:6px;
- background:#173451;border-radius:7px;padding:7px 5px;
- min-width:0
+ background:#173451;border-radius:7px;padding:7px 5px;min-width:0
 }
 .player-avatar{
  width:27px;height:27px;flex-shrink:0;border-radius:50%;
@@ -203,19 +206,15 @@ header{
 }
 .total-box strong{display:block;color:var(--gold);font-size:15px;margin-top:3px}
 
-.history{
- display:flex;gap:5px;flex-wrap:wrap;margin-top:8px
-}
+.history{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
 .history span{
  padding:5px 7px;border-radius:6px;background:#183b5a;
  font-size:9px;font-weight:800
 }
 
-/* WIN / LOSS POPUP */
 #result-overlay{
  position:fixed;inset:0;z-index:2000;display:none;
- align-items:center;justify-content:center;
- background:#0009;padding:20px
+ align-items:center;justify-content:center;background:#0009;padding:20px
 }
 #result-overlay.show{display:flex}
 .result-card{
@@ -290,7 +289,7 @@ header{
 
  <div class="top-info">
   <div>
-   <small>REAL WALLET BALANCE</small><br>
+   <small>WALLET BALANCE</small><br>
    <strong>रु. <span id="balance">0</span></strong>
   </div>
   <div style="text-align:right">
@@ -300,7 +299,6 @@ header{
  </div>
 
  <div class="game-layout">
-
   <section class="game-main">
 
    <div class="game-panel">
@@ -317,6 +315,8 @@ header{
       <span class="wheel-label">40x</span>
       <span class="wheel-label">130x</span>
       <span class="wheel-label">22x</span>
+      <span class="wheel-label">2x</span>
+      <span class="wheel-label">2x</span>
      </div>
      <div class="wheel-center">🐟</div>
     </div>
@@ -327,7 +327,7 @@ header{
 
     <div class="multiplier-grid">
      <div class="multiplier m-red">HUGE REDS<strong>50x · 20x · 130x</strong></div>
-     <div class="multiplier m-orange">BIG ORANGES<strong>24x · 102x · 22x · 20x</strong></div>
+     <div class="multiplier m-orange">BIG ORANGES<strong>24x · 102x · 22x</strong></div>
      <div class="multiplier m-blue">LIL BLUES<strong>126x · 40x</strong></div>
      <div class="multiplier m-ice">ICE LEFT<strong>2x</strong></div>
      <div class="multiplier m-ice">ICE RIGHT<strong>2x</strong></div>
@@ -347,7 +347,7 @@ header{
       🔴 HUGE REDS<strong>50x+</strong><span class="zone-bet"></span>
      </button>
      <button class="bet-zone" data-zone="orange">
-      🟠 BIG ORANGES<strong>20x+</strong><span class="zone-bet"></span>
+      🟠 BIG ORANGES<strong>22x+</strong><span class="zone-bet"></span>
      </button>
      <button class="bet-zone" data-zone="blue">
       🔵 LIL BLUES<strong>40x+</strong><span class="zone-bet"></span>
@@ -364,7 +364,7 @@ header{
     </div>
 
     <div class="chips">
-     <button class="chip active" data-amount="10">10</button>
+     <button class="chip active" data-amount="20">20</button>
      <button class="chip" data-amount="50">50</button>
      <button class="chip" data-amount="100">100</button>
      <button class="chip" data-amount="500">500</button>
@@ -383,7 +383,6 @@ header{
      <span>Bet: <strong>रु. <span id="current-bet">0</span></strong></span>
     </div>
    </div>
-
   </section>
 
   <aside class="players-panel">
@@ -401,14 +400,13 @@ header{
     <strong>रु. <span id="total-bets">0</span></strong>
    </div>
   </aside>
-
  </div>
 
  <div class="notice">
-  BALATRADE Ice Fishing. Game results in this browser prototype are simulated.
-  Do not use for real-money wagering without a secure server-authoritative game system.
+  BALATRADE Ice Fishing. This is a client-side prototype.
+  Do not use for real-money wagering. Real-money games require
+  server-authoritative results, wallet transactions and security controls.
  </div>
-
 </main>
 
 <div id="result-overlay">
@@ -450,27 +448,54 @@ let walletRef = null;
 let userName = "Player";
 let balance = 0;
 
-let selectedChip = 10;
+let selectedChip = 20;
 let selectedZone = null;
 let myBets = {};
 let undoStack = [];
 let lastBets = {};
-let roundNumber = 1;
+
+let roundNumber = 0;
 let roundId = "";
-let bettingOpen = true;
+let bettingOpen = false;
 let spinning = false;
 let wheelRotation = 0;
+
 let timerInterval = null;
 let playerUnsubscribe = null;
 let balanceUnsubscribe = null;
+let resultTimeout = null;
+let isProcessingBet = false;
+
+/* =====================================
+   BETTING ZONES
+===================================== */
 
 const zones = {
- huge:{label:"HUGE REDS",multipliers:[50,20,130]},
- orange:{label:"BIG ORANGES",multipliers:[24,102,22,20]},
- blue:{label:"LIL BLUES",multipliers:[126,40]},
- left:{label:"ICE LEFT",multipliers:[2]},
- right:{label:"ICE RIGHT",multipliers:[2]}
+ huge:{
+  label:"HUGE REDS",
+  multipliers:[50,20,130]
+ },
+ orange:{
+  label:"BIG ORANGES",
+  multipliers:[24,102,22]
+ },
+ blue:{
+  label:"LIL BLUES",
+  multipliers:[126,40]
+ },
+ left:{
+  label:"ICE LEFT",
+  multipliers:[2]
+ },
+ right:{
+  label:"ICE RIGHT",
+  multipliers:[2]
+ }
 };
+
+/* =====================================
+   WHEEL RESULTS
+===================================== */
 
 const wheelSegments = [
  {zone:"huge",multiplier:50},
@@ -480,8 +505,46 @@ const wheelSegments = [
  {zone:"orange",multiplier:102},
  {zone:"blue",multiplier:40},
  {zone:"huge",multiplier:130},
- {zone:"orange",multiplier:22}
+ {zone:"orange",multiplier:22},
+ {zone:"left",multiplier:2},
+ {zone:"right",multiplier:2}
 ];
+
+/* =====================================
+   HELPERS
+===================================== */
+
+function formatMoney(number){
+ return Number(number || 0).toLocaleString("en-IN",{
+  maximumFractionDigits:2
+ });
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[char]);
+}
+
+function getMyTotal(){
+ return Object.values(myBets).reduce((sum,value)=>{
+  return sum+Number(value || 0);
+ },0);
+}
+
+function setBetButtonsDisabled(disabled){
+ document.querySelectorAll(".bet-zone").forEach(button=>{
+  button.disabled = disabled;
+ });
+ $("place-bet").disabled = disabled;
+ $("undo").disabled = disabled;
+ $("double").disabled = disabled;
+ $("rebet").disabled = disabled;
+}
 
 /* =====================================
    AUTHENTICATION
@@ -504,6 +567,7 @@ auth.onAuthStateChanged(async user=>{
     realBalance:0,
     demoBalance:0,
     email:user.email || "",
+    uid:user.uid,
     createdAt:firebase.firestore.FieldValue.serverTimestamp()
    });
   }
@@ -520,8 +584,9 @@ auth.onAuthStateChanged(async user=>{
   userName = String(userName).slice(0,24);
 
   listenToWallet();
-  startRound();
+
   $("loading").classList.add("hidden");
+  startRound();
 
  }catch(error){
   console.error(error);
@@ -546,24 +611,22 @@ function listenToWallet(){
 
   $("balance").textContent = formatMoney(balance);
   $("header-balance").textContent = formatMoney(balance);
+
  },error=>{
   console.error("Wallet error:",error);
  });
 }
 
-function formatMoney(number){
- return Number(number || 0).toLocaleString("en-IN",{
-  maximumFractionDigits:2
- });
-}
-
 /* =====================================
-   ROUND AND AUTO SPIN
+   START ROUND
 ===================================== */
 
 function startRound(){
+ if(!currentUser) return;
+
  roundNumber++;
- roundId = "round_" + Math.floor(Date.now()/12000);
+ roundId = "round_"+Date.now()+"_"+roundNumber;
+
  bettingOpen = true;
  spinning = false;
 
@@ -571,10 +634,16 @@ function startRound(){
  undoStack = [];
  selectedZone = null;
 
- updateBetUI();
  $("round-display").textContent = roundNumber;
  $("spin-status").textContent = "BETTING OPEN";
+ $("selected-zone").textContent = "None";
 
+ document.querySelectorAll(".bet-zone").forEach(button=>{
+  button.classList.remove("selected");
+ });
+
+ setBetButtonsDisabled(false);
+ updateBetUI();
  listenToPlayers();
 
  let seconds = 12;
@@ -586,12 +655,16 @@ function startRound(){
   seconds--;
   $("timer").textContent = Math.max(seconds,0)+"s";
 
-  if(seconds <= 0){
+  if(seconds<=0){
    clearInterval(timerInterval);
    runSpin();
   }
  },1000);
 }
+
+/* =====================================
+   SPIN
+===================================== */
 
 async function runSpin(){
  if(spinning || !bettingOpen) return;
@@ -602,18 +675,16 @@ async function runSpin(){
  $("spin-status").textContent = "SPINNING...";
  $("timer").textContent = "WAIT";
 
- document.querySelectorAll(".bet-zone").forEach(btn=>{
-  if(btn.dataset.zone !== "clear") btn.disabled = true;
- });
- $("place-bet").disabled = true;
+ setBetButtonsDisabled(true);
 
  const resultIndex = Math.floor(Math.random()*wheelSegments.length);
  const result = wheelSegments[resultIndex];
 
  const segmentAngle = 360/wheelSegments.length;
- const targetAngle = 360 - (resultIndex*segmentAngle + segmentAngle/2);
+ const targetAngle =
+  360-(resultIndex*segmentAngle+segmentAngle/2);
 
- wheelRotation += 360*6 + targetAngle;
+ wheelRotation += 360*6+targetAngle;
  $("wheel").style.transform = "rotate("+wheelRotation+"deg)";
 
  setTimeout(async()=>{
@@ -625,21 +696,29 @@ async function runSpin(){
   await settleMyBets(result);
 
   setTimeout(()=>{
-   document.querySelectorAll(".bet-zone").forEach(btn=>btn.disabled=false);
-   $("place-bet").disabled=false;
+   if($("result-overlay").classList.contains("show")){
+    $("result-overlay").classList.remove("show");
+   }
    startRound();
   },2500);
 
  },5100);
 }
 
+/* =====================================
+   RESULT HISTORY
+===================================== */
+
 function addHistory(result){
  const history = $("history");
  const item = document.createElement("span");
+
  item.textContent = result.multiplier+"x";
+
  item.style.color =
   result.zone==="huge" ? "#ff6979" :
-  result.zone==="orange" ? "#ffbd68" : "#7dbbff";
+  result.zone==="orange" ? "#ffbd68" :
+  result.zone==="blue" ? "#7dbbff" : "#63e5ee";
 
  history.prepend(item);
 
@@ -649,11 +728,13 @@ function addHistory(result){
 }
 
 /* =====================================
-   PLACE BET
+   CHIP SELECTION
 ===================================== */
 
 document.querySelectorAll(".chip").forEach(button=>{
  button.addEventListener("click",()=>{
+  if(!bettingOpen || spinning) return;
+
   selectedChip = Number(button.dataset.amount);
 
   document.querySelectorAll(".chip").forEach(chip=>{
@@ -664,82 +745,98 @@ document.querySelectorAll(".chip").forEach(button=>{
  });
 });
 
+/* =====================================
+   ZONE SELECTION
+===================================== */
+
 document.querySelectorAll(".bet-zone").forEach(button=>{
  button.addEventListener("click",()=>{
+  if(!bettingOpen || spinning) return;
+
   const zone = button.dataset.zone;
 
   if(zone==="clear"){
    selectedZone = null;
+
    $("selected-zone").textContent = "None";
-   document.querySelectorAll(".bet-zone").forEach(b=>b.classList.remove("selected"));
+
+   document.querySelectorAll(".bet-zone").forEach(b=>{
+    b.classList.remove("selected");
+   });
+
    return;
   }
 
   selectedZone = zone;
 
-  document.querySelectorAll(".bet-zone").forEach(b=>b.classList.remove("selected"));
-  button.classList.add("selected");
+  document.querySelectorAll(".bet-zone").forEach(b=>{
+   b.classList.remove("selected");
+  });
 
+  button.classList.add("selected");
   $("selected-zone").textContent = zones[zone].label;
  });
 });
+
+/* =====================================
+   PLACE BET
+===================================== */
 
 $("place-bet").addEventListener("click",placeBet);
 
 async function placeBet(){
  if(!currentUser || !bettingOpen || spinning){
-  alert("Betting is closed. Please wait for next round.");
-  return;
+  alert("Betting is closed. Please wait for the next round.");
+  return false;
  }
 
- if(!selectedZone){
+ if(isProcessingBet) return false;
+
+ if(!selectedZone || !zones[selectedZone]){
   alert("Please select a betting option.");
-  return;
+  return false;
  }
 
- const amount = selectedChip;
+ const amount = Number(selectedChip);
 
- if(amount<=0){
-  alert("Invalid bet amount.");
-  return;
+ if(!Number.isFinite(amount) || amount<20){
+  alert("Minimum bet is रु. 20.");
+  return false;
  }
 
- const betTotal = Object.values(myBets).reduce((a,b)=>a+b,0);
+ const oldAmount = Number(myBets[selectedZone] || 0);
+ const newTotal = getMyTotal()+amount;
 
- if(balance < amount){
-  alert("Insufficient wallet balance.");
-  return;
- }
-
- const newBet = {
-  [selectedZone]:Number(myBets[selectedZone] || 0)+amount
- };
-
- const newTotal = betTotal+amount;
+ isProcessingBet = true;
+ $("place-bet").disabled = true;
 
  try{
   const betDocId = roundId+"_"+currentUser.uid;
+  const betRef = db.collection("iceFishingBets").doc(betDocId);
 
   await db.runTransaction(async transaction=>{
-   const snap = await transaction.get(walletRef);
+   const walletSnap = await transaction.get(walletRef);
+   const betSnap = await transaction.get(betRef);
 
-   if(!snap.exists) throw new Error("Wallet not found.");
-
-   const currentBalance = Number(snap.data().realBalance || 0);
-
-   if(currentBalance < amount){
-    throw new Error("Insufficient balance.");
+   if(!walletSnap.exists){
+    throw new Error("Wallet not found.");
    }
+
+   const currentBalance = Number(walletSnap.data().realBalance || 0);
+
+   if(currentBalance<amount){
+    throw new Error("Insufficient wallet balance.");
+   }
+
+   const existingData = betSnap.exists ? betSnap.data() : {};
+   const allBets = {...(existingData.bets || {})};
+
+   allBets[selectedZone] =
+    Number(allBets[selectedZone] || 0)+amount;
 
    transaction.update(walletRef,{
     realBalance:currentBalance-amount
    });
-
-   const betRef = db.collection("iceFishingBets").doc(betDocId);
-   const oldBetSnap = await transaction.get(betRef);
-
-   let allBets = oldBetSnap.exists ? (oldBetSnap.data().bets || {}) : {};
-   allBets[selectedZone] = Number(allBets[selectedZone] || 0)+amount;
 
    transaction.set(betRef,{
     uid:currentUser.uid,
@@ -752,46 +849,160 @@ async function placeBet(){
    },{merge:true});
   });
 
-  undoStack.push({...myBets});
-  myBets[selectedZone] = Number(myBets[selectedZone] || 0)+amount;
+  undoStack.push({
+   zone:selectedZone,
+   amount:amount
+  });
 
+  myBets[selectedZone] = oldAmount+amount;
   lastBets = {...myBets};
+
   updateBetUI();
+  return true;
 
  }catch(error){
   console.error(error);
   alert(error.message || "Bet failed.");
+  return false;
+
+ }finally{
+  isProcessingBet = false;
+  $("place-bet").disabled = !bettingOpen;
  }
 }
 
 /* =====================================
-   UNDO / DOUBLE / REBET
+   UNDO
 ===================================== */
 
-$("undo").addEventListener("click",async()=>{
+$("undo").addEventListener("click",undoBet);
+
+async function undoBet(){
+ if(!bettingOpen || spinning){
+  alert("Betting is closed.");
+  return;
+ }
+
  if(!undoStack.length){
   alert("Nothing to undo.");
   return;
  }
 
- alert("Undo requires a secure server-side refund operation. Please do not use a client-side refund for real wallet funds.");
-});
+ if(isProcessingBet) return;
 
-$("double").addEventListener("click",()=>{
+ const lastAction = undoStack[undoStack.length-1];
+
+ if(!lastAction) return;
+
+ isProcessingBet = true;
+
+ try{
+  const betDocId = roundId+"_"+currentUser.uid;
+  const betRef = db.collection("iceFishingBets").doc(betDocId);
+
+  await db.runTransaction(async transaction=>{
+   const walletSnap = await transaction.get(walletRef);
+   const betSnap = await transaction.get(betRef);
+
+   if(!walletSnap.exists || !betSnap.exists){
+    throw new Error("Wallet or bet record not found.");
+   }
+
+   const currentBalance = Number(walletSnap.data().realBalance || 0);
+   const data = betSnap.data();
+   const bets = {...(data.bets || {})};
+
+   const currentZoneAmount = Number(bets[lastAction.zone] || 0);
+
+   if(currentZoneAmount<lastAction.amount){
+    throw new Error("Undo amount mismatch.");
+   }
+
+   const newZoneAmount = currentZoneAmount-lastAction.amount;
+
+   if(newZoneAmount<=0){
+    delete bets[lastAction.zone];
+   }else{
+    bets[lastAction.zone] = newZoneAmount;
+   }
+
+   const newTotal = Object.values(bets).reduce((sum,value)=>{
+    return sum+Number(value || 0);
+   },0);
+
+   transaction.update(walletRef,{
+    realBalance:currentBalance+lastAction.amount
+   });
+
+   transaction.set(betRef,{
+    bets:bets,
+    totalBet:newTotal,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+   },{merge:true});
+  });
+
+  undoStack.pop();
+
+  myBets[lastAction.zone] =
+   Number(myBets[lastAction.zone] || 0)-lastAction.amount;
+
+  if(myBets[lastAction.zone]<=0){
+   delete myBets[lastAction.zone];
+  }
+
+  updateBetUI();
+
+ }catch(error){
+  console.error(error);
+  alert(error.message || "Undo failed.");
+
+ }finally{
+  isProcessingBet = false;
+ }
+}
+
+/* =====================================
+   DOUBLE
+===================================== */
+
+$("double").addEventListener("click",async()=>{
+ if(!bettingOpen || spinning){
+  alert("Betting is closed.");
+  return;
+ }
+
  if(!selectedZone){
   alert("Select a betting option first.");
   return;
  }
 
  const current = Number(myBets[selectedZone] || 0);
+
  if(current<=0){
   alert("Place a bet first.");
   return;
  }
 
  selectedChip = current;
- document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+
+ document.querySelectorAll(".chip").forEach(chip=>{
+  chip.classList.remove("active");
+ });
+
+ const matchingChip = document.querySelector(
+  '.chip[data-amount="'+selectedChip+'"]'
+ );
+
+ if(matchingChip){
+  matchingChip.classList.add("active");
+ }
+
+ await placeBet();
 });
+
+/* =====================================
+   REBET
+===================================== */
 
 $("rebet").addEventListener("click",async()=>{
  if(!Object.keys(lastBets).length){
@@ -799,7 +1010,7 @@ $("rebet").addEventListener("click",async()=>{
   return;
  }
 
- if(!bettingOpen){
+ if(!bettingOpen || spinning){
   alert("Wait for the next round.");
   return;
  }
@@ -807,18 +1018,33 @@ $("rebet").addEventListener("click",async()=>{
  const previous = {...lastBets};
 
  for(const [zone,amount] of Object.entries(previous)){
-  selectedZone = zone;
-  selectedChip = amount;
-  await placeBet();
   if(!bettingOpen) break;
+
+  selectedZone = zone;
+  $("selected-zone").textContent = zones[zone].label;
+
+  document.querySelectorAll(".bet-zone").forEach(button=>{
+   button.classList.toggle("selected",button.dataset.zone===zone);
+  });
+
+  selectedChip = Number(amount);
+
+  const success = await placeBet();
+
+  if(!success) break;
  }
 });
+
+/* =====================================
+   UPDATE BET UI
+===================================== */
 
 function updateBetUI(){
  let total = 0;
 
  document.querySelectorAll(".bet-zone").forEach(button=>{
   const zone = button.dataset.zone;
+
   if(!zones[zone]) return;
 
   const amount = Number(myBets[zone] || 0);
@@ -836,7 +1062,10 @@ function updateBetUI(){
 ===================================== */
 
 function listenToPlayers(){
- if(playerUnsubscribe) playerUnsubscribe();
+ if(playerUnsubscribe){
+  playerUnsubscribe();
+  playerUnsubscribe = null;
+ }
 
  $("player-list").innerHTML =
   '<div class="no-players">Waiting for bets...</div>';
@@ -847,6 +1076,7 @@ function listenToPlayers(){
    renderPlayers(snapshot);
   },error=>{
    console.error("Player list:",error);
+
    $("player-list").innerHTML =
     '<div class="no-players">Unable to load players</div>';
   });
@@ -868,7 +1098,7 @@ function renderPlayers(snapshot){
   total += amount;
   count++;
 
-  const isMe = data.uid === currentUser.uid;
+  const isMe = data.uid===currentUser.uid;
 
   const div = document.createElement("div");
   div.className = "player"+(isMe?" you":"");
@@ -904,22 +1134,21 @@ function renderPlayers(snapshot){
  });
 
  if(count===0){
-  list.innerHTML = '<div class="no-players">Waiting for bets...</div>';
+  list.innerHTML =
+   '<div class="no-players">Waiting for bets...</div>';
  }
 
  $("total-bets").textContent = formatMoney(total);
 }
 
 /* =====================================
-   SETTLE BETS AND SHOW PROFIT / LOSS
+   SETTLE BETS
 ===================================== */
 
 async function settleMyBets(result){
- const myTotal = Object.values(myBets).reduce((a,b)=>a+b,0);
+ const myTotal = getMyTotal();
 
- if(myTotal<=0){
-  return;
- }
+ if(myTotal<=0) return;
 
  const winningBet = Number(myBets[result.zone] || 0);
 
@@ -928,13 +1157,15 @@ async function settleMyBets(result){
   return;
  }
 
- const payout = winningBet * result.multiplier;
+ const payout = winningBet*result.multiplier;
 
  try{
   await db.runTransaction(async transaction=>{
    const snap = await transaction.get(walletRef);
 
-   if(!snap.exists) throw new Error("Wallet missing.");
+   if(!snap.exists){
+    throw new Error("Wallet missing.");
+   }
 
    const currentBalance = Number(snap.data().realBalance || 0);
 
@@ -944,6 +1175,7 @@ async function settleMyBets(result){
   });
 
   const profit = payout-myTotal;
+
   showResult(profit>0,profit,myTotal);
 
  }catch(error){
@@ -951,6 +1183,10 @@ async function settleMyBets(result){
   alert("Payout update failed: "+error.message);
  }
 }
+
+/* =====================================
+   PROFIT / LOSS POPUP
+===================================== */
 
 function showResult(won,profit,stake){
  const overlay = $("result-overlay");
@@ -976,13 +1212,20 @@ function showResult(won,profit,stake){
 
  overlay.classList.add("show");
 
- setTimeout(()=>{
+ if(resultTimeout) clearTimeout(resultTimeout);
+
+ resultTimeout = setTimeout(()=>{
   overlay.classList.remove("show");
  },4500);
 }
 
 $("result-close").addEventListener("click",()=>{
  $("result-overlay").classList.remove("show");
+
+ if(resultTimeout){
+  clearTimeout(resultTimeout);
+  resultTimeout = null;
+ }
 });
 
 /* =====================================
@@ -991,24 +1234,30 @@ $("result-close").addEventListener("click",()=>{
 
 $("logout").addEventListener("click",async()=>{
  if(confirm("Are you sure you want to logout?")){
-  await auth.signOut();
-  window.location.replace("index.html");
+  try{
+   if(timerInterval) clearInterval(timerInterval);
+
+   if(playerUnsubscribe) playerUnsubscribe();
+   if(balanceUnsubscribe) balanceUnsubscribe();
+
+   await auth.signOut();
+   window.location.replace("index.html");
+
+  }catch(error){
+   alert(error.message);
+  }
  }
 });
 
 /* =====================================
-   HTML ESCAPE
+   PAGE CLEANUP
 ===================================== */
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[char]);
-}
+window.addEventListener("beforeunload",()=>{
+ if(timerInterval) clearInterval(timerInterval);
+ if(playerUnsubscribe) playerUnsubscribe();
+ if(balanceUnsubscribe) balanceUnsubscribe();
+});
 </script>
 
 </body>
