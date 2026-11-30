@@ -61,6 +61,59 @@ main{max-width:600px;margin:auto;padding:12px}
   filter:drop-shadow(0 0 9px #ff3854);
   pointer-events:none;z-index:2;
 }
+
+.players-panel{
+  margin-top:14px;padding:15px;
+  background:#171e2a;border:1px solid #293448;
+  border-radius:16px;
+}
+.players-heading{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:12px;
+}
+.players-heading h3{font-size:15px;margin:0}
+.live-label{
+  color:#29df83;font-size:10px;font-weight:bold;
+  background:#123325;padding:5px 9px;border-radius:20px;
+}
+.players-summary{
+  display:flex;justify-content:space-between;
+  gap:8px;padding:10px;
+  background:#101725;border-radius:10px;
+  margin-bottom:10px;font-size:12px;
+}
+.players-summary span{color:#9eabc0}
+.players-summary strong{color:#29df83}
+.player-list{display:flex;flex-direction:column;gap:9px}
+.player-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;padding:9px 7px;
+  background:#111927;border:1px solid #263449;
+  border-radius:11px;
+}
+.player-left{
+  display:flex;align-items:center;gap:9px;min-width:0;
+}
+.player-avatar{
+  width:38px;height:38px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:23px;background:#26354c;border-radius:50%;
+}
+.player-info{min-width:0}
+.player-name{
+  font-size:12px;font-weight:bold;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.player-bet{
+  font-size:11px;color:#aab6c8;margin-top:4px;
+}
+.player-right{text-align:right;flex-shrink:0}
+.player-status{font-size:10px;font-weight:bold}
+.player-status.flying{color:#29df83}
+.player-status.cashed{color:#65aaff}
+.player-status.lost{color:#ff6376}
+.player-payout{font-size:11px;color:#dce5f4;margin-top:4px}
+
 .bet-panel{
   margin-top:14px;padding:16px;
   background:#171e2a;border:1px solid #293448;
@@ -152,6 +205,31 @@ main{max-width:600px;margin:auto;padding:12px}
     <div class="plane" id="plane">✈️</div>
   </section>
 
+  <!-- OTHER PLAYERS -->
+  <section class="players-panel">
+    <div class="players-heading">
+      <h3>OTHER PLAYERS</h3>
+      <span class="live-label">● LIVE</span>
+    </div>
+
+    <div class="players-summary">
+      <div>
+        <span>Total Bets</span><br>
+        <strong id="totalPlayers">0 Players</strong>
+      </div>
+      <div style="text-align:right">
+        <span>Total Coins</span><br>
+        <strong id="totalPlayerCoins">0 Coins</strong>
+      </div>
+    </div>
+
+    <div class="player-list" id="playerList">
+      <div style="text-align:center;color:#8996aa;font-size:12px;padding:15px">
+        Loading players...
+      </div>
+    </div>
+  </section>
+
   <div class="login-box" id="loginBox">
     Login आवश्यक छ।
     <a href="index.html">यहाँ क्लिक गरेर Login गर्नुहोस्</a>
@@ -203,10 +281,10 @@ main{max-width:600px;margin:auto;padding:12px}
   </section>
 
   <p class="notice">
-    COIN GAME ONLY. Coins are virtual game points.
-    They are separate from your Real Wallet and cannot be
-    deposited or withdrawn as money. Results are generated
-    on this device and are not suitable for real-money betting.
+    Other player names, avatars and betting activity are automatically
+    generated for display and do not represent real users or transactions.
+    Coins are virtual game points, separate from your Real Wallet.
+    They cannot be deposited or withdrawn as money.
   </p>
 
 </main>
@@ -217,7 +295,7 @@ main{max-width:600px;margin:auto;padding:12px}
 
 <script>
 // ======================================
-// FIREBASE CONFIG - SAME AS index.html
+// FIREBASE CONFIG
 // ======================================
 const firebaseConfig = {
   apiKey: "AIzaSyCxADbw9ZmSHzfoNdt2eJLqBjYFaj3xJ7w",
@@ -257,7 +335,6 @@ const messageEl = document.getElementById("message");
 let currentUser = null;
 let coinBalance = 0;
 let walletLoaded = false;
-let authChecked = false;
 
 let round = 0;
 let phase = "waiting";
@@ -278,7 +355,10 @@ let graphHeight = 0;
 let animationId = null;
 let roundTimer = null;
 
-const FLIGHT_DURATION = 12;
+let otherPlayers = [];
+let totalOtherCoins = 0;
+
+const FLIGHT_DURATION = 30;
 const WAIT_DURATION = 5000;
 
 // ======================================
@@ -311,9 +391,183 @@ function setAmount(value){
 }
 
 // ======================================
+// OTHER PLAYER DATA
+// Total between 4,000 and 12,000 Coins
+// ======================================
+const playerProfiles = [
+  {name:"Alex Morgan",avatar:"👨🏻"},
+  {name:"Emma Wilson",avatar:"👩🏻"},
+  {name:"David Smith",avatar:"🧑🏽"},
+  {name:"Sophia Brown",avatar:"👩🏼"},
+  {name:"Ryan Miller",avatar:"🧔🏻"},
+  {name:"Olivia Davis",avatar:"👩🏽"},
+  {name:"Daniel Taylor",avatar:"👨🏽"},
+  {name:"Mia Anderson",avatar:"👩🏻‍🦰"},
+  {name:"James Thomas",avatar:"👨🏼"},
+  {name:"Isabella White",avatar:"👩🏾"},
+  {name:"Noah Martin",avatar:"🧑🏻"},
+  {name:"Ava Garcia",avatar:"👩🏽‍🦱"}
+];
+
+function randomInt(min,max){
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function shuffleArray(array){
+  const copy = [...array];
+
+  for(let i=copy.length-1;i>0;i--){
+    const j = randomInt(0,i);
+    [copy[i],copy[j]] = [copy[j],copy[i]];
+  }
+
+  return copy;
+}
+
+function createOtherPlayers(){
+  const count = randomInt(5,9);
+  const targetTotal = randomInt(4000,12000);
+
+  const profiles = shuffleArray(playerProfiles).slice(0,count);
+
+  let remaining = targetTotal;
+
+  otherPlayers = profiles.map((profile,index)=>{
+    let amount;
+
+    if(index===count-1){
+      amount = remaining;
+    }else{
+      const minimum = 100;
+      const maximum = Math.max(
+        minimum,
+        remaining-(count-index-1)*100
+      );
+
+      amount = randomInt(
+        minimum,
+        Math.min(maximum,Math.floor(targetTotal/(count-index)*1.8))
+      );
+    }
+
+    remaining -= amount;
+
+    return {
+      id:index,
+      name:profile.name,
+      avatar:profile.avatar,
+      bet:amount,
+      status:"Flying",
+      cashoutAt:randomInt(120,450)/100,
+      payout:0
+    };
+  });
+
+  totalOtherCoins = otherPlayers.reduce(
+    (sum,player)=>sum+player.bet,0
+  );
+
+  renderOtherPlayers();
+}
+
+function renderOtherPlayers(){
+  const list = document.getElementById("playerList");
+
+  document.getElementById("totalPlayers").textContent =
+    otherPlayers.length+" Players";
+
+  document.getElementById("totalPlayerCoins").textContent =
+    money(totalOtherCoins)+" Coins";
+
+  list.innerHTML = "";
+
+  otherPlayers.forEach(player=>{
+    const row = document.createElement("div");
+    row.className = "player-row";
+
+    const left = document.createElement("div");
+    left.className = "player-left";
+
+    const avatar = document.createElement("div");
+    avatar.className = "player-avatar";
+    avatar.textContent = player.avatar;
+
+    const info = document.createElement("div");
+    info.className = "player-info";
+
+    const name = document.createElement("div");
+    name.className = "player-name";
+    name.textContent = player.name;
+
+    const bet = document.createElement("div");
+    bet.className = "player-bet";
+    bet.textContent = money(player.bet)+" Coins";
+
+    info.appendChild(name);
+    info.appendChild(bet);
+
+    left.appendChild(avatar);
+    left.appendChild(info);
+
+    const right = document.createElement("div");
+    right.className = "player-right";
+
+    const status = document.createElement("div");
+    status.className = "player-status flying";
+    status.textContent = player.status;
+
+    const payout = document.createElement("div");
+    payout.className = "player-payout";
+    payout.textContent = "—";
+
+    if(player.status==="Cashed Out"){
+      status.className = "player-status cashed";
+      payout.textContent = money(player.payout)+" Coins";
+    }else if(player.status==="Lost"){
+      status.className = "player-status lost";
+      payout.textContent = "0 Coins";
+    }
+
+    right.appendChild(status);
+    right.appendChild(payout);
+
+    row.appendChild(left);
+    row.appendChild(right);
+
+    list.appendChild(row);
+  });
+}
+
+function updateOtherPlayers(){
+  if(phase!=="running") return;
+
+  otherPlayers.forEach(player=>{
+    if(
+      player.status==="Flying" &&
+      currentMultiplier>=player.cashoutAt &&
+      player.cashoutAt<crashAt
+    ){
+      player.status="Cashed Out";
+      player.payout=player.bet*player.cashoutAt;
+    }
+  });
+
+  renderOtherPlayers();
+}
+
+function finishOtherPlayers(){
+  otherPlayers.forEach(player=>{
+    if(player.status==="Flying"){
+      player.status="Lost";
+      player.payout=0;
+    }
+  });
+
+  renderOtherPlayers();
+}
+
+// ======================================
 // CRASH POINT GENERATOR
-// Demo probability: most rounds crash early.
-// Rare rounds can reach high multipliers.
 // ======================================
 function generateCrashPoint(){
   const r = Math.random();
@@ -360,8 +614,10 @@ function resizeCanvas(){
 
   ctx.setTransform(dpr,0,0,dpr,0,0);
 
-  drawGraph(phase==="running" ?
-    Math.min(1,(performance.now()-roundStart)/1000/FLIGHT_DURATION) : 0
+  drawGraph(
+    phase==="running"
+      ? Math.min(1,(performance.now()-roundStart)/1000/FLIGHT_DURATION)
+      : 0
   );
 }
 
@@ -388,11 +644,9 @@ function drawGraph(progress){
 
   const p = Math.max(0,Math.min(1,progress));
 
-  // Plane position stays inside the graph.
   const x = left+usableW*p;
   const y = bottom-usableH*0.82*p;
 
-  // Moving grid background.
   const gridSpacing = 42;
   const gridOffset = (p*usableW*2)%gridSpacing;
 
@@ -415,7 +669,6 @@ function drawGraph(progress){
     ctx.stroke();
   }
 
-  // Graph area.
   ctx.beginPath();
   ctx.moveTo(left,bottom);
   ctx.lineTo(x,y);
@@ -429,7 +682,6 @@ function drawGraph(progress){
   ctx.fillStyle = gradient;
   ctx.fill();
 
-  // Flight line.
   ctx.beginPath();
   ctx.moveTo(left,bottom);
   ctx.lineTo(x,y);
@@ -442,7 +694,6 @@ function drawGraph(progress){
   ctx.stroke();
   ctx.shadowBlur = 0;
 
-  // Keep plane within safe graph boundaries.
   const planeX = Math.max(left,Math.min(right,x));
   const planeY = Math.max(top+18,Math.min(bottom-12,y-8));
 
@@ -452,8 +703,8 @@ function drawGraph(progress){
 
 // ======================================
 // LOAD COIN WALLET
-// Uses existing demoBalance field.
-// Does not touch realBalance.
+// Uses existing Firestore demoBalance field
+// Does not touch realBalance
 // ======================================
 async function loadWallet(user){
   walletLoaded = false;
@@ -721,8 +972,7 @@ function startRound(){
   crashAt = generateCrashPoint();
   currentMultiplier = 1;
 
-  // Do not clear hasBet here.
-  // A bet placed before takeoff remains active.
+  createOtherPlayers();
 
   document.getElementById("roundNumber").textContent = round;
   document.getElementById("currentX").textContent = "1.00x";
@@ -765,6 +1015,7 @@ function animateRound(){
   }
 
   drawGraph(progress);
+  updateOtherPlayers();
 
   if(currentMultiplier>=crashAt||progress>=1){
     crashRound();
@@ -784,6 +1035,8 @@ function crashRound(){
   phase = "crashed";
 
   cancelAnimationFrame(animationId);
+
+  finishOtherPlayers();
 
   statusEl.textContent = "PLANE CRASHED!";
   multiplierEl.style.color = "#ff405b";
@@ -894,8 +1147,6 @@ function waitForNextRound(){
 // AUTHENTICATION
 // ======================================
 auth.onAuthStateChanged(async user=>{
-  authChecked = true;
-
   if(!user){
     currentUser = null;
     walletLoaded = false;
