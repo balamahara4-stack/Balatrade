@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>BALATRADE - Plane Crash</title>
+<title>BALATRADE - Plane Crash Coin Game</title>
 
 <style>
 *{box-sizing:border-box}
@@ -19,7 +19,7 @@ header{
   position:sticky;top:0;z-index:5;
 }
 .logo{font-size:21px;font-weight:900;color:#ff405b}
-.balance{font-size:13px;color:#29df83;font-weight:bold}
+.balance{font-size:12px;color:#29df83;font-weight:bold}
 .home{color:#c5ccda;text-decoration:none;font-size:12px}
 main{max-width:600px;margin:auto;padding:12px}
 
@@ -46,13 +46,14 @@ main{max-width:600px;margin:auto;padding:12px}
   position:absolute;top:17px;left:0;width:100%;
   text-align:center;color:#b7c5d9;
   font-size:12px;letter-spacing:2px;
-  pointer-events:none;
+  pointer-events:none;z-index:3;
 }
 .multiplier{
   position:absolute;top:37%;left:0;width:100%;
-  text-align:center;font-size:48px;font-weight:900;
-  color:#fff;text-shadow:0 0 20px #168aff;
-  pointer-events:none;
+  text-align:center;font-size:clamp(35px,10vw,48px);
+  font-weight:900;color:#fff;
+  text-shadow:0 0 20px #168aff;
+  pointer-events:none;z-index:3;
 }
 .plane{
   position:absolute;font-size:29px;
@@ -134,7 +135,7 @@ main{max-width:600px;margin:auto;padding:12px}
 
 <header>
   <div class="logo">BALATRADE</div>
-  <div class="balance" id="balance">Loading...</div>
+  <div class="balance" id="balance">Loading Coins...</div>
   <a class="home" href="index.html">HOME</a>
 </header>
 
@@ -152,47 +153,49 @@ main{max-width:600px;margin:auto;padding:12px}
   </section>
 
   <div class="login-box" id="loginBox">
-    Login आवश्यक छ। <a href="index.html">यहाँ क्लिक गरेर Login गर्नुहोस्</a>
+    Login आवश्यक छ।
+    <a href="index.html">यहाँ क्लिक गरेर Login गर्नुहोस्</a>
   </div>
 
   <section class="bet-panel">
-    <div class="bet-title">PLACE YOUR BET</div>
+    <div class="bet-title">PLACE YOUR COIN BET</div>
 
     <div class="amount-row">
-      <button class="small-btn" id="minus">−</button>
+      <button class="small-btn" id="minus" type="button">−</button>
       <input id="amount" type="number" min="1" step="1" value="10">
-      <button class="small-btn" id="plus">+</button>
+      <button class="small-btn" id="plus" type="button">+</button>
     </div>
 
     <div class="quick">
-      <button data-value="10">10</button>
-      <button data-value="50">50</button>
-      <button data-value="100">100</button>
-      <button data-value="500">500</button>
+      <button type="button" data-value="10">10</button>
+      <button type="button" data-value="50">50</button>
+      <button type="button" data-value="100">100</button>
+      <button type="button" data-value="500">500</button>
     </div>
 
-    <button class="bet-button" id="betButton">
-      BET<br><small id="betText">10 NPR</small>
+    <button class="bet-button" id="betButton" type="button">
+      BET<br><small id="betText">10 Coins</small>
     </button>
 
     <div class="message" id="message">
-      Place your bet before the plane takes off.
+      Place your Coin bet before the plane takes off.
     </div>
   </section>
 
   <section class="details">
     <h3>ROUND DETAILS</h3>
+
     <div class="detail-row">
-      <span>Round</span><strong id="roundNumber">1</strong>
+      <span>Round</span><strong id="roundNumber">0</strong>
     </div>
     <div class="detail-row">
-      <span>Your bet</span><strong id="myBet">0 NPR</strong>
+      <span>Your bet</span><strong id="myBet">0 Coins</strong>
     </div>
     <div class="detail-row">
       <span>Current multiplier</span><strong id="currentX">1.00x</strong>
     </div>
     <div class="detail-row">
-      <span>Potential payout</span><strong id="payout">0 NPR</strong>
+      <span>Potential payout</span><strong id="payout">0 Coins</strong>
     </div>
     <div class="detail-row">
       <span>Result</span><strong id="result">Waiting</strong>
@@ -200,9 +203,10 @@ main{max-width:600px;margin:auto;padding:12px}
   </section>
 
   <p class="notice">
-    Demo game only. This game uses your Demo Wallet balance,
-    not your Real Wallet. The result is generated on this device
-    and is not suitable for real-money betting.
+    COIN GAME ONLY. Coins are virtual game points.
+    They are separate from your Real Wallet and cannot be
+    deposited or withdrawn as money. Results are generated
+    on this device and are not suitable for real-money betting.
   </p>
 
 </main>
@@ -225,7 +229,9 @@ const firebaseConfig = {
   measurementId: "G-945BEYMN47"
 };
 
-firebase.initializeApp(firebaseConfig);
+if(!firebase.apps.length){
+  firebase.initializeApp(firebaseConfig);
+}
 
 const auth = firebase.auth();
 const db = firebase.firestore();
@@ -249,8 +255,9 @@ const messageEl = document.getElementById("message");
 // GAME VARIABLES
 // ======================================
 let currentUser = null;
-let demoBalance = 0;
+let coinBalance = 0;
 let walletLoaded = false;
+let authChecked = false;
 
 let round = 0;
 let phase = "waiting";
@@ -259,11 +266,11 @@ let betAmount = 10;
 let hasBet = false;
 let hasCashedOut = false;
 let cashingOut = false;
+let placingBet = false;
 
 let currentMultiplier = 1;
-let crashAt = 0;
+let crashAt = 1.5;
 let roundStart = 0;
-let waitStart = 0;
 
 let history = [];
 let graphWidth = 0;
@@ -271,16 +278,14 @@ let graphHeight = 0;
 let animationId = null;
 let roundTimer = null;
 
-// Constant plane speed and steady multiplier growth.
 const FLIGHT_DURATION = 12;
-const MULTIPLIER_SPEED = 0.20;
 const WAIT_DURATION = 5000;
 
 // ======================================
-// GENERAL HELPERS
+// HELPERS
 // ======================================
 function money(value){
-  return Number(value || 0).toLocaleString("en-IN", {
+  return Number(value || 0).toLocaleString("en-IN",{
     minimumFractionDigits:2,
     maximumFractionDigits:2
   });
@@ -295,14 +300,49 @@ function showMessage(text){
 }
 
 function updateBalance(){
-  balanceEl.textContent = "Demo: NPR " + money(demoBalance);
+  balanceEl.textContent = "Coins: " + money(coinBalance);
 }
 
 function setAmount(value){
-  const n = Math.max(1, Math.floor(Number(value) || 1));
+  const n = Math.max(1,Math.floor(Number(value)||1));
   betAmount = n;
   amountInput.value = n;
   updateButton();
+}
+
+// ======================================
+// CRASH POINT GENERATOR
+// Demo probability: most rounds crash early.
+// Rare rounds can reach high multipliers.
+// ======================================
+function generateCrashPoint(){
+  const r = Math.random();
+
+  if(r < 0.70){
+    return 1.00 + Math.random()*0.80;
+  }
+
+  if(r < 0.90){
+    return 1.80 + Math.random()*1.70;
+  }
+
+  if(r < 0.98){
+    return 3.50 + Math.random()*6.50;
+  }
+
+  return 10 + Math.random()*90;
+}
+
+// ======================================
+// MULTIPLIER: 1x TO 100x
+// ======================================
+function getMultiplier(elapsed){
+  const progress = Math.max(
+    0,
+    Math.min(1,elapsed/FLIGHT_DURATION)
+  );
+
+  return Math.pow(100,progress);
 }
 
 // ======================================
@@ -310,64 +350,72 @@ function setAmount(value){
 // ======================================
 function resizeCanvas(){
   const rect = game.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio||1,2);
 
   graphWidth = rect.width;
   graphHeight = rect.height;
 
-  canvas.width = Math.round(rect.width * dpr);
-  canvas.height = Math.round(rect.height * dpr);
+  canvas.width = Math.round(rect.width*dpr);
+  canvas.height = Math.round(rect.height*dpr);
 
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  drawGraph(0);
+
+  drawGraph(phase==="running" ?
+    Math.min(1,(performance.now()-roundStart)/1000/FLIGHT_DURATION) : 0
+  );
 }
-window.addEventListener("resize", resizeCanvas);
+
+window.addEventListener("resize",resizeCanvas);
 
 // ======================================
-// GRAPH AND PLANE POSITION
+// GRAPH + MOVING BACKGROUND
 // ======================================
 function drawGraph(progress){
   const w = graphWidth;
   const h = graphHeight;
+
   if(!w || !h) return;
 
   ctx.clearRect(0,0,w,h);
 
-  const left = 24;
-  const right = w - 25;
-  const top = 54;
-  const bottom = h - 28;
+  const left = 28;
+  const right = w-30;
+  const top = 58;
+  const bottom = h-28;
 
-  const usableW = right - left;
-  const usableH = bottom - top;
+  const usableW = right-left;
+  const usableH = bottom-top;
 
   const p = Math.max(0,Math.min(1,progress));
 
-  // The plane never leaves the graph.
-  const x = left + usableW * p;
-  const y = bottom - usableH * (0.86 * p);
+  // Plane position stays inside the graph.
+  const x = left+usableW*p;
+  const y = bottom-usableH*0.82*p;
 
-  // Grid
-  ctx.strokeStyle = "rgba(130,160,200,.12)";
+  // Moving grid background.
+  const gridSpacing = 42;
+  const gridOffset = (p*usableW*2)%gridSpacing;
+
+  ctx.strokeStyle = "rgba(130,160,200,.15)";
   ctx.lineWidth = 1;
 
-  for(let i=1;i<=4;i++){
-    const gy = top + (usableH/5)*i;
+  for(let gx=-gridSpacing;gx<w+gridSpacing;gx+=gridSpacing){
+    const movingX = gx-gridOffset;
+
+    ctx.beginPath();
+    ctx.moveTo(movingX,top);
+    ctx.lineTo(movingX,bottom);
+    ctx.stroke();
+  }
+
+  for(let gy=top;gy<=bottom;gy+=gridSpacing){
     ctx.beginPath();
     ctx.moveTo(left,gy);
     ctx.lineTo(right,gy);
     ctx.stroke();
   }
 
-  for(let i=1;i<=5;i++){
-    const gx = left + (usableW/6)*i;
-    ctx.beginPath();
-    ctx.moveTo(gx,top);
-    ctx.lineTo(gx,bottom);
-    ctx.stroke();
-  }
-
-  // Area under curve
+  // Graph area.
   ctx.beginPath();
   ctx.moveTo(left,bottom);
   ctx.lineTo(x,y);
@@ -377,13 +425,15 @@ function drawGraph(progress){
   const gradient = ctx.createLinearGradient(0,top,0,bottom);
   gradient.addColorStop(0,"rgba(255,55,90,.38)");
   gradient.addColorStop(1,"rgba(255,55,90,.02)");
+
   ctx.fillStyle = gradient;
   ctx.fill();
 
-  // Straight smooth curve
+  // Flight line.
   ctx.beginPath();
   ctx.moveTo(left,bottom);
   ctx.lineTo(x,y);
+
   ctx.strokeStyle = "#ff365b";
   ctx.lineWidth = 3.5;
   ctx.lineCap = "round";
@@ -392,44 +442,43 @@ function drawGraph(progress){
   ctx.stroke();
   ctx.shadowBlur = 0;
 
-  // Plane inside canvas with safe padding
+  // Keep plane within safe graph boundaries.
   const planeX = Math.max(left,Math.min(right,x));
-  const planeY = Math.max(top+15,Math.min(bottom-12,y-8));
+  const planeY = Math.max(top+18,Math.min(bottom-12,y-8));
 
-  plane.style.left = planeX + "px";
-  plane.style.top = planeY + "px";
+  plane.style.left = planeX+"px";
+  plane.style.top = planeY+"px";
 }
 
 // ======================================
-// MULTIPLIER
-// ======================================
-function getMultiplier(elapsed){
-  return 1 + elapsed * MULTIPLIER_SPEED;
-}
-
-// ======================================
-// WALLET
+// LOAD COIN WALLET
+// Uses existing demoBalance field.
+// Does not touch realBalance.
 // ======================================
 async function loadWallet(user){
+  walletLoaded = false;
+
   try{
-    const ref = db.collection("wallets").doc(user.uid);
-    const snap = await ref.get();
+    const walletRef = db.collection("wallets").doc(user.uid);
+    const snap = await walletRef.get();
 
     if(!snap.exists){
-      await ref.set({
+      await walletRef.set({
         realBalance:0,
         demoBalance:10000,
-        email:user.email || "",
+        email:user.email||"",
         createdAt:firebase.firestore.FieldValue.serverTimestamp()
       });
-      demoBalance = 10000;
+
+      coinBalance = 10000;
     }else{
       const data = snap.data();
-      if(data.demoBalance === undefined){
-        await ref.update({demoBalance:10000});
-        demoBalance = 10000;
+
+      if(data.demoBalance===undefined){
+        await walletRef.update({demoBalance:10000});
+        coinBalance = 10000;
       }else{
-        demoBalance = Number(data.demoBalance || 0);
+        coinBalance = Number(data.demoBalance||0);
       }
     }
 
@@ -438,19 +487,21 @@ async function loadWallet(user){
     updateButton();
 
   }catch(error){
-    console.error("Wallet error:",error);
-    showMessage("Wallet load failed. Check your connection.");
+    console.error("Coin wallet error:",error);
+    showMessage("Coin wallet load failed. Check your connection.");
   }
 }
 
 // ======================================
-// BET AMOUNT CONTROLS
+// AMOUNT CONTROLS
 // ======================================
 amountInput.addEventListener("input",()=>{
   const value = Math.floor(Number(amountInput.value));
-  if(Number.isFinite(value) && value >= 1){
+
+  if(Number.isFinite(value)&&value>=1){
     betAmount = value;
   }
+
   updateButton();
 });
 
@@ -467,7 +518,7 @@ document.querySelectorAll(".quick button").forEach(btn=>{
 });
 
 // ======================================
-// PLACE BET - DEMO WALLET ONLY
+// PLACE COIN BET
 // ======================================
 async function placeBet(){
   if(!currentUser){
@@ -476,33 +527,34 @@ async function placeBet(){
   }
 
   if(!walletLoaded){
-    showMessage("Wallet is still loading.");
+    showMessage("Coin wallet is still loading.");
     return;
   }
 
-  if(phase !== "waiting"){
+  if(phase!=="waiting"){
     showMessage("Wait for the next round.");
     return;
   }
 
-  if(hasBet){
+  if(hasBet||placingBet){
     showMessage("You already placed a bet.");
     return;
   }
 
   const amount = Math.floor(Number(amountInput.value));
 
-  if(!Number.isFinite(amount) || amount < 1){
-    showMessage("Enter a valid amount.");
+  if(!Number.isFinite(amount)||amount<1){
+    showMessage("Enter a valid Coin amount.");
     return;
   }
 
-  if(amount > demoBalance){
-    showMessage("Insufficient Demo Wallet balance.");
+  if(amount>coinBalance){
+    showMessage("Not enough Coins.");
     return;
   }
 
-  betButton.disabled = true;
+  placingBet = true;
+  updateButton();
 
   try{
     const walletRef = db.collection("wallets").doc(currentUser.uid);
@@ -510,12 +562,14 @@ async function placeBet(){
     await db.runTransaction(async transaction=>{
       const snap = await transaction.get(walletRef);
 
-      if(!snap.exists) throw new Error("Wallet not found.");
+      if(!snap.exists){
+        throw new Error("Coin wallet not found.");
+      }
 
-      const balance = Number(snap.data().demoBalance || 0);
+      const balance = Number(snap.data().demoBalance||0);
 
-      if(balance < amount){
-        throw new Error("Insufficient Demo Wallet balance.");
+      if(balance<amount){
+        throw new Error("Not enough Coins.");
       }
 
       transaction.update(walletRef,{
@@ -523,7 +577,7 @@ async function placeBet(){
       });
     });
 
-    demoBalance -= amount;
+    coinBalance -= amount;
     betAmount = amount;
     hasBet = true;
     hasCashedOut = false;
@@ -531,33 +585,36 @@ async function placeBet(){
     updateBalance();
 
     document.getElementById("myBet").textContent =
-      money(amount) + " NPR";
+      money(amount)+" Coins";
 
-    document.getElementById("result").textContent = "Active";
+    document.getElementById("result").textContent = "Bet placed";
 
-    showMessage("Bet placed successfully!");
-    updateButton();
+    showMessage("Your Coin bet has been placed!");
 
   }catch(error){
     console.error(error);
-    showMessage(error.message || "Bet failed.");
-    updateButton();
+    showMessage(error.message||"Bet failed.");
   }
+
+  placingBet = false;
+  updateButton();
 }
 
 // ======================================
-// CASH OUT - DEMO WALLET ONLY
+// CASH OUT
 // ======================================
 async function cashOut(){
   if(
-    phase !== "running" ||
-    !hasBet ||
-    hasCashedOut ||
-    cashingOut
-  ) return;
+    phase!=="running"||
+    !hasBet||
+    hasCashedOut||
+    cashingOut||
+    !currentUser
+  ){
+    return;
+  }
 
-  // Prevent cashout if the crash point has already passed.
-  if(currentMultiplier >= crashAt){
+  if(currentMultiplier>=crashAt){
     crashRound();
     return;
   }
@@ -565,33 +622,35 @@ async function cashOut(){
   cashingOut = true;
   updateButton();
 
-  const payout = betAmount * currentMultiplier;
+  const payout = betAmount*currentMultiplier;
 
   try{
     const walletRef = db.collection("wallets").doc(currentUser.uid);
 
     await db.runTransaction(async transaction=>{
       const snap = await transaction.get(walletRef);
-      if(!snap.exists) throw new Error("Wallet not found.");
 
-      const balance = Number(snap.data().demoBalance || 0);
+      if(!snap.exists){
+        throw new Error("Coin wallet not found.");
+      }
+
+      const balance = Number(snap.data().demoBalance||0);
 
       transaction.update(walletRef,{
         demoBalance:balance+payout
       });
     });
 
-    demoBalance += payout;
+    coinBalance += payout;
     hasCashedOut = true;
 
     updateBalance();
 
-    document.getElementById("result").textContent =
-      "Cashed out";
+    document.getElementById("result").textContent = "Cashed out";
 
     showMessage(
-      "Cashed out at " + formatX(currentMultiplier) +
-      " | Payout: " + money(payout) + " NPR"
+      "Cashed out at "+formatX(currentMultiplier)+
+      " | Received "+money(payout)+" Coins"
     );
 
   }catch(error){
@@ -604,39 +663,40 @@ async function cashOut(){
 }
 
 // ======================================
-// SINGLE BUTTON
+// ONE BUTTON: BET / CASH OUT
 // ======================================
 betButton.onclick=()=>{
-  if(phase === "waiting"){
+  if(phase==="waiting"){
     placeBet();
-  }else if(phase === "running"){
+  }else if(phase==="running"){
     cashOut();
   }
 };
 
 function updateButton(){
-  if(!walletLoaded || !currentUser){
+  if(!currentUser||!walletLoaded){
     betButton.disabled = true;
     betButton.className = "bet-button";
     betButton.innerHTML = "LOGIN REQUIRED";
     return;
   }
 
-  if(phase === "waiting"){
+  if(phase==="waiting"){
     betButton.className = "bet-button";
     betButton.innerHTML =
-      "BET<br><small>" + betAmount + " NPR</small>";
-    betButton.disabled = hasBet || betAmount > demoBalance;
+      "BET<br><small>"+betAmount+" Coins</small>";
+
+    betButton.disabled =
+      hasBet||
+      placingBet||
+      betAmount>coinBalance;
   }
-  else if(
-    phase === "running" &&
-    hasBet &&
-    !hasCashedOut
-  ){
+  else if(phase==="running"&&hasBet&&!hasCashedOut){
     betButton.className = "bet-button cash";
     betButton.innerHTML =
-      "CASH OUT<br><small>" +
-      money(betAmount*currentMultiplier) + " NPR</small>";
+      "CASH OUT<br><small>"+
+      money(betAmount*currentMultiplier)+" Coins</small>";
+
     betButton.disabled = cashingOut;
   }
   else{
@@ -650,33 +710,37 @@ function updateButton(){
 // START ROUND
 // ======================================
 function startRound(){
-  if(!currentUser || !walletLoaded) return;
+  if(!currentUser||!walletLoaded) return;
+
+  clearInterval(roundTimer);
 
   round++;
   phase = "running";
-
   roundStart = performance.now();
 
-  // Demo crash point between 1.20x and 3.40x.
-  crashAt = 1.20 + Math.random()*2.20;
-
+  crashAt = generateCrashPoint();
   currentMultiplier = 1;
-  hasBet = false;
-  hasCashedOut = false;
-  cashingOut = false;
+
+  // Do not clear hasBet here.
+  // A bet placed before takeoff remains active.
 
   document.getElementById("roundNumber").textContent = round;
-  document.getElementById("myBet").textContent = "0 NPR";
   document.getElementById("currentX").textContent = "1.00x";
-  document.getElementById("payout").textContent = "0 NPR";
-  document.getElementById("result").textContent = "Flying";
+  document.getElementById("payout").textContent = "0 Coins";
+
+  if(hasBet){
+    document.getElementById("result").textContent = "Flying";
+    showMessage("Plane is flying. Cash out before crash!");
+  }else{
+    document.getElementById("myBet").textContent = "0 Coins";
+    document.getElementById("result").textContent = "No bet";
+    showMessage("Plane is flying. You did not place a bet.");
+  }
 
   statusEl.textContent = "PLANE IS FLYING";
   multiplierEl.style.color = "#fff";
 
-  showMessage("Plane is flying...");
   updateButton();
-
   animateRound();
 }
 
@@ -684,29 +748,25 @@ function startRound(){
 // ANIMATION
 // ======================================
 function animateRound(){
-  if(phase !== "running") return;
+  if(phase!=="running") return;
 
   const elapsed = (performance.now()-roundStart)/1000;
-
-  // Constant horizontal movement.
   const progress = Math.min(1,elapsed/FLIGHT_DURATION);
 
-  // Steady multiplier increase.
   currentMultiplier = getMultiplier(elapsed);
 
   multiplierEl.textContent = formatX(currentMultiplier);
   document.getElementById("currentX").textContent =
     formatX(currentMultiplier);
 
-  if(hasBet && !hasCashedOut){
+  if(hasBet&&!hasCashedOut){
     document.getElementById("payout").textContent =
-      money(betAmount*currentMultiplier) + " NPR";
+      money(betAmount*currentMultiplier)+" Coins";
   }
 
   drawGraph(progress);
 
-  // Crash check
-  if(currentMultiplier >= crashAt || progress >= 1){
+  if(currentMultiplier>=crashAt||progress>=1){
     crashRound();
     return;
   }
@@ -719,24 +779,25 @@ function animateRound(){
 // CRASH ROUND
 // ======================================
 function crashRound(){
-  if(phase !== "running") return;
+  if(phase!=="running") return;
 
   phase = "crashed";
+
   cancelAnimationFrame(animationId);
 
   statusEl.textContent = "PLANE CRASHED!";
   multiplierEl.style.color = "#ff405b";
 
-  if(hasBet && !hasCashedOut){
+  if(hasBet&&!hasCashedOut){
     document.getElementById("result").textContent = "Lost";
-    showMessage("Plane crashed. Demo bet lost.");
+    showMessage("Plane crashed. Your Coins were lost in this round.");
   }
   else if(hasCashedOut){
     document.getElementById("result").textContent = "Won";
   }
   else{
     document.getElementById("result").textContent = "No bet";
-    showMessage("Round finished. No bet placed.");
+    showMessage("Round finished. No Coin bet was placed.");
   }
 
   history.unshift(currentMultiplier);
@@ -757,14 +818,13 @@ function crashRound(){
 // ======================================
 function renderHistory(){
   const historyEl = document.getElementById("history");
-
   historyEl.innerHTML = "";
 
   history.forEach(value=>{
     const span = document.createElement("span");
     span.textContent = formatX(value);
 
-    if(value >= 2){
+    if(value>=2){
       span.className = "high";
     }else{
       span.className = "low";
@@ -784,21 +844,20 @@ function resetRound(){
   hasBet = false;
   hasCashedOut = false;
   cashingOut = false;
+  placingBet = false;
 
   multiplierEl.textContent = "1.00x";
   multiplierEl.style.color = "#fff";
 
   statusEl.textContent = "NEXT ROUND";
   document.getElementById("currentX").textContent = "1.00x";
-  document.getElementById("payout").textContent = "0 NPR";
-  document.getElementById("myBet").textContent = "0 NPR";
+  document.getElementById("payout").textContent = "0 Coins";
+  document.getElementById("myBet").textContent = "0 Coins";
   document.getElementById("result").textContent = "Waiting";
 
   drawGraph(0);
 
-  waitStart = Date.now();
-
-  showMessage("Place your bet for the next round.");
+  showMessage("Place your Coin bet for the next round.");
   updateButton();
 
   waitForNextRound();
@@ -810,10 +869,10 @@ function resetRound(){
 function waitForNextRound(){
   clearInterval(roundTimer);
 
-  waitStart = Date.now();
+  const waitStart = Date.now();
 
   roundTimer = setInterval(()=>{
-    if(phase !== "waiting"){
+    if(phase!=="waiting"){
       clearInterval(roundTimer);
       return;
     }
@@ -821,9 +880,9 @@ function waitForNextRound(){
     const remaining =
       WAIT_DURATION-(Date.now()-waitStart);
 
-    if(remaining > 0){
+    if(remaining>0){
       statusEl.textContent =
-        "NEXT ROUND IN " + Math.ceil(remaining/1000);
+        "NEXT ROUND IN "+Math.ceil(remaining/1000);
     }else{
       clearInterval(roundTimer);
       startRound();
@@ -835,6 +894,8 @@ function waitForNextRound(){
 // AUTHENTICATION
 // ======================================
 auth.onAuthStateChanged(async user=>{
+  authChecked = true;
+
   if(!user){
     currentUser = null;
     walletLoaded = false;
@@ -842,7 +903,10 @@ auth.onAuthStateChanged(async user=>{
     balanceEl.textContent = "Not logged in";
     document.getElementById("loginBox").style.display = "block";
 
-    showMessage("Login from index.html to play the demo game.");
+    clearInterval(roundTimer);
+    cancelAnimationFrame(animationId);
+
+    showMessage("Login from index.html to use your Coin Wallet.");
     updateButton();
     return;
   }
@@ -852,8 +916,9 @@ auth.onAuthStateChanged(async user=>{
 
   await loadWallet(user);
 
-  if(walletLoaded && phase === "waiting"){
+  if(walletLoaded&&phase==="waiting"){
     updateButton();
+    waitForNextRound();
   }
 });
 
@@ -864,9 +929,7 @@ function init(){
   resizeCanvas();
   setAmount(10);
   updateButton();
-
   drawGraph(0);
-  waitForNextRound();
 }
 
 init();
