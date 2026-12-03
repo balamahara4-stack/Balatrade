@@ -4,27 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>BALATRADE CHICKEN ROAD</title>
-  <!-- Firebase Compat SDKs -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <style>
     :root {
-      --bg-dark: #131622;
-      --bg-panel: #1b2032;
-      --bg-control: #232940;
-      --road-bg: #262c42;
-      --lane-line: rgba(255, 255, 255, 0.14);
-      --accent-green: #22c55e;
-      --accent-green-hover: #16a34a;
-      --accent-gold: #f59e0b;
-      --accent-gold-bright: #fbbf24;
-      --accent-red: #ef4444;
-      --accent-blue: #3b82f6;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --tile-idle: #333b58;
-      --tile-border: #47527a;
+      --bg-night: #0e1320;
+      --bg-panel: #171e31;
+      --bg-card: #1f2840;
+      --road-asphalt: #252f49;
+      --road-edge: #38466b;
+      --line-dash: rgba(255, 255, 255, 0.16);
+      --green-primary: #22c55e;
+      --green-dark: #15803d;
+      --gold-primary: #f59e0b;
+      --gold-bright: #fcd34d;
+      --red-danger: #ef4444;
+      --red-dark: #991b1b;
+      --blue-active: #3b82f6;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.09);
     }
 
     * {
@@ -32,611 +32,561 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      min-height: 100vh;
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-night);
+      color: var(--text-primary);
+      touch-action: manipulation;
+    }
+
+    .app-shell {
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
+      height: 100dvh;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 10px;
+      gap: 8px;
+      overflow: hidden;
     }
 
-    /* Header */
-    header {
-      background-color: var(--bg-panel);
-      padding: 12px 16px;
+    /* Top Header */
+    .top-header {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .brand {
+    .brand-group {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-weight: 900;
-      font-size: 1.15rem;
-      letter-spacing: 0.5px;
+      min-width: 0;
     }
 
-    .brand .egg {
-      display: inline-block;
-      width: 14px;
-      height: 18px;
-      background: radial-gradient(circle at 35% 35%, #fde047, #f59e0b);
-      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      margin: 0 1px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-muted);
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn-ghost:hover {
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .wallet-pill {
-      background: #10131d;
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      padding: 6px 14px;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .coin-icon {
-      width: 18px;
-      height: 18px;
-      background: radial-gradient(circle at 30% 30%, #fde047, #d97706);
-      border-radius: 50%;
+    .back-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #451a03;
-      font-size: 11px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-title {
       font-weight: 900;
-      box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
-    }
-
-    /* Sub-header status bar */
-    .status-strip {
-      background: #161a29;
-      padding: 8px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .status-metrics {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .metric strong {
-      color: var(--text-main);
-    }
-
-    .metric .highlight-green {
-      color: var(--accent-green);
-    }
-
-    .metric .highlight-gold {
-      color: var(--accent-gold-bright);
-    }
-
-    /* Auth / Error Banner */
-    #authOverlay {
-      display: none;
-      background: rgba(19, 22, 34, 0.95);
-      border: 1px solid var(--accent-red);
-      margin: 12px 16px;
-      padding: 18px;
-      border-radius: 12px;
-      text-align: center;
-    }
-
-    #authOverlay.visible {
-      display: block;
-    }
-
-    #authOverlay h3 {
-      color: var(--accent-red);
-      margin-bottom: 6px;
-      font-size: 1.05rem;
-    }
-
-    #authOverlay p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-    }
-
-    /* Main Game Arena */
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      max-width: 1100px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 12px;
-      gap: 12px;
-    }
-
-    /* Road Viewport */
-    .road-wrapper {
-      position: relative;
-      background: var(--road-bg);
-      border-radius: 16px;
-      border: 2px solid #323a56;
+      font-size: 0.95rem;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
       overflow: hidden;
-      min-height: 290px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45);
+      text-overflow: ellipsis;
     }
 
-    .road-scroll {
-      display: flex;
-      overflow-x: auto;
-      scroll-behavior: smooth;
-      flex: 1;
-      min-height: 290px;
-      scrollbar-width: thin;
-      scrollbar-color: #475569 #1e293b;
+    .brand-title span {
+      color: var(--gold-bright);
     }
 
-    .road-scroll::-webkit-scrollbar {
-      height: 8px;
-    }
-    .road-scroll::-webkit-scrollbar-track {
-      background: #1e293b;
-    }
-    .road-scroll::-webkit-scrollbar-thumb {
-      background: #475569;
-      border-radius: 4px;
-    }
-
-    /* Start Safe Zone + Step Lanes */
-    .lane {
-      min-width: 118px;
-      width: 118px;
-      flex-shrink: 0;
-      border-right: 2px dashed var(--lane-line);
+    .header-right {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 18px 8px 0 8px;
-      position: relative;
-      transition: background 0.25s;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .lane.start-lane {
-      background: linear-gradient(180deg, rgba(34, 197, 94, 0.08) 0%, rgba(34, 197, 94, 0.02) 100%);
-      border-right: 3px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .lane.active-target {
-      background: rgba(59, 130, 246, 0.12);
+    .info-btn {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      font-weight: 800;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
-    .lane.active-target:hover .multiplier-disc {
-      transform: scale(1.08);
-      box-shadow: 0 0 20px rgba(59, 130, 246, 0.7);
+    .balance-chip {
+      background: #0b0f1a;
+      border: 1px solid rgba(252, 211, 77, 0.45);
+      border-radius: 999px;
+      padding: 5px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--gold-bright);
+      white-space: nowrap;
     }
 
-    .lane.cleared {
-      background: rgba(34, 197, 94, 0.08);
+    .coin-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fef08a, #d97706);
+      color: #451a03;
+      font-size: 0.68rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .lane.burned {
-      background: rgba(239, 68, 68, 0.16);
+    /* Status & Telemetry Bar */
+    .telemetry-bar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 7px 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .step-badge {
-      font-size: 0.7rem;
+    .stat-box {
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 5px 8px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 0.62rem;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
       font-weight: 700;
     }
 
-    /* Multiplier Disc (Tile Button) */
-    .multiplier-disc {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #444f77, #272e47);
-      border: 4px solid var(--tile-border);
+    .stat-value {
+      font-size: 0.86rem;
+      font-weight: 900;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-value.mult {
+      color: var(--green-primary);
+    }
+
+    .stat-value.payout {
+      color: var(--gold-bright);
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* Road Arena */
+    .arena-wrapper {
+      position: relative;
+      flex: 1;
+      min-height: 170px;
+      background: linear-gradient(180deg, #1b243b 0%, var(--road-asphalt) 25%, #1d253a 100%);
+      border: 2px solid var(--road-edge);
+      border-radius: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: #e2e8f0;
-      box-shadow: 0 6px 0 #181c2c, 0 10px 18px rgba(0, 0, 0, 0.4);
-      transition: transform 0.2s, box-shadow 0.2s, background 0.25s, border-color 0.25s;
-      user-select: none;
+      box-shadow: inset 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .road-track {
       position: relative;
+      display: flex;
+      align-items: stretch;
+      height: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .road-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .road-stripe-top,
+    .road-stripe-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.25) 0 18px,
+        transparent 18px 34px
+      );
+      pointer-events: none;
       z-index: 2;
     }
 
-    .lane.active-target .multiplier-disc {
-      border-color: #60a5fa;
-      background: radial-gradient(circle at 30% 30%, #3b82f6, #1d4ed8);
-      color: #fff;
-      animation: pulseDisc 1.4s infinite;
+    .road-stripe-top {
+      top: 8px;
     }
 
-    .lane.cleared .multiplier-disc {
-      background: radial-gradient(circle at 35% 30%, #fde047, #d97706);
-      border-color: #fef08a;
-      color: #451a03;
-      box-shadow: 0 5px 0 #92400e, 0 0 18px rgba(251, 191, 36, 0.5);
+    .road-stripe-bottom {
+      bottom: 8px;
     }
 
-    .lane.current-chicken .multiplier-disc {
-      background: radial-gradient(circle at 35% 30%, #4ade80, #16a34a);
-      border-color: #bbf7d0;
-      color: #ffffff;
-      box-shadow: 0 5px 0 #14532d, 0 0 22px rgba(34, 197, 94, 0.65);
-    }
-
-    .lane.burned .multiplier-disc {
-      background: radial-gradient(circle at 35% 30%, #f87171, #b91c1c);
-      border-color: #fecaca;
-      color: #fff;
-      box-shadow: 0 5px 0 #7f1d1d, 0 0 22px rgba(239, 68, 68, 0.7);
-    }
-
-    @keyframes pulseDisc {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-
-    /* Sewer / Fire Grate at bottom of each lane */
-    .grate {
-      width: 72px;
-      height: 34px;
-      background: #141824;
-      border-radius: 36px 36px 0 0;
-      border: 2px solid #394263;
-      border-bottom: none;
-      display: flex;
-      justify-content: space-evenly;
-      align-items: flex-end;
-      padding: 0 10px;
+    .tile-column {
       position: relative;
-      overflow: hidden;
+      width: 96px;
+      min-width: 96px;
+      height: 100%;
+      flex-shrink: 0;
+      border-right: 2px dashed var(--line-dash);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 6px 20px 6px;
+      user-select: none;
+      transition: background 0.2s ease;
     }
 
-    .grate span {
-      width: 4px;
-      height: 22px;
-      background: #2c334d;
-      border-radius: 2px 2px 0 0;
+    .tile-column.start-col {
+      background: rgba(34, 197, 94, 0.08);
+      border-right: 3px solid rgba(255, 255, 255, 0.28);
     }
 
-    .flame-burst {
-      position: absolute;
-      bottom: 18px;
-      font-size: 2.3rem;
-      z-index: 4;
-      animation: flamePop 0.35s ease-out forwards;
-      pointer-events: none;
+    .tile-column.selectable {
+      cursor: pointer;
+      background: rgba(59, 130, 246, 0.13);
     }
 
-    @keyframes flamePop {
-      0% { transform: scale(0.2) translateY(20px); opacity: 0; }
-      70% { transform: scale(1.2) translateY(-6px); opacity: 1; }
-      100% { transform: scale(1) translateY(0); opacity: 1; }
+    .tile-column.selectable:active .step-tile {
+      transform: scale(0.93);
     }
 
-    /* Cute Animated Chicken */
-    .chicken-actor {
-      position: absolute;
-      bottom: 24px;
-      left: 59px;
-      transform: translateX(-50%);
+    .tile-column.safe-cleared {
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .tile-column.danger-hit {
+      background: rgba(239, 68, 68, 0.22);
+    }
+
+    .tile-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      z-index: 3;
+    }
+
+    .step-tile {
       width: 68px;
       height: 68px;
-      z-index: 5;
-      transition: left 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
-      pointer-events: none;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #324063 0%, #232d47 100%);
+      border: 2px solid #495b8a;
+      box-shadow: 0 5px 0 #141a29, 0 8px 14px rgba(0, 0, 0, 0.35);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+      z-index: 3;
     }
 
-    .chicken-body {
-      width: 62px;
-      height: 62px;
-      animation: chickenIdle 1.1s ease-in-out infinite;
+    .tile-column.selectable .step-tile {
+      border-color: #60a5fa;
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      box-shadow: 0 5px 0 #1e3a8a, 0 0 16px rgba(59, 130, 246, 0.55);
+      animation: pulseTile 1.2s infinite ease-in-out;
+    }
+
+    .tile-column.safe-cleared .step-tile {
+      border-color: var(--gold-bright);
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      color: #271502;
+      box-shadow: 0 5px 0 #78350f;
+    }
+
+    .tile-column.danger-hit .step-tile {
+      border-color: #fca5a5;
+      background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #450a0a;
+    }
+
+    @keyframes pulseTile {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .outcome-mark {
+      font-size: 0.66rem;
+      font-weight: 800;
+      min-height: 16px;
+      z-index: 3;
+    }
+
+    /* Animated Chicken */
+    .chicken-sprite {
+      position: absolute;
+      bottom: 26px;
+      left: 48px;
+      width: 58px;
+      height: 58px;
+      transform: translateX(-50%);
+      z-index: 8;
+      pointer-events: none;
+      transition: left 0.34s cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+
+    .chicken-svg {
+      width: 100%;
+      height: 100%;
       transform-origin: bottom center;
+      animation: idleBob 1.1s ease-in-out infinite;
     }
 
-    .chicken-actor.hopping .chicken-body {
-      animation: chickenHop 0.36s ease-out;
+    .chicken-sprite.hop .chicken-svg {
+      animation: hopArc 0.34s ease-out;
     }
 
-    .chicken-actor.roasted .chicken-body {
-      animation: chickenShake 0.45s ease-in-out;
-      filter: grayscale(0.7) brightness(0.65);
+    .chicken-sprite.crash .chicken-svg {
+      animation: crashSpin 0.55s ease-in forwards;
     }
 
-    @keyframes chickenIdle {
-      0%, 100% { transform: scaleY(1) translateY(0); }
-      50% { transform: scaleY(0.93) translateY(3px); }
+    .chicken-sprite.celebrate .chicken-svg {
+      animation: winDance 0.45s ease-in-out 3;
     }
 
-    @keyframes chickenHop {
+    @keyframes idleBob {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(2px) scaleY(0.94); }
+    }
+
+    @keyframes hopArc {
       0% { transform: translateY(0) scale(1); }
-      45% { transform: translateY(-34px) scale(1.12); }
+      45% { transform: translateY(-28px) scale(1.1); }
       100% { transform: translateY(0) scale(1); }
     }
 
-    @keyframes chickenShake {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-16deg); }
-      50% { transform: rotate(16deg); }
-      75% { transform: rotate(-10deg); }
+    @keyframes crashSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(28deg) scale(1.12); }
+      100% { transform: rotate(75deg) translateY(16px) scale(0.88); opacity: 0.72; }
     }
 
-    /* Result Toast Banner inside Road */
-    .round-banner {
+    @keyframes winDance {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(-10deg); }
+    }
+
+    /* Round Outcome Overlay Banner */
+    .outcome-banner {
       position: absolute;
-      top: 14px;
+      top: 12px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 10;
-      padding: 10px 20px;
+      z-index: 12;
+      padding: 8px 16px;
       border-radius: 12px;
+      font-size: 0.82rem;
       font-weight: 800;
-      font-size: 0.95rem;
       text-align: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-      display: none;
       max-width: 92%;
+      display: none;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
     }
 
-    .round-banner.win {
+    .outcome-banner.show {
       display: block;
-      background: linear-gradient(135deg, #15803d, #22c55e);
-      color: #fff;
+    }
+
+    .outcome-banner.win {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-primary));
       border: 1px solid #86efac;
+      color: #ffffff;
     }
 
-    .round-banner.loss {
-      display: block;
-      background: linear-gradient(135deg, #991b1b, #ef4444);
-      color: #fff;
+    .outcome-banner.loss {
+      background: linear-gradient(135deg, var(--red-dark), var(--red-danger));
       border: 1px solid #fca5a5;
+      color: #ffffff;
     }
 
-    .round-banner.info {
-      display: block;
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #475569;
+    .outcome-banner.warn {
+      background: linear-gradient(135deg, #78350f, var(--gold-primary));
+      border: 1px solid var(--gold-bright);
+      color: #ffffff;
     }
 
-    /* Control Deck */
-    .control-deck {
+    /* Bottom Control Deck */
+    .controls-panel {
       background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    @media (min-width: 820px) {
-      .control-deck {
-        grid-template-columns: 1.15fr 1.25fr 1fr;
+    @media (min-width: 768px) {
+      .controls-panel {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
         align-items: stretch;
+        gap: 12px;
+        padding: 12px;
       }
     }
 
-    .control-box {
-      background: var(--bg-control);
+    .stake-section {
+      background: var(--bg-card);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .control-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-weight: 600;
+    .stake-top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      font-weight: 700;
     }
 
-    /* Stake Input Row */
-    .stake-row {
+    .stake-stepper {
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .stake-btn {
-      background: #313957;
-      border: none;
-      color: var(--text-main);
-      font-weight: 700;
-      padding: 8px 10px;
-      border-radius: 8px;
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #2c3859;
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      font-weight: 900;
       cursor: pointer;
-      font-size: 0.8rem;
+      flex-shrink: 0;
     }
 
-    .stake-btn:disabled {
-      opacity: 0.45;
+    .step-btn:disabled {
+      opacity: 0.4;
       cursor: not-allowed;
     }
 
     .stake-input {
       flex: 1;
       min-width: 0;
-      background: #141826;
-      border: 1px solid #3b4466;
-      color: #fff;
-      font-weight: 800;
-      font-size: 1rem;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid #495b8a;
+      background: #0e1320;
+      color: var(--text-primary);
       text-align: center;
-      padding: 8px;
-      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      padding: 0 8px;
     }
 
-    .quick-stakes {
+    .quick-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
     }
 
-    .quick-stakes button {
-      background: #2c3450;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      color: #cbd5e1;
-      padding: 6px 4px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
+    .quick-btn {
+      background: #293452;
+      border: 1px solid var(--border-subtle);
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 6px 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .quick-stakes button:hover:not(:disabled) {
-      background: #3b456b;
-      color: #fff;
-    }
-
-    .quick-stakes button:disabled {
-      opacity: 0.45;
+    .quick-btn:disabled {
+      opacity: 0.4;
       cursor: not-allowed;
     }
 
-    /* Difficulty & Road Length */
-    .diff-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .diff-btn {
-      background: #2c3450;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      padding: 8px 4px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .diff-btn.active {
-      background: #3b456b;
-      color: #fff;
-      border-color: var(--accent-blue);
-    }
-
-    .diff-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .road-config-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .road-config-row select {
-      background: #141826;
-      color: #fff;
-      border: 1px solid #3b4466;
-      border-radius: 6px;
-      padding: 5px 8px;
-      font-weight: 700;
-    }
-
-    /* Primary Action Buttons */
-    .action-cluster {
+    .action-section {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      justify-content: center;
+      gap: 7px;
+      justify-content: space-between;
     }
 
-    .action-row {
+    .primary-pair {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.15fr;
       gap: 8px;
-      height: 100%;
+      flex: 1;
     }
 
     .btn-cashout {
-      background: linear-gradient(180deg, #fbbf24, #d97706);
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-primary));
+      color: #241300;
       border: none;
       border-radius: 12px;
-      color: #1e1302;
       font-weight: 900;
-      font-size: 0.92rem;
-      padding: 12px 8px;
+      font-size: 0.86rem;
+      padding: 10px 8px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       box-shadow: 0 4px 0 #92400e;
-      transition: transform 0.1s, opacity 0.2s;
-    }
-
-    .btn-cashout:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 #92400e;
     }
 
     .btn-cashout:disabled {
@@ -645,65 +595,113 @@
       box-shadow: none;
     }
 
-    .btn-go {
-      background: linear-gradient(180deg, #22c55e, #15803d);
+    .btn-play {
+      background: linear-gradient(180deg, var(--green-primary), var(--green-dark));
+      color: #ffffff;
       border: none;
       border-radius: 12px;
-      color: #ffffff;
       font-weight: 900;
-      font-size: 1.05rem;
-      padding: 12px 8px;
+      font-size: 0.96rem;
+      padding: 10px 8px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       box-shadow: 0 4px 0 #14532d;
-      transition: transform 0.1s, opacity 0.2s;
     }
 
-    .btn-go:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 #14532d;
-    }
-
-    .btn-go:disabled {
-      opacity: 0.45;
+    .btn-play:disabled {
+      opacity: 0.4;
       cursor: not-allowed;
       box-shadow: none;
     }
 
-    .secondary-controls {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-sec {
-      flex: 1;
-      background: #2c3450;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
-      padding: 7px;
-      border-radius: 8px;
+    .btn-restart {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 7px 10px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+      width: 100%;
     }
 
-    .btn-sec:disabled {
+    .btn-restart:disabled {
       opacity: 0.4;
       cursor: not-allowed;
     }
 
-    /* How to Play Modal */
-    .modal-backdrop {
+    /* Auth / Lock Overlay */
+    .lock-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(11, 15, 26, 0.92);
+      z-index: 30;
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 50;
+      padding: 18px;
+    }
+
+    .lock-overlay.active {
+      display: flex;
+    }
+
+    .lock-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      max-width: 400px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lock-card h2 {
+      font-size: 1.1rem;
+      color: var(--gold-bright);
+    }
+
+    .lock-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .lock-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .btn-primary-link {
+      background: var(--green-primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Rules Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
       padding: 16px;
     }
 
@@ -711,890 +709,1079 @@
       display: flex;
     }
 
-    .modal-card {
+    .modal-box {
       background: var(--bg-panel);
-      border: 1px solid #3b4466;
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      max-width: 440px;
+      max-width: 430px;
       width: 100%;
-      padding: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .modal-card h2 {
-      margin-bottom: 10px;
-      font-size: 1.15rem;
+    .modal-box h3 {
+      font-size: 1rem;
+      color: var(--gold-bright);
     }
 
-    .modal-card ul {
+    .modal-list {
       padding-left: 18px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.55;
-      margin-bottom: 16px;
-    }
-
-    .modal-card button {
-      width: 100%;
-      background: var(--accent-blue);
-      color: #fff;
-      border: none;
-      padding: 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="brand">
-      BALATRADE CHICKEN R<span class="egg"></span>AD
-    </div>
-    <div class="header-actions">
-      <button class="btn-ghost" id="howToBtn" type="button">How to play?</button>
-      <div class="wallet-pill" title="Live Firestore realBalance">
-        <span class="coin-icon">C</span>
-        <span id="walletBalanceDisplay">--</span>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="brand-group">
+        <a href="index.html" class="back-link" id="backToIndexBtn">← Back</a>
+        <div class="brand-title">BALATRADE <span>CHICKEN ROAD</span></div>
       </div>
+      <div class="header-right">
+        <button type="button" class="info-btn" id="openRulesBtn" title="Game Rules">?</button>
+        <div class="balance-chip" title="Wallet realBalance">
+          <span class="coin-badge">C</span>
+          <span id="walletBalanceText">--</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stage, Multiplier & Payout Indicators -->
+    <section class="telemetry-bar" aria-label="Round indicators">
+      <div class="stat-box">
+        <div class="stat-label">Stage</div>
+        <div class="stat-value" id="stageText">0 / 12</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Multiplier</div>
+        <div class="stat-value mult" id="multiplierText">1.00x</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Payout (Incl. Stake)</div>
+        <div class="stat-value payout" id="payoutText">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">State</div>
+        <div class="stat-value" id="roundStateText">READY</div>
+      </div>
+    </section>
+
+    <!-- Firebase & Transaction Status Strip -->
+    <div class="status-strip">
+      <span id="authStatusText">Firebase: Initializing...</span>
+      <span class="status-pill" id="txStatusText">Status: Idle</span>
     </div>
-  </header>
 
-  <div class="status-strip">
-    <div class="status-metrics">
-      <span class="metric">Player: <strong id="userEmailDisplay">Checking auth...</strong></span>
-      <span class="metric">Stage: <strong id="stageDisplay">0 / 12</strong></span>
-      <span class="metric">Multiplier: <strong class="highlight-green" id="multiplierDisplay">1.00x</strong></span>
-      <span class="metric">Potential Payout: <strong class="highlight-gold" id="payoutDisplay">0.00</strong></span>
-    </div>
-    <div id="syncStatus" style="font-size: 0.75rem; color: #64748b;">Wallet: Connecting</div>
-  </div>
-
-  <!-- Authentication / Wallet Guard Banner -->
-  <div id="authOverlay">
-    <h3 id="authOverlayTitle">Authentication Required</h3>
-    <p id="authOverlayMsg">Please sign in via index.html before playing BALATRADE CHICKEN ROAD.</p>
-    <button class="btn-ghost" type="button" onclick="window.location.href='index.html'">Return to Login (index.html)</button>
-  </div>
-
-  <main>
-    <!-- Road Arena -->
-    <section class="road-wrapper">
-      <div id="roundBanner" class="round-banner"></div>
-      <div class="road-scroll" id="roadScroll">
-        <!-- Lanes injected dynamically -->
-        <div class="chicken-actor" id="chickenActor" aria-label="Chicken character">
-          <svg class="chicken-body" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <!-- Legs -->
-            <line x1="42" y1="78" x2="42" y2="93" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-            <line x1="58" y1="78" x2="58" y2="93" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-            <line x1="35" y1="93" x2="47" y2="93" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-            <line x1="53" y1="93" x2="65" y2="93" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-            <!-- Tail -->
-            <path d="M22 58 Q10 46 20 42 Q15 34 26 38" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
-            <!-- Body -->
-            <ellipse cx="50" cy="58" rx="28" ry="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-            <!-- Wing -->
-            <path d="M36 54 Q48 48 54 62 Q42 68 36 54 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
-            <!-- Comb -->
-            <path d="M46 24 C46 14, 54 14, 54 22 C56 13, 64 15, 62 24 C66 18, 72 22, 66 28 Z" fill="#ef4444"/>
-            <!-- Head -->
-            <circle cx="58" cy="36" r="15" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-            <!-- Eye -->
-            <circle cx="63" cy="34" r="3" fill="#0f172a"/>
-            <circle cx="64" cy="33" r="1" fill="#ffffff"/>
-            <!-- Beak -->
-            <polygon points="72,35 84,39 72,43" fill="#f59e0b"/>
-            <!-- Wattle -->
-            <circle cx="71" cy="46" r="4" fill="#ef4444"/>
+    <!-- Chicken Road Arena -->
+    <main class="arena-wrapper" id="arenaWrapper">
+      <div class="outcome-banner" id="outcomeBanner"></div>
+      <div class="road-stripe-top"></div>
+      <div class="road-track" id="roadTrack">
+        <div class="chicken-sprite" id="chickenSprite">
+          <svg class="chicken-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <line x1="41" y1="76" x2="41" y2="92" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+            <line x1="59" y1="76" x2="59" y2="92" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+            <line x1="33" y1="92" x2="46" y2="92" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            <line x1="54" y1="92" x2="67" y2="92" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M22 57 Q9 45 20 40 Q15 31 27 36" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+            <ellipse cx="50" cy="57" rx="28" ry="23" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <path d="M36 53 Q48 47 55 61 Q42 67 36 53 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+            <path d="M45 23 C45 12, 54 12, 54 21 C56 12, 65 14, 63 23 C67 17, 73 21, 67 27 Z" fill="#ef4444"/>
+            <circle cx="58" cy="35" r="15" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="63" cy="33" r="3.2" fill="#0f172a"/>
+            <circle cx="64.2" cy="31.8" r="1.1" fill="#ffffff"/>
+            <polygon points="72,34 85,38 72,42" fill="#f59e0b"/>
+            <circle cx="71" cy="45" r="4" fill="#ef4444"/>
           </svg>
         </div>
       </div>
-    </section>
+      <div class="road-stripe-bottom"></div>
+    </main>
 
-    <!-- Bottom Controls -->
-    <section class="control-deck">
-      <!-- Stake Box -->
-      <div class="control-box">
-        <div class="control-label">
-          <span>STAKE AMOUNT (COINS)</span>
-          <span id="stakeLimitHint">Min: 1</span>
+    <!-- Stake & Action Controls -->
+    <section class="controls-panel" aria-label="Game controls">
+      <div class="stake-section">
+        <div class="stake-top-row">
+          <span>STAKE (COINS)</span>
+          <span id="stakeBoundsLabel">Min: 1 | Max: 10000</span>
         </div>
-        <div class="stake-row">
-          <button type="button" class="stake-btn" id="minStakeBtn">MIN</button>
-          <button type="button" class="stake-btn" id="halfStakeBtn">½</button>
-          <input type="number" id="stakeInput" class="stake-input" value="10" min="1" step="1" />
-          <button type="button" class="stake-btn" id="doubleStakeBtn">2×</button>
-          <button type="button" class="stake-btn" id="maxStakeBtn">MAX</button>
+        <div class="stake-stepper">
+          <button type="button" class="step-btn" id="minusStakeBtn" aria-label="Decrease stake">−</button>
+          <input type="number" class="stake-input" id="stakeInput" value="10" min="1" max="10000" step="1" inputmode="numeric" />
+          <button type="button" class="step-btn" id="plusStakeBtn" aria-label="Increase stake">+</button>
         </div>
-        <div class="quick-stakes">
-          <button type="button" class="quick-stake" data-val="5">5</button>
-          <button type="button" class="quick-stake" data-val="10">10</button>
-          <button type="button" class="quick-stake" data-val="50">50</button>
-          <button type="button" class="quick-stake" data-val="100">100</button>
+        <div class="quick-row">
+          <button type="button" class="quick-btn" data-stake="10">10</button>
+          <button type="button" class="quick-btn" data-stake="50">50</button>
+          <button type="button" class="quick-btn" data-stake="100">100</button>
+          <button type="button" class="quick-btn" data-stake="500">500</button>
+          <button type="button" class="quick-btn" id="allInBtn" data-allin="true">ALL-IN</button>
         </div>
       </div>
 
-      <!-- Difficulty & Road Length Box -->
-      <div class="control-box">
-        <div class="control-label">
-          <span>DIFFICULTY</span>
-          <span id="hazardChanceLabel">Hazard chance: 20% / step</span>
-        </div>
-        <div class="diff-grid" id="difficultyGroup">
-          <button type="button" class="diff-btn active" data-diff="easy">Easy</button>
-          <button type="button" class="diff-btn" data-diff="medium">Medium</button>
-          <button type="button" class="diff-btn" data-diff="hard">Hard</button>
-          <button type="button" class="diff-btn" data-diff="hardcore">Hardcore</button>
-        </div>
-        <div class="road-config-row">
-          <label for="roadLengthSelect">Road Length (Tiles):</label>
-          <select id="roadLengthSelect">
-            <option value="8">8 Tiles</option>
-            <option value="12" selected>12 Tiles</option>
-            <option value="16">16 Tiles</option>
-            <option value="20">20 Tiles</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="control-box action-cluster">
-        <div class="action-row">
+      <div class="action-section">
+        <div class="primary-pair">
           <button type="button" class="btn-cashout" id="cashoutBtn" disabled>
             <span>CASH OUT</span>
-            <span id="cashoutBtnAmount" style="font-size: 0.8rem; margin-top: 2px;">0.00</span>
+            <span id="cashoutBtnSub" style="font-size: 0.72rem; margin-top: 2px;">0</span>
           </button>
-          <button type="button" class="btn-go" id="primaryActionBtn" disabled>
-            <span id="primaryBtnTitle">START</span>
-            <span id="primaryBtnSub" style="font-size: 0.72rem; font-weight: 600; opacity: 0.9;">Deduct Stake</span>
+          <button type="button" class="btn-play" id="playBtn" disabled>
+            <span id="playBtnLabel">PLAY</span>
+            <span id="playBtnSub" style="font-size: 0.68rem; font-weight: 700; opacity: 0.9;">Start Round</span>
           </button>
         </div>
-        <div class="secondary-controls">
-          <button type="button" class="btn-sec" id="playAgainBtn" disabled>Play Again</button>
-          <button type="button" class="btn-sec" id="resetBtn">Reset Board</button>
-        </div>
+        <button type="button" class="btn-restart" id="restartBtn" disabled>Restart</button>
       </div>
     </section>
-  </main>
+  </div>
 
-  <!-- How to Play Modal -->
-  <div class="modal-backdrop" id="howToModal">
-    <div class="modal-card">
-      <h2>How to Play BALATRADE CHICKEN ROAD</h2>
-      <ul>
-        <li>Choose your coin stake, difficulty level, and road length.</li>
-        <li>Press <strong>START</strong> to deduct your stake from your Firestore wallet and begin the round.</li>
-        <li>Click the glowing next tile (or press <strong>STEP</strong>) to advance the chicken one lane.</li>
-        <li>Each safe tile increases your multiplier. Watch out for fire grates!</li>
-        <li>Press <strong>CASH OUT</strong> after any safe step to credit <code>stake × multiplier</code> to your wallet.</li>
-        <li>Reaching the final tile automatically cashes out the maximum multiplier.</li>
+  <!-- Login / Wallet Guard Modal -->
+  <div class="lock-overlay" id="lockOverlay">
+    <div class="lock-card">
+      <h2 id="lockTitle">Login Required</h2>
+      <p id="lockMessage">Please sign in via index.html to access your wallet and play BALATRADE CHICKEN ROAD.</p>
+      <div class="lock-actions">
+        <a href="index.html" class="btn-primary-link">Go to index.html</a>
+        <button type="button" class="btn-primary-link" id="retrySyncBtn" style="background:#3b82f6; display:none;">Retry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="modal-backdrop" id="rulesModal">
+    <div class="modal-box">
+      <h3>BALATRADE CHICKEN ROAD — Rules</h3>
+      <ul class="modal-list">
+        <li>Select a valid integer coin stake and press <strong>PLAY</strong> to deduct your stake from <code>realBalance</code>.</li>
+        <li>Advance one tile at a time by tapping the active glowing tile or pressing <strong>STEP</strong>.</li>
+        <li>Safe tiles advance the chicken, increase the multiplier, and unlock <strong>CASH OUT</strong>.</li>
+        <li>Payout includes your returned stake: <code>round(Stake × Current Multiplier)</code>.</li>
+        <li>Danger tiles end the round immediately and forfeit the round stake.</li>
+        <li>Reaching the end of the road automatically cashes out the final multiplier.</li>
       </ul>
-      <button type="button" id="closeModalBtn">Got It</button>
+      <button type="button" class="btn-primary-link" id="closeRulesBtn" style="width:100%;">Close</button>
     </div>
   </div>
 
   <script>
-    /**
-     * =========================================================================
-     * 1. FIREBASE CONFIGURATION
-     * Replace the placeholder values below with your existing project's config
-     * (matching the same Firebase project used in index.html).
-     * =========================================================================
-     */
+    // =========================================================================
+    // 1. EXISTING FIREBASE CONFIGURATION & SAFE INITIALIZATION
+    // =========================================================================
     const firebaseConfig = {
-      apiKey: "YOUR_EXISTING_API_KEY",
-      authDomain: "YOUR_EXISTING_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_EXISTING_PROJECT_ID",
-      storageBucket: "YOUR_EXISTING_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_EXISTING_SENDER_ID",
-      appId: "YOUR_EXISTING_APP_ID"
+      apiKey: "AIzaSyCxADbw9ZmSHzfoNdt2eJLqBjYFaj3xJ7w",
+      authDomain: "trading-ca98c.firebaseapp.com",
+      projectId: "trading-ca98c",
+      storageBucket: "trading-ca98c.firebasestorage.app",
+      messagingSenderId: "62562061669",
+      appId: "1:62062061669:web:0e6763b05e6ebb6aa3658c",
+      measurementId: "G-945BEYMN47"
     };
 
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-    const auth = firebase.auth();
-    const db = firebase.firestore();
+    let app = null;
+    let auth = null;
+    let db = null;
+    let firebaseReady = false;
 
-    /**
-     * =========================================================================
-     * 2. GAME CONFIGURATION & DIFFICULTY TABLES
-     * =========================================================================
-     */
-    const DIFFICULTIES = {
-      easy:     { label: "Easy",     hazardProb: 0.20, houseEdge: 0.96 },
-      medium:   { label: "Medium",   hazardProb: 0.30, houseEdge: 0.96 },
-      hard:     { label: "Hard",     hazardProb: 0.45, houseEdge: 0.96 },
-      hardcore: { label: "Hardcore", hazardProb: 0.60, houseEdge: 0.95 }
+    // =========================================================================
+    // 2. CONFIGURABLE MULTIPLIER & GAME SETTINGS
+    // =========================================================================
+    const multipliers = [
+      1.20, 1.45, 1.80, 2.25, 2.85, 3.65,
+      4.75, 6.20, 8.10, 10.70, 14.20, 19.00
+    ];
+
+    const GAME_CONFIG = {
+      minStake: 1,
+      maxStake: 10000,
+      dangerProbability: 0.25, // 25% danger chance per tile (client demo RNG)
+      laneWidth: 96,
+      stepAnimMs: 340
     };
 
-    const LANE_WIDTH = 118;
+    // =========================================================================
+    // 3. ROUND STATE MACHINE
+    // READY | STARTING | PLAYING | CASHOUT_PENDING | CASHED_OUT | LOST | COMPLETED | ERROR
+    // =========================================================================
+    const ROUND_STATES = {
+      READY: "READY",
+      STARTING: "STARTING",
+      PLAYING: "PLAYING",
+      CASHOUT_PENDING: "CASHOUT_PENDING",
+      CASHED_OUT: "CASHED_OUT",
+      LOST: "LOST",
+      COMPLETED: "COMPLETED",
+      ERROR: "ERROR"
+    };
 
-    /**
-     * =========================================================================
-     * 3. AUTHORITATIVE CLIENT STATE (Wallet balance comes strictly from Firestore)
-     * =========================================================================
-     */
     const state = {
       user: null,
+      uid: null,
       walletExists: false,
-      realBalance: null,       // Authoritative Firestore wallets/{uid}.realBalance
-      unsubscribeWallet: null,
+      realBalance: null,
+      walletUnsubscribe: null,
 
-      // Round State
-      phase: "IDLE",           // IDLE | STARTING | PLAYING | STEPPING | CASHING_OUT | ENDED
+      roundState: ROUND_STATES.READY,
       roundId: null,
-      cashoutCompleted: false, // Idempotency guard per round
       stake: 10,
-      difficulty: "easy",
-      roadLength: 12,
-      currentStep: 0,          // 0 = Start zone, 1..roadLength = Tiles
-      multipliers: [],
-      tileOutcomes: [],        // Pre-generated per round: true = safe, false = danger
-      burnedStep: null
+      currentStep: 0,
+      tileOutcomes: [], // Array of booleans: true = safe, false = danger
+      hitDangerStep: null,
+      cashoutLocked: false,
+      steppingInProgress: false,
+      lastErrorType: null
     };
 
-    // DOM Elements
-    const el = {
-      walletBalanceDisplay: document.getElementById("walletBalanceDisplay"),
-      userEmailDisplay: document.getElementById("userEmailDisplay"),
-      stageDisplay: document.getElementById("stageDisplay"),
-      multiplierDisplay: document.getElementById("multiplierDisplay"),
-      payoutDisplay: document.getElementById("payoutDisplay"),
-      syncStatus: document.getElementById("syncStatus"),
-      authOverlay: document.getElementById("authOverlay"),
-      authOverlayTitle: document.getElementById("authOverlayTitle"),
-      authOverlayMsg: document.getElementById("authOverlayMsg"),
-      roundBanner: document.getElementById("roundBanner"),
-      roadScroll: document.getElementById("roadScroll"),
-      chickenActor: document.getElementById("chickenActor"),
+    // Cached DOM references
+    const dom = {
+      walletBalanceText: document.getElementById("walletBalanceText"),
+      stageText: document.getElementById("stageText"),
+      multiplierText: document.getElementById("multiplierText"),
+      payoutText: document.getElementById("payoutText"),
+      roundStateText: document.getElementById("roundStateText"),
+      authStatusText: document.getElementById("authStatusText"),
+      txStatusText: document.getElementById("txStatusText"),
+      outcomeBanner: document.getElementById("outcomeBanner"),
+      roadTrack: document.getElementById("roadTrack"),
+      chickenSprite: document.getElementById("chickenSprite"),
+      stakeBoundsLabel: document.getElementById("stakeBoundsLabel"),
       stakeInput: document.getElementById("stakeInput"),
-      hazardChanceLabel: document.getElementById("hazardChanceLabel"),
-      roadLengthSelect: document.getElementById("roadLengthSelect"),
+      minusStakeBtn: document.getElementById("minusStakeBtn"),
+      plusStakeBtn: document.getElementById("plusStakeBtn"),
+      allInBtn: document.getElementById("allInBtn"),
       cashoutBtn: document.getElementById("cashoutBtn"),
-      cashoutBtnAmount: document.getElementById("cashoutBtnAmount"),
-      primaryActionBtn: document.getElementById("primaryActionBtn"),
-      primaryBtnTitle: document.getElementById("primaryBtnTitle"),
-      primaryBtnSub: document.getElementById("primaryBtnSub"),
-      playAgainBtn: document.getElementById("playAgainBtn"),
-      resetBtn: document.getElementById("resetBtn")
+      cashoutBtnSub: document.getElementById("cashoutBtnSub"),
+      playBtn: document.getElementById("playBtn"),
+      playBtnLabel: document.getElementById("playBtnLabel"),
+      playBtnSub: document.getElementById("playBtnSub"),
+      restartBtn: document.getElementById("restartBtn"),
+      lockOverlay: document.getElementById("lockOverlay"),
+      lockTitle: document.getElementById("lockTitle"),
+      lockMessage: document.getElementById("lockMessage"),
+      retrySyncBtn: document.getElementById("retrySyncBtn"),
+      rulesModal: document.getElementById("rulesModal")
     };
 
-    /**
-     * =========================================================================
-     * 4. UTILITY HELPERS
-     * =========================================================================
-     */
-    function roundCoins(num) {
-      return Math.round((Number(num) + Number.EPSILON) * 100) / 100;
-    }
-
-    function formatCoins(num) {
-      if (num === null || num === undefined || Number.isNaN(num)) return "--";
-      return Number(num).toLocaleString(undefined, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-    }
-
-    function computeMultipliers(length, diffKey) {
-      const cfg = DIFFICULTIES[diffKey];
-      const safeProb = 1 - cfg.hazardProb;
-      const list = [];
-      for (let step = 1; step <= length; step++) {
-        const fairMult = Math.pow(1 / safeProb, step);
-        const raw = fairMult * cfg.houseEdge;
-        list.push(Math.max(1.01, roundCoins(raw)));
+    // =========================================================================
+    // 4. INTEGER COIN & PAYOUT CALCULATION HELPERS
+    // Payout = Stake * Current Multiplier (includes returned stake, rounded to integer coins)
+    // =========================================================================
+    function sanitizeIntegerStake(rawVal) {
+      if (typeof rawVal === "number") {
+        if (!Number.isFinite(rawVal) || !Number.isInteger(rawVal)) return null;
+        return rawVal;
       }
-      return list;
+      const str = String(rawVal).trim();
+      if (!/^\d+$/.test(str)) return null;
+      const parsed = Number(str);
+      if (!Number.isSafeInteger(parsed)) return null;
+      return parsed;
     }
 
-    function showBanner(type, text) {
-      el.roundBanner.className = "round-banner " + type;
-      el.roundBanner.textContent = text;
+    function calculatePayout(stakeCoins, multiplierValue) {
+      const safeStake = sanitizeIntegerStake(stakeCoins);
+      if (safeStake === null || safeStake <= 0) return 0;
+      const mult = Number(multiplierValue);
+      if (!Number.isFinite(mult) || mult <= 0) return 0;
+      // Multiply in scaled integer cents/basis or round to nearest integer coin consistently
+      const scaled = Math.round(safeStake * Math.round(mult * 10000));
+      return Math.round(scaled / 10000);
     }
 
-    function clearBanner() {
-      el.roundBanner.className = "round-banner";
-      el.roundBanner.textContent = "";
+    function formatCoins(amount) {
+      if (amount === null || amount === undefined || Number.isNaN(Number(amount))) return "--";
+      return Math.floor(Number(amount)).toLocaleString();
     }
 
-    function generateRoundId() {
-      return "rnd_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+    function createRoundId() {
+      const rand = Math.random().toString(36).slice(2, 10);
+      return `cr_${Date.now()}_${rand}`;
     }
 
-    /**
-     * =========================================================================
-     * 5. FIREBASE AUTHENTICATION & FIRESTORE WALLET LISTENER
-     * =========================================================================
-     */
-    auth.onAuthStateChanged((user) => {
-      if (state.unsubscribeWallet) {
-        state.unsubscribeWallet();
-        state.unsubscribeWallet = null;
+    function setTxStatus(text) {
+      dom.txStatusText.textContent = `Status: ${text}`;
+    }
+
+    function showOutcomeBanner(variant, message) {
+      dom.outcomeBanner.className = `outcome-banner show ${variant}`;
+      dom.outcomeBanner.textContent = message;
+    }
+
+    function hideOutcomeBanner() {
+      dom.outcomeBanner.className = "outcome-banner";
+      dom.outcomeBanner.textContent = "";
+    }
+
+    function showLockScreen(title, message, showRetry = false) {
+      dom.lockTitle.textContent = title;
+      dom.lockMessage.textContent = message;
+      dom.retrySyncBtn.style.display = showRetry ? "inline-block" : "none";
+      dom.lockOverlay.classList.add("active");
+    }
+
+    function hideLockScreen() {
+      dom.lockOverlay.classList.remove("active");
+    }
+
+    // =========================================================================
+    // 5. FIREBASE AUTHENTICATION & FIRESTORE WALLET SYNC (wallets/{uid}.realBalance)
+    // =========================================================================
+    function initFirebaseApp() {
+      try {
+        if (!firebase.apps.length) {
+          app = firebase.initializeApp(firebaseConfig);
+        } else {
+          app = firebase.app();
+        }
+        auth = firebase.auth();
+        db = firebase.firestore();
+        firebaseReady = true;
+        dom.authStatusText.textContent = "Firebase: Connected";
+      } catch (err) {
+        firebaseReady = false;
+        state.roundState = ROUND_STATES.ERROR;
+        state.lastErrorType = "INIT_FAILED";
+        dom.authStatusText.textContent = "Firebase: Init error";
+        setTxStatus("Init failed");
+        showLockScreen(
+          "Firebase Initialization Failed",
+          `Unable to initialize Firebase services: ${err && err.message ? err.message : "Unknown error"}`,
+          true
+        );
+        syncUI();
       }
+    }
 
-      if (!user) {
-        state.user = null;
-        state.walletExists = false;
-        state.realBalance = null;
-        state.phase = "IDLE";
-
-        el.userEmailDisplay.textContent = "Not logged in";
-        el.walletBalanceDisplay.textContent = "--";
-        el.syncStatus.textContent = "Auth required";
-        el.authOverlayTitle.textContent = "Authentication Required";
-        el.authOverlayMsg.textContent =
-          "You must log in through index.html before playing. Anonymous play is disabled.";
-        el.authOverlay.classList.add("visible");
-        updateControlsUI();
-        return;
+    function detachWalletListener() {
+      if (typeof state.walletUnsubscribe === "function") {
+        state.walletUnsubscribe();
+        state.walletUnsubscribe = null;
       }
+    }
 
-      // Authenticated user detected
-      state.user = user;
-      el.userEmailDisplay.textContent = user.email || user.uid.slice(0, 10) + "...";
-      el.authOverlay.classList.remove("visible");
-      el.syncStatus.textContent = "Syncing wallet...";
+    function attachWalletListener(uid) {
+      detachWalletListener();
+      setTxStatus("Syncing wallet...");
 
-      const walletRef = db.collection("wallets").doc(user.uid);
-      state.unsubscribeWallet = walletRef.onSnapshot(
-        (docSnap) => {
-          if (!docSnap.exists) {
+      const walletRef = db.collection("wallets").doc(uid);
+      state.walletUnsubscribe = walletRef.onSnapshot(
+        (snapshot) => {
+          if (!snapshot.exists) {
             state.walletExists = false;
             state.realBalance = null;
-            el.walletBalanceDisplay.textContent = "0.00";
-            el.syncStatus.textContent = "Wallet missing";
-            el.authOverlayTitle.textContent = "Wallet Not Found";
-            el.authOverlayMsg.textContent =
-              "No wallet document exists at wallets/" + user.uid + ". Please initialize your account wallet first.";
-            el.authOverlay.classList.add("visible");
-            updateControlsUI();
+            dom.walletBalanceText.textContent = "--";
+            setTxStatus("Wallet missing");
+            if (state.roundState === ROUND_STATES.READY || state.roundState === ROUND_STATES.ERROR) {
+              state.roundState = ROUND_STATES.ERROR;
+            }
+            showLockScreen(
+              "Wallet Not Found",
+              `No wallet document exists at wallets/${uid}. Please ensure your account wallet is initialized before playing.`,
+              true
+            );
+            syncUI();
             return;
           }
 
-          const data = docSnap.data() || {};
-          if (typeof data.realBalance !== "number" || Number.isNaN(data.realBalance)) {
+          const data = snapshot.data() || {};
+          const rawBal = data.realBalance;
+          if (typeof rawBal !== "number" || !Number.isFinite(rawBal) || rawBal < 0) {
             state.walletExists = false;
             state.realBalance = null;
-            el.syncStatus.textContent = "Invalid realBalance";
-            el.authOverlayTitle.textContent = "Invalid Wallet Schema";
-            el.authOverlayMsg.textContent =
-              "The field 'realBalance' is missing or invalid on your wallet document.";
-            el.authOverlay.classList.add("visible");
-            updateControlsUI();
+            dom.walletBalanceText.textContent = "--";
+            setTxStatus("Invalid balance");
+            state.roundState = ROUND_STATES.ERROR;
+            showLockScreen(
+              "Invalid Wallet Balance",
+              "Your wallet's realBalance field is missing, non-numeric, or invalid.",
+              true
+            );
+            syncUI();
             return;
           }
 
           state.walletExists = true;
-          state.realBalance = roundCoins(data.realBalance);
-          el.walletBalanceDisplay.textContent = formatCoins(state.realBalance);
-          el.syncStatus.textContent = "Wallet synced";
-          el.authOverlay.classList.remove("visible");
-          updateControlsUI();
+          state.realBalance = Math.floor(rawBal);
+          dom.walletBalanceText.textContent = formatCoins(state.realBalance);
+          setTxStatus("Wallet ready");
+          hideLockScreen();
+
+          if (state.roundState === ROUND_STATES.ERROR) {
+            state.roundState = ROUND_STATES.READY;
+          }
+          syncUI();
         },
         (error) => {
-          console.error("Wallet listener error:", error);
+          console.error("Wallet snapshot error:", error);
           state.walletExists = false;
-          el.syncStatus.textContent = "Wallet read error";
-          el.authOverlayTitle.textContent = "Wallet Access Error";
-          el.authOverlayMsg.textContent = "Unable to read wallets/{uid}: " + error.message;
-          el.authOverlay.classList.add("visible");
-          updateControlsUI();
+          state.realBalance = null;
+          dom.walletBalanceText.textContent = "--";
+
+          const isOffline = !navigator.onLine || error.code === "unavailable";
+          const isPermDenied = error.code === "permission-denied";
+
+          state.roundState = ROUND_STATES.ERROR;
+          if (isOffline) {
+            setTxStatus("Offline");
+            showLockScreen(
+              "Internet Disconnected",
+              "Unable to reach Firestore because your device is offline. Reconnect and retry.",
+              true
+            );
+          } else if (isPermDenied) {
+            setTxStatus("Permission denied");
+            showLockScreen(
+              "Permission Denied",
+              "Firestore blocked reading wallets/" + uid + ". Check your Firestore security rules.",
+              true
+            );
+          } else {
+            setTxStatus("Read failed");
+            showLockScreen(
+              "Wallet Read Failure",
+              error.message || "Failed to load wallet data from Firestore.",
+              true
+            );
+          }
+          syncUI();
         }
       );
-    });
-
-    /**
-     * =========================================================================
-     * 6. ROAD RENDERING & CHICKEN MOVEMENT
-     * =========================================================================
-     */
-    function buildRoad() {
-      state.multipliers = computeMultipliers(state.roadLength, state.difficulty);
-
-      // Remove existing lanes while preserving chickenActor
-      const existingLanes = el.roadScroll.querySelectorAll(".lane");
-      existingLanes.forEach((node) => node.remove());
-
-      // Start Lane (Index 0)
-      const startLane = document.createElement("div");
-      startLane.className = "lane start-lane";
-      startLane.dataset.step = "0";
-      startLane.innerHTML = `
-        <span class="step-badge">START</span>
-        <div class="multiplier-disc" style="font-size:0.8rem;">SAFE</div>
-        <div class="grate"><span></span><span></span><span></span><span></span></div>
-      `;
-      el.roadScroll.appendChild(startLane);
-
-      // Step Lanes (1 .. roadLength)
-      for (let step = 1; step <= state.roadLength; step++) {
-        const lane = document.createElement("div");
-        lane.className = "lane";
-        lane.dataset.step = String(step);
-        lane.innerHTML = `
-          <span class="step-badge">STEP ${step}</span>
-          <div class="multiplier-disc">${state.multipliers[step - 1].toFixed(2)}x</div>
-          <div class="grate"><span></span><span></span><span></span><span></span></div>
-        `;
-        lane.addEventListener("click", () => handleTileClick(step));
-        el.roadScroll.appendChild(lane);
-      }
-
-      refreshRoadVisuals();
-      positionChicken(0, false);
     }
 
-    function refreshRoadVisuals() {
-      const lanes = el.roadScroll.querySelectorAll(".lane");
-      lanes.forEach((lane) => {
-        const step = Number(lane.dataset.step);
-        lane.classList.remove("active-target", "cleared", "current-chicken", "burned");
+    function registerAuthObserver() {
+      if (!firebaseReady || !auth) return;
 
-        // Remove old flames
-        const oldFlame = lane.querySelector(".flame-burst");
-        if (oldFlame) oldFlame.remove();
-
-        if (step === 0) return;
-
-        if (state.burnedStep === step) {
-          lane.classList.add("burned");
-          const flame = document.createElement("div");
-          flame.className = "flame-burst";
-          flame.textContent = "🔥";
-          lane.appendChild(flame);
-        } else if (step < state.currentStep) {
-          lane.classList.add("cleared");
-        } else if (step === state.currentStep) {
-          lane.classList.add("current-chicken");
-        } else if (state.phase === "PLAYING" && step === state.currentStep + 1) {
-          lane.classList.add("active-target");
-        }
-      });
-    }
-
-    function positionChicken(stepIndex, animateHop) {
-      const targetX = stepIndex * LANE_WIDTH + LANE_WIDTH / 2;
-      el.chickenActor.style.left = targetX + "px";
-
-      if (animateHop) {
-        el.chickenActor.classList.remove("hopping");
-        void el.chickenActor.offsetWidth;
-        el.chickenActor.classList.add("hopping");
-      }
-
-      // Smoothly scroll viewport to keep chicken visible
-      const scrollTarget = Math.max(0, targetX - el.roadScroll.clientWidth * 0.42);
-      el.roadScroll.scrollTo({ left: scrollTarget, behavior: "smooth" });
-    }
-
-    /**
-     * =========================================================================
-     * 7. START GAME & FIRESTORE TRANSACTION STAKE DEDUCTION
-     * =========================================================================
-     */
-    async function startGame() {
-      if (!state.user || !state.walletExists) return;
-      if (state.phase !== "IDLE" && state.phase !== "ENDED") return;
-
-      const rawStake = Number(el.stakeInput.value);
-      const stake = roundCoins(rawStake);
-
-      if (!Number.isFinite(stake) || stake <= 0) {
-        showBanner("loss", "Enter a valid positive stake amount.");
-        return;
-      }
-
-      if (state.realBalance === null || stake > state.realBalance) {
-        showBanner("loss", "Insufficient realBalance in your wallet.");
-        return;
-      }
-
-      // Lock state immediately to prevent double starts
-      state.phase = "STARTING";
-      clearBanner();
-      updateControlsUI();
-
-      const walletRef = db.collection("wallets").doc(state.user.uid);
-      const newRoundId = generateRoundId();
-
-      try {
-        const updatedBalance = await db.runTransaction(async (tx) => {
-          const snap = await tx.get(walletRef);
-          if (!snap.exists) {
-            throw new Error("Wallet document does not exist.");
-          }
-          const data = snap.data() || {};
-          const currentBal = Number(data.realBalance);
-
-          if (!Number.isFinite(currentBal)) {
-            throw new Error("Invalid realBalance field.");
-          }
-          if (currentBal < stake) {
-            throw new Error("Insufficient wallet balance.");
-          }
-
-          const nextBal = roundCoins(currentBal - stake);
-          if (nextBal < 0) {
-            throw new Error("Negative balance prevented.");
-          }
-
-          // Deduct stake once; never touch demoBalance
-          tx.update(walletRef, {
-            realBalance: nextBal,
-            lastGameRoundId: newRoundId,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-          });
-
-          return nextBal;
-        });
-
-        // Transaction succeeded: update UI balance and initialize round
-        state.realBalance = updatedBalance;
-        el.walletBalanceDisplay.textContent = formatCoins(updatedBalance);
-
-        state.roundId = newRoundId;
-        state.cashoutCompleted = false;
-        state.stake = stake;
-        state.currentStep = 0;
-        state.burnedStep = null;
-        state.multipliers = computeMultipliers(state.roadLength, state.difficulty);
-
-        // Generate hidden tile states for this round
-        const hazardProb = DIFFICULTIES[state.difficulty].hazardProb;
-        state.tileOutcomes = Array.from({ length: state.roadLength }, () => {
-          return Math.random() >= hazardProb; // true = safe, false = danger
-        });
-
-        el.chickenActor.classList.remove("roasted");
-        buildRoad();
-        state.phase = "PLAYING";
-        refreshRoadVisuals();
-        updateControlsUI();
-      } catch (err) {
-        console.error("Stake deduction failed:", err);
-        state.phase = "IDLE";
-        showBanner("loss", "Start failed: " + err.message);
-        updateControlsUI();
-      }
-    }
-
-    /**
-     * =========================================================================
-     * 8. TILE STEP LOGIC
-     * =========================================================================
-     */
-    function handleTileClick(clickedStep) {
-      // Only allow clicking the exact next tile during active PLAYING phase
-      if (state.phase !== "PLAYING") return;
-      if (clickedStep !== state.currentStep + 1) return;
-
-      advanceOneStep();
-    }
-
-    function advanceOneStep() {
-      if (state.phase !== "PLAYING") return;
-
-      const nextStep = state.currentStep + 1;
-      if (nextStep > state.roadLength) return;
-
-      // Lock stepping while animating so multiple tiles cannot be clicked
-      state.phase = "STEPPING";
-      updateControlsUI();
-
-      positionChicken(nextStep, true);
-
-      setTimeout(() => {
-        const isSafe = state.tileOutcomes[nextStep - 1];
-
-        if (!isSafe) {
-          // Danger tile hit -> stake lost
-          state.currentStep = nextStep;
-          state.burnedStep = nextStep;
-          state.phase = "ENDED";
-          el.chickenActor.classList.add("roasted");
-          refreshRoadVisuals();
-          showBanner(
-            "loss",
-            `BURNED at Step ${nextStep}! Lost ${formatCoins(state.stake)} coins.`
+      auth.onAuthStateChanged(async (user) => {
+        if (!user) {
+          detachWalletListener();
+          state.user = null;
+          state.uid = null;
+          state.walletExists = false;
+          state.realBalance = null;
+          state.roundState = ROUND_STATES.READY;
+          dom.authStatusText.textContent = "Auth: Signed out";
+          dom.walletBalanceText.textContent = "--";
+          setTxStatus("Login required");
+          showLockScreen(
+            "Login Required",
+            "You are not signed in. Please log in through index.html first.",
+            false
           );
-          updateControlsUI();
+          syncUI();
           return;
         }
 
-        // Safe step!
-        state.currentStep = nextStep;
-        refreshRoadVisuals();
-
-        // Check if player reached the end of the road
-        if (state.currentStep >= state.roadLength) {
-          state.phase = "PLAYING";
-          cashOutRound(true);
-        } else {
-          state.phase = "PLAYING";
-          refreshRoadVisuals();
-          updateControlsUI();
-        }
-      }, 360);
+        state.user = user;
+        state.uid = user.uid;
+        dom.authStatusText.textContent = `Auth: ${user.email || user.uid.slice(0, 8)}`;
+        attachWalletListener(user.uid);
+      });
     }
 
-    /**
-     * =========================================================================
-     * 9. IDEMPOTENT FIRESTORE TRANSACTION CASHOUT
-     * =========================================================================
-     */
-    async function cashOutRound(isAutoMaxWin = false) {
-      // Prevent cashout before first successful step, after round end, or duplicate clicks
-      if (state.phase !== "PLAYING") return;
-      if (state.currentStep < 1) return;
-      if (state.cashoutCompleted) return;
-      if (!state.user || !state.walletExists) return;
+    // =========================================================================
+    // 6. ROAD & CHICKEN RENDERING
+    // =========================================================================
+    function renderRoad() {
+      const cols = dom.roadTrack.querySelectorAll(".tile-column");
+      cols.forEach((c) => c.remove());
 
-      state.phase = "CASHING_OUT";
-      state.cashoutCompleted = true;
-      updateControlsUI();
+      // Start lane (index 0)
+      const startCol = document.createElement("div");
+      startCol.className = "tile-column start-col";
+      startCol.dataset.step = "0";
+      startCol.innerHTML = `
+        <span class="tile-tag">START</span>
+        <div class="step-tile" style="font-size:0.74rem;">SAFE</div>
+        <span class="outcome-mark"></span>
+      `;
+      dom.roadTrack.appendChild(startCol);
 
-      const activeMult = state.multipliers[state.currentStep - 1];
-      const payout = roundCoins(state.stake * activeMult);
-      const walletRef = db.collection("wallets").doc(state.user.uid);
-      const roundKey = state.roundId;
+      // Step lanes (1 .. multipliers.length)
+      for (let i = 0; i < multipliers.length; i++) {
+        const stepNum = i + 1;
+        const multVal = multipliers[i].toFixed(2);
+        const col = document.createElement("div");
+        col.className = "tile-column";
+        col.dataset.step = String(stepNum);
+        col.innerHTML = `
+          <span class="tile-tag">STEP ${stepNum}</span>
+          <div class="step-tile">${multVal}x</div>
+          <span class="outcome-mark"></span>
+        `;
+        col.addEventListener("click", () => handleTileTap(stepNum));
+        dom.roadTrack.appendChild(col);
+      }
+
+      refreshRoadState();
+      moveChickenToStep(state.currentStep, false);
+    }
+
+    function refreshRoadState() {
+      const cols = dom.roadTrack.querySelectorAll(".tile-column");
+      cols.forEach((col) => {
+        const stepNum = Number(col.dataset.step);
+        const markEl = col.querySelector(".outcome-mark");
+        col.classList.remove("selectable", "safe-cleared", "danger-hit");
+        if (markEl) markEl.textContent = "";
+
+        if (stepNum === 0) return;
+
+        if (state.hitDangerStep === stepNum) {
+          col.classList.add("danger-hit");
+          if (markEl) markEl.textContent = "DANGER!";
+        } else if (stepNum <= state.currentStep) {
+          col.classList.add("safe-cleared");
+          if (markEl) markEl.textContent = "SAFE";
+        } else if (
+          state.roundState === ROUND_STATES.PLAYING &&
+          !state.steppingInProgress &&
+          stepNum === state.currentStep + 1
+        ) {
+          col.classList.add("selectable");
+          if (markEl) markEl.textContent = "TAP";
+        }
+      });
+    }
+
+    function moveChickenToStep(stepIndex, animateHop) {
+      const centerX = stepIndex * GAME_CONFIG.laneWidth + GAME_CONFIG.laneWidth / 2;
+      dom.chickenSprite.style.left = `${centerX}px`;
+
+      if (animateHop) {
+        dom.chickenSprite.classList.remove("hop");
+        void dom.chickenSprite.offsetWidth;
+        dom.chickenSprite.classList.add("hop");
+      }
+
+      const targetScroll = Math.max(
+        0,
+        centerX - dom.roadTrack.clientWidth * 0.35
+      );
+      dom.roadTrack.scrollTo({ left: targetScroll, behavior: "smooth" });
+    }
+
+    function resetChickenVisuals() {
+      dom.chickenSprite.classList.remove("hop", "crash", "celebrate");
+      moveChickenToStep(0, false);
+    }
+
+    // =========================================================================
+    // 7. STAKE VALIDATION & FIRESTORE TRANSACTION — STAKE DEDUCTION
+    // =========================================================================
+    function validateStakeForStart() {
+      if (!firebaseReady || !state.user || !state.uid) {
+        return { ok: false, message: "Please sign in via index.html first." };
+      }
+      if (!navigator.onLine) {
+        return { ok: false, message: "Internet disconnected. Cannot process stake transaction." };
+      }
+      if (!state.walletExists || typeof state.realBalance !== "number") {
+        return { ok: false, message: "Wallet document not ready." };
+      }
+
+      const parsedStake = sanitizeIntegerStake(dom.stakeInput.value);
+      if (parsedStake === null || parsedStake < GAME_CONFIG.minStake) {
+        return {
+          ok: false,
+          message: `Enter a valid whole-number stake of at least ${GAME_CONFIG.minStake}.`
+        };
+      }
+      if (parsedStake > GAME_CONFIG.maxStake) {
+        return {
+          ok: false,
+          message: `Stake cannot exceed maximum of ${GAME_CONFIG.maxStake} coins.`
+        };
+      }
+      if (parsedStake > state.realBalance) {
+        return { ok: false, message: "Insufficient coin balance." };
+      }
+
+      return { ok: true, stake: parsedStake };
+    }
+
+    async function startNewRound() {
+      // Prevent simultaneous rounds or duplicate start clicks
+      if (
+        state.roundState === ROUND_STATES.STARTING ||
+        state.roundState === ROUND_STATES.PLAYING ||
+        state.roundState === ROUND_STATES.CASHOUT_PENDING
+      ) {
+        return;
+      }
+
+      const validation = validateStakeForStart();
+      if (!validation.ok) {
+        showOutcomeBanner("loss", validation.message);
+        return;
+      }
+
+      const stakeToDeduct = validation.stake;
+      const uid = state.uid;
+      const newRoundId = createRoundId();
+
+      state.roundState = ROUND_STATES.STARTING;
+      hideOutcomeBanner();
+      setTxStatus("Deducting stake...");
+      syncUI();
 
       try {
-        const refreshedBalance = await db.runTransaction(async (tx) => {
-          const snap = await tx.get(walletRef);
-          if (!snap.exists) {
-            throw new Error("Wallet document missing.");
+        const walletRef = db.collection("wallets").doc(uid);
+
+        const committedBalance = await db.runTransaction(async (transaction) => {
+          const snapshot = await transaction.get(walletRef);
+          if (!snapshot.exists) {
+            throw new Error("Wallet does not exist");
           }
-          const data = snap.data() || {};
+          const data = snapshot.data() || {};
           const currentBal = Number(data.realBalance);
-
-          if (!Number.isFinite(currentBal)) {
-            throw new Error("Invalid realBalance in Firestore.");
+          if (!Number.isFinite(currentBal) || !Number.isInteger(currentBal) || currentBal < 0) {
+            throw new Error("Invalid wallet realBalance");
+          }
+          if (currentBal < stakeToDeduct) {
+            throw new Error("Insufficient coin balance.");
           }
 
-          // Server-side/document idempotency check for this roundId
-          if (data.lastCashedRoundId === roundKey) {
+          const nextBalance = currentBal - stakeToDeduct;
+          if (nextBalance < 0) {
+            throw new Error("Balance cannot be negative");
+          }
+
+          transaction.update(walletRef, {
+            realBalance: nextBalance
+          });
+
+          return nextBalance;
+        });
+
+        // Update displayed balance only after transaction commit
+        state.realBalance = committedBalance;
+        dom.walletBalanceText.textContent = formatCoins(committedBalance);
+
+        // Initialize round state
+        state.roundId = newRoundId;
+        state.stake = stakeToDeduct;
+        state.currentStep = 0;
+        state.hitDangerStep = null;
+        state.cashoutLocked = false;
+        state.steppingInProgress = false;
+
+        // Generate hidden tile outcomes for this round (true = safe, false = danger)
+        state.tileOutcomes = multipliers.map(
+          () => Math.random() >= GAME_CONFIG.dangerProbability
+        );
+
+        resetChickenVisuals();
+        state.roundState = ROUND_STATES.PLAYING;
+        setTxStatus("Round active");
+        refreshRoadState();
+        syncUI();
+      } catch (err) {
+        console.error("Stake deduction transaction failed:", err);
+        state.roundState = ROUND_STATES.READY;
+        setTxStatus("Tx failed");
+        const msg =
+          err && err.message && err.message.toLowerCase().includes("insufficient")
+            ? "Insufficient coin balance."
+            : err && err.message
+              ? err.message
+              : "Transaction failed. No coins were deducted.";
+        showOutcomeBanner("loss", msg);
+        syncUI();
+      }
+    }
+
+    // =========================================================================
+    // 8. STEP ADVANCEMENT & ROUND COMPLETION / LOSS
+    // =========================================================================
+    function handleTileTap(tappedStep) {
+      if (state.roundState !== ROUND_STATES.PLAYING) return;
+      if (state.steppingInProgress) return;
+      if (tappedStep !== state.currentStep + 1) return;
+      advanceStep();
+    }
+
+    function advanceStep() {
+      if (state.roundState !== ROUND_STATES.PLAYING || state.steppingInProgress) return;
+      const nextStep = state.currentStep + 1;
+      if (nextStep > multipliers.length) return;
+
+      state.steppingInProgress = true;
+      refreshRoadState();
+      syncUI();
+
+      moveChickenToStep(nextStep, true);
+
+      setTimeout(async () => {
+        // Ensure round is still in PLAYING state
+        if (state.roundState !== ROUND_STATES.PLAYING) {
+          state.steppingInProgress = false;
+          syncUI();
+          return;
+        }
+
+        const isSafe = Boolean(state.tileOutcomes[nextStep - 1]);
+
+        if (!isSafe) {
+          // Danger tile hit: stake remains lost, round ends permanently
+          state.steppingInProgress = false;
+          state.currentStep = nextStep;
+          state.hitDangerStep = nextStep;
+          state.roundState = ROUND_STATES.LOST;
+          dom.chickenSprite.classList.add("crash");
+          setTxStatus("Round lost");
+          refreshRoadState();
+          showOutcomeBanner(
+            "loss",
+            `Danger at Step ${nextStep}! Lost ${formatCoins(state.stake)} coins.`
+          );
+          syncUI();
+          return;
+        }
+
+        // Safe tile reached
+        state.currentStep = nextStep;
+        state.steppingInProgress = false;
+        refreshRoadState();
+
+        // Auto-cashout if reached maximum configured road length
+        if (state.currentStep >= multipliers.length) {
+          await settleCashout(true);
+        } else {
+          syncUI();
+        }
+      }, GAME_CONFIG.stepAnimMs);
+    }
+
+    // =========================================================================
+    // 9. FIRESTORE TRANSACTION — CASHOUT (IDEMPOTENT & GUARDED)
+    // =========================================================================
+    async function settleCashout(isRoadCompleted) {
+      if (state.roundState !== ROUND_STATES.PLAYING) return;
+      if (state.steppingInProgress) return;
+      if (state.currentStep < 1) return;
+      if (state.cashoutLocked) return;
+      if (!firebaseReady || !state.user || !state.uid || !state.roundId) return;
+
+      if (!navigator.onLine) {
+        showOutcomeBanner("warn", "Offline: Connect to internet to cash out.");
+        return;
+      }
+
+      state.cashoutLocked = true;
+      state.roundState = ROUND_STATES.CASHOUT_PENDING;
+      setTxStatus("Processing cashout...");
+      syncUI();
+
+      const activeMultiplier = multipliers[state.currentStep - 1];
+      const payoutAmount = calculatePayout(state.stake, activeMultiplier);
+      const uid = state.uid;
+      const activeRoundId = state.roundId;
+
+      try {
+        const walletRef = db.collection("wallets").doc(uid);
+
+        const finalBalance = await db.runTransaction(async (transaction) => {
+          const snapshot = await transaction.get(walletRef);
+          if (!snapshot.exists) {
+            throw new Error("Wallet document does not exist");
+          }
+
+          const data = snapshot.data() || {};
+          const currentBal = Number(data.realBalance);
+          if (!Number.isFinite(currentBal) || !Number.isInteger(currentBal) || currentBal < 0) {
+            throw new Error("Invalid wallet realBalance");
+          }
+
+          // Idempotency guard persisted in Firestore document for this roundId
+          if (data.lastCashedOutRoundId === activeRoundId) {
             return currentBal;
           }
 
-          const newBal = roundCoins(currentBal + payout);
+          const updatedBal = currentBal + payoutAmount;
+          if (updatedBal < 0) {
+            throw new Error("Negative balance prevented");
+          }
 
-          tx.update(walletRef, {
-            realBalance: newBal,
-            lastCashedRoundId: roundKey,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          transaction.update(walletRef, {
+            realBalance: updatedBal,
+            lastCashedOutRoundId: activeRoundId
           });
 
-          return newBal;
+          return updatedBal;
         });
 
-        state.realBalance = refreshedBalance;
-        el.walletBalanceDisplay.textContent = formatCoins(refreshedBalance);
-        state.phase = "ENDED";
-        refreshRoadVisuals();
+        state.realBalance = finalBalance;
+        dom.walletBalanceText.textContent = formatCoins(finalBalance);
 
-        const prefix = isAutoMaxWin ? "ROAD COMPLETED! " : "CASHED OUT! ";
-        showBanner(
-          "win",
-          `${prefix}+${formatCoins(payout)} coins (${activeMult.toFixed(2)}x) • Balance: ${formatCoins(refreshedBalance)}`
-        );
-        updateControlsUI();
+        if (isRoadCompleted) {
+          state.roundState = ROUND_STATES.COMPLETED;
+          dom.chickenSprite.classList.add("celebrate");
+          setTxStatus("Road completed");
+          showOutcomeBanner(
+            "win",
+            `Road Complete! Auto-cashed out +${formatCoins(payoutAmount)} coins (${activeMultiplier.toFixed(2)}x).`
+          );
+        } else {
+          state.roundState = ROUND_STATES.CASHED_OUT;
+          dom.chickenSprite.classList.add("celebrate");
+          setTxStatus("Cashed out");
+          showOutcomeBanner(
+            "win",
+            `Cashed Out! +${formatCoins(payoutAmount)} coins (${activeMultiplier.toFixed(2)}x).`
+          );
+        }
+
+        refreshRoadState();
+        syncUI();
       } catch (err) {
         console.error("Cashout transaction error:", err);
-        // Allow retry only if transaction failed before completion
-        state.cashoutCompleted = false;
-        state.phase = "PLAYING";
-        showBanner("loss", "Cashout failed: " + err.message + ". Try again.");
-        updateControlsUI();
+        // Recoverable error: allow user to retry cashout while round is still active
+        state.cashoutLocked = false;
+        state.roundState = ROUND_STATES.PLAYING;
+        setTxStatus("Cashout failed");
+        showOutcomeBanner(
+          "loss",
+          `Cashout failed: ${err && err.message ? err.message : "Transaction error"}. Tap CASH OUT to retry.`
+        );
+        syncUI();
       }
     }
 
-    /**
-     * =========================================================================
-     * 10. UI SYNCHRONIZATION & CONTROLS
-     * =========================================================================
-     */
-    function updateControlsUI() {
-      const authedAndReady = Boolean(state.user && state.walletExists);
-      const isIdleOrEnded = state.phase === "IDLE" || state.phase === "ENDED";
-      const isPlaying = state.phase === "PLAYING";
+    // =========================================================================
+    // 10. RESTART & UI SYNCHRONIZATION
+    // =========================================================================
+    function restartBoard() {
+      if (
+        state.roundState === ROUND_STATES.STARTING ||
+        state.roundState === ROUND_STATES.CASHOUT_PENDING ||
+        state.steppingInProgress
+      ) {
+        return;
+      }
 
-      // Stage, multiplier, and potential payout metrics
-      el.stageDisplay.textContent = `${state.currentStep} / ${state.roadLength}`;
+      state.roundId = null;
+      state.currentStep = 0;
+      state.hitDangerStep = null;
+      state.tileOutcomes = [];
+      state.cashoutLocked = false;
+      state.steppingInProgress = false;
+      state.roundState =
+        state.user && state.walletExists ? ROUND_STATES.READY : ROUND_STATES.ERROR;
+
+      hideOutcomeBanner();
+      resetChickenVisuals();
+      refreshRoadState();
+      if (state.user && state.walletExists) {
+        setTxStatus("Ready");
+      }
+      syncUI();
+    }
+
+    function syncUI() {
+      const isAuthedAndReady = Boolean(
+        firebaseReady && state.user && state.walletExists && typeof state.realBalance === "number"
+      );
+      const isBusy =
+        state.roundState === ROUND_STATES.STARTING ||
+        state.roundState === ROUND_STATES.CASHOUT_PENDING ||
+        state.steppingInProgress;
+      const isPlaying = state.roundState === ROUND_STATES.PLAYING && !state.steppingInProgress;
+      const canStartOrRestart =
+        isAuthedAndReady &&
+        !isBusy &&
+        state.roundState !== ROUND_STATES.PLAYING;
+
+      dom.stakeBoundsLabel.textContent = `Min: ${GAME_CONFIG.minStake} | Max: ${GAME_CONFIG.maxStake}`;
+      dom.stageText.textContent = `${state.currentStep} / ${multipliers.length}`;
+      dom.roundStateText.textContent = state.roundState;
 
       const currentMult =
-        state.currentStep > 0 && state.burnedStep === null
-          ? state.multipliers[state.currentStep - 1]
+        state.currentStep > 0 && state.hitDangerStep === null
+          ? multipliers[state.currentStep - 1]
           : 1.0;
 
-      el.multiplierDisplay.textContent = currentMult.toFixed(2) + "x";
+      dom.multiplierText.textContent = `${currentMult.toFixed(2)}x`;
 
-      const displayStake = isIdleOrEnded
-        ? Math.max(0, roundCoins(Number(el.stakeInput.value) || 0))
-        : state.stake;
+      const activeStake =
+        state.roundState === ROUND_STATES.PLAYING ||
+        state.roundState === ROUND_STATES.CASHED_OUT ||
+        state.roundState === ROUND_STATES.LOST ||
+        state.roundState === ROUND_STATES.COMPLETED
+          ? state.stake
+          : sanitizeIntegerStake(dom.stakeInput.value) || 0;
 
-      const potentialPayout =
-        state.currentStep > 0 && state.burnedStep === null
-          ? roundCoins(displayStake * currentMult)
+      const currentPotential =
+        state.currentStep > 0 && state.hitDangerStep === null
+          ? calculatePayout(activeStake, currentMult)
           : 0;
 
-      el.payoutDisplay.textContent = formatCoins(potentialPayout);
+      dom.payoutText.textContent = formatCoins(currentPotential);
 
-      // Stake & Config inputs lock while a round is in progress
-      const configDisabled = !authedAndReady || !isIdleOrEnded;
-      el.stakeInput.disabled = configDisabled;
-      el.roadLengthSelect.disabled = configDisabled;
-      document.getElementById("minStakeBtn").disabled = configDisabled;
-      document.getElementById("halfStakeBtn").disabled = configDisabled;
-      document.getElementById("doubleStakeBtn").disabled = configDisabled;
-      document.getElementById("maxStakeBtn").disabled = configDisabled;
+      // Stake controls locked during active or pending rounds
+      const stakeLocked = !isAuthedAndReady || isBusy || state.roundState === ROUND_STATES.PLAYING;
+      dom.stakeInput.disabled = stakeLocked;
+      dom.minusStakeBtn.disabled = stakeLocked;
+      dom.plusStakeBtn.disabled = stakeLocked;
+      dom.allInBtn.disabled = stakeLocked;
+      document.querySelectorAll(".quick-btn[data-stake]").forEach((btn) => {
+        btn.disabled = stakeLocked;
+      });
 
-      document.querySelectorAll(".quick-stake").forEach((b) => (b.disabled = configDisabled));
-      document.querySelectorAll(".diff-btn").forEach((b) => (b.disabled = configDisabled));
+      // Cashout button: only enabled when PLAYING, >= 1 safe step, not pending/locked
+      const canCashout =
+        isAuthedAndReady &&
+        isPlaying &&
+        state.currentStep >= 1 &&
+        !state.cashoutLocked;
 
-      // Cashout button: enabled ONLY during PLAYING after at least 1 safe step
-      const canCashout = authedAndReady && isPlaying && state.currentStep >= 1 && !state.cashoutCompleted;
-      el.cashoutBtn.disabled = !canCashout;
-      el.cashoutBtnAmount.textContent = canCashout ? formatCoins(potentialPayout) : "0.00";
+      dom.cashoutBtn.disabled = !canCashout;
+      dom.cashoutBtnSub.textContent = canCashout ? formatCoins(currentPotential) : "0";
 
-      // Primary Action Button (START when idle/ended, STEP NEXT when playing)
-      if (!authedAndReady) {
-        el.primaryActionBtn.disabled = true;
-        el.primaryBtnTitle.textContent = "LOCKED";
-        el.primaryBtnSub.textContent = "Login Required";
-      } else if (state.phase === "STARTING") {
-        el.primaryActionBtn.disabled = true;
-        el.primaryBtnTitle.textContent = "STARTING...";
-        el.primaryBtnSub.textContent = "Confirming Tx";
-      } else if (state.phase === "STEPPING") {
-        el.primaryActionBtn.disabled = true;
-        el.primaryBtnTitle.textContent = "HOPPING...";
-        el.primaryBtnSub.textContent = "Wait";
-      } else if (state.phase === "CASHING_OUT") {
-        el.primaryActionBtn.disabled = true;
-        el.primaryBtnTitle.textContent = "PAYING...";
-        el.primaryBtnSub.textContent = "Confirming Tx";
-      } else if (isPlaying) {
-        el.primaryActionBtn.disabled = false;
-        const nextMult = state.multipliers[state.currentStep];
-        el.primaryBtnTitle.textContent = "STEP →";
-        el.primaryBtnSub.textContent = nextMult ? `Next: ${nextMult.toFixed(2)}x` : "Step";
+      // Play / Step button
+      if (!isAuthedAndReady) {
+        dom.playBtn.disabled = true;
+        dom.playBtnLabel.textContent = "LOCKED";
+        dom.playBtnSub.textContent = "Auth / Wallet";
+      } else if (state.roundState === ROUND_STATES.STARTING) {
+        dom.playBtn.disabled = true;
+        dom.playBtnLabel.textContent = "STARTING";
+        dom.playBtnSub.textContent = "Tx Pending";
+      } else if (state.roundState === ROUND_STATES.CASHOUT_PENDING) {
+        dom.playBtn.disabled = true;
+        dom.playBtnLabel.textContent = "PAYING";
+        dom.playBtnSub.textContent = "Tx Pending";
+      } else if (state.roundState === ROUND_STATES.PLAYING) {
+        dom.playBtn.disabled = state.steppingInProgress;
+        const nextMult = multipliers[state.currentStep];
+        dom.playBtnLabel.textContent = state.steppingInProgress ? "MOVING..." : "STEP";
+        dom.playBtnSub.textContent = nextMult ? `Next ${nextMult.toFixed(2)}x` : "";
       } else {
-        el.primaryActionBtn.disabled = false;
-        el.primaryBtnTitle.textContent = "START";
-        el.primaryBtnSub.textContent = `Stake ${formatCoins(displayStake)}`;
+        dom.playBtn.disabled = !canStartOrRestart;
+        const previewStake = sanitizeIntegerStake(dom.stakeInput.value) || 0;
+        dom.playBtnLabel.textContent = "PLAY";
+        dom.playBtnSub.textContent = `Stake ${formatCoins(previewStake)}`;
       }
 
-      // Play Again & Reset
-      el.playAgainBtn.disabled = !(authedAndReady && state.phase === "ENDED");
-      el.resetBtn.disabled = !authedAndReady || (!isIdleOrEnded);
+      dom.restartBtn.disabled = !canStartOrRestart;
     }
 
-    function resetBoardToIdle() {
-      if (state.phase !== "IDLE" && state.phase !== "ENDED") return;
-      state.phase = "IDLE";
-      state.roundId = null;
-      state.cashoutCompleted = false;
-      state.currentStep = 0;
-      state.burnedStep = null;
-      state.tileOutcomes = [];
-      el.chickenActor.classList.remove("roasted");
-      clearBanner();
-      buildRoad();
-      updateControlsUI();
+    // =========================================================================
+    // 11. EVENT LISTENERS
+    // =========================================================================
+    function bindEvents() {
+      dom.playBtn.addEventListener("click", () => {
+        if (state.roundState === ROUND_STATES.PLAYING) {
+          advanceStep();
+        } else {
+          startNewRound();
+        }
+      });
+
+      dom.cashoutBtn.addEventListener("click", () => {
+        settleCashout(false);
+      });
+
+      dom.restartBtn.addEventListener("click", () => {
+        restartBoard();
+      });
+
+      dom.stakeInput.addEventListener("input", () => {
+        syncUI();
+      });
+
+      dom.minusStakeBtn.addEventListener("click", () => {
+        const current = sanitizeIntegerStake(dom.stakeInput.value) ?? GAME_CONFIG.minStake;
+        const next = Math.max(GAME_CONFIG.minStake, current - 1);
+        dom.stakeInput.value = String(next);
+        syncUI();
+      });
+
+      dom.plusStakeBtn.addEventListener("click", () => {
+        const current = sanitizeIntegerStake(dom.stakeInput.value) ?? GAME_CONFIG.minStake;
+        const cap =
+          typeof state.realBalance === "number"
+            ? Math.min(GAME_CONFIG.maxStake, Math.max(GAME_CONFIG.minStake, state.realBalance))
+            : GAME_CONFIG.maxStake;
+        const next = Math.min(cap, current + 1);
+        dom.stakeInput.value = String(next);
+        syncUI();
+      });
+
+      document.querySelectorAll(".quick-btn[data-stake]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = sanitizeIntegerStake(btn.dataset.stake);
+          if (val !== null) {
+            dom.stakeInput.value = String(val);
+            syncUI();
+          }
+        });
+      });
+
+      dom.allInBtn.addEventListener("click", () => {
+        if (typeof state.realBalance === "number" && state.realBalance >= GAME_CONFIG.minStake) {
+          const allInVal = Math.min(GAME_CONFIG.maxStake, Math.floor(state.realBalance));
+          dom.stakeInput.value = String(allInVal);
+          syncUI();
+        } else {
+          showOutcomeBanner("loss", "Insufficient coin balance.");
+        }
+      });
+
+      dom.retrySyncBtn.addEventListener("click", () => {
+        if (!firebaseReady) {
+          initFirebaseApp();
+          registerAuthObserver();
+          return;
+        }
+        if (auth && auth.currentUser) {
+          attachWalletListener(auth.currentUser.uid);
+        } else {
+          registerAuthObserver();
+        }
+      });
+
+      dom.openRulesBtn.addEventListener("click", () => {
+        dom.rulesModal.classList.add("open");
+      });
+
+      dom.closeRulesBtn.addEventListener("click", () => {
+        dom.rulesModal.classList.remove("open");
+      });
+
+      dom.rulesModal.addEventListener("click", (e) => {
+        if (e.target === dom.rulesModal) {
+          dom.rulesModal.classList.remove("open");
+        }
+      });
+
+      window.addEventListener("offline", () => {
+        setTxStatus("Offline");
+        showOutcomeBanner("warn", "Internet connection lost.");
+        syncUI();
+      });
+
+      window.addEventListener("online", () => {
+        setTxStatus("Back online");
+        if (state.uid) {
+          attachWalletListener(state.uid);
+        }
+        syncUI();
+      });
     }
 
-    /**
-     * =========================================================================
-     * 11. EVENT LISTENERS
-     * =========================================================================
-     */
-    el.primaryActionBtn.addEventListener("click", () => {
-      if (state.phase === "IDLE" || state.phase === "ENDED") {
-        startGame();
-      } else if (state.phase === "PLAYING") {
-        advanceOneStep();
-      }
-    });
-
-    el.cashoutBtn.addEventListener("click", () => cashOutRound(false));
-
-    el.playAgainBtn.addEventListener("click", () => {
-      if (state.phase === "ENDED") {
-        startGame();
-      }
-    });
-
-    el.resetBtn.addEventListener("click", resetBoardToIdle);
-
-    // Stake modifiers
-    el.stakeInput.addEventListener("input", updateControlsUI);
-
-    document.getElementById("minStakeBtn").addEventListener("click", () => {
-      el.stakeInput.value = 1;
-      updateControlsUI();
-    });
-
-    document.getElementById("halfStakeBtn").addEventListener("click", () => {
-      const val = Math.max(1, Math.floor((Number(el.stakeInput.value) || 1) / 2));
-      el.stakeInput.value = val;
-      updateControlsUI();
-    });
-
-    document.getElementById("doubleStakeBtn").addEventListener("click", () => {
-      const current = Math.max(1, Number(el.stakeInput.value) || 1);
-      const maxAllowed = state.realBalance !== null ? Math.floor(state.realBalance) : current * 2;
-      el.stakeInput.value = Math.max(1, Math.min(current * 2, maxAllowed || current * 2));
-      updateControlsUI();
-    });
-
-    document.getElementById("maxStakeBtn").addEventListener("click", () => {
-      if (state.realBalance !== null && state.realBalance >= 1) {
-        el.stakeInput.value = Math.floor(state.realBalance);
-        updateControlsUI();
-      }
-    });
-
-    document.querySelectorAll(".quick-stake").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        el.stakeInput.value = Number(btn.dataset.val);
-        updateControlsUI();
-      });
-    });
-
-    // Difficulty selector
-    document.querySelectorAll(".diff-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (state.phase !== "IDLE" && state.phase !== "ENDED") return;
-        document.querySelectorAll(".diff-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.difficulty = btn.dataset.diff;
-        const pct = Math.round(DIFFICULTIES[state.difficulty].hazardProb * 100);
-        el.hazardChanceLabel.textContent = `Hazard chance: ${pct}% / step`;
-        resetBoardToIdle();
-      });
-    });
-
-    // Road length selector
-    el.roadLengthSelect.addEventListener("change", (e) => {
-      if (state.phase !== "IDLE" && state.phase !== "ENDED") return;
-      state.roadLength = Number(e.target.value) || 12;
-      resetBoardToIdle();
-    });
-
-    // Modal controls
-    document.getElementById("howToBtn").addEventListener("click", () => {
-      document.getElementById("howToModal").classList.add("open");
-    });
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      document.getElementById("howToModal").classList.remove("open");
-    });
-
-    // Initialize default board layout on load
-    buildRoad();
-    updateControlsUI();
+    // Boot
+    renderRoad();
+    bindEvents();
+    syncUI();
+    initFirebaseApp();
+    registerAuthObserver();
   </script>
 </body>
 </html>
