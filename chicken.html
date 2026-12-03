@@ -268,44 +268,30 @@
       bottom: 8px;
     }
 
-    /* Moving Traffic Cars on Road */
+    /* Moving Traffic Cars Coming Top to Bottom */
     .traffic-car {
       position: absolute;
-      top: 16px;
-      width: 68px;
-      height: 30px;
+      top: -75px;
+      left: 144px;
+      width: 36px;
+      height: 68px;
+      transform: translateX(-50%);
       z-index: 6;
       pointer-events: none;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
-      will-change: transform, left;
-    }
-
-    .traffic-car.rtl {
-      animation: driveLeft linear infinite;
-    }
-
-    .traffic-car.ltr {
-      top: auto;
-      bottom: 16px;
-      animation: driveRight linear infinite;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.48));
+      will-change: transform, top, left;
+      animation: driveDown linear infinite;
     }
 
     .traffic-car.crash-car {
       animation: none !important;
-      top: auto !important;
-      bottom: 24px !important;
       z-index: 10 !important;
-      transition: left 0.22s ease-out;
+      transition: top 0.22s ease-in, left 0.22s ease-out;
     }
 
-    @keyframes driveLeft {
-      0% { transform: translateX(1250px); }
-      100% { transform: translateX(-140px); }
-    }
-
-    @keyframes driveRight {
-      0% { transform: translateX(-140px); }
-      100% { transform: translateX(1250px); }
+    @keyframes driveDown {
+      0% { transform: translate(-50%, -80px); }
+      100% { transform: translate(-50%, 520px); }
     }
 
     .tile-column {
@@ -319,7 +305,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 48px 6px 46px 6px;
+      padding: 20px 6px 20px 6px;
       user-select: none;
       transition: background 0.2s ease;
     }
@@ -409,7 +395,7 @@
     /* Animated Chicken */
     .chicken-sprite {
       position: absolute;
-      bottom: 44px;
+      bottom: 26px;
       left: 48px;
       width: 54px;
       height: 54px;
@@ -825,56 +811,60 @@
       <div class="outcome-banner" id="outcomeBanner"></div>
       <div class="road-stripe-top"></div>
       <div class="road-track" id="roadTrack">
-        <!-- Animated Traffic Cars -->
-        <div class="traffic-car rtl" id="carTop1" style="animation-duration: 5.5s; animation-delay: 0s;">
-          <svg viewBox="0 0 80 34" width="68" height="30" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="12" width="68" height="14" rx="5" fill="#ef4444"/>
-            <path d="M18 12 L26 4 L52 4 L60 12 Z" fill="#fca5a5"/>
-            <rect x="28" y="6" width="20" height="5" rx="1" fill="#1e293b"/>
-            <circle cx="20" cy="27" r="5" fill="#0f172a"/>
-            <circle cx="20" cy="27" r="2" fill="#cbd5e1"/>
-            <circle cx="60" cy="27" r="5" fill="#0f172a"/>
-            <circle cx="60" cy="27" r="2" fill="#cbd5e1"/>
-            <rect x="3" y="15" width="4" height="5" rx="1" fill="#fef08a"/>
+        <!-- Animated Traffic Cars Moving Top to Bottom -->
+        <div class="traffic-car" id="carDown1" style="left: 144px; animation-duration: 3.4s; animation-delay: 0s;">
+          <svg viewBox="0 0 36 72" width="36" height="68" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="6" width="22" height="60" rx="7" fill="#ef4444"/>
+            <path d="M9 22 L12 14 L24 14 L27 22 Z" fill="#fca5a5"/>
+            <rect x="11" y="25" width="14" height="22" rx="3" fill="#1e293b"/>
+            <rect x="3" y="14" width="4" height="10" rx="2" fill="#0f172a"/>
+            <rect x="29" y="14" width="4" height="10" rx="2" fill="#0f172a"/>
+            <rect x="3" y="46" width="4" height="10" rx="2" fill="#0f172a"/>
+            <rect x="29" y="46" width="4" height="10" rx="2" fill="#0f172a"/>
+            <circle cx="11" cy="64" r="2.6" fill="#fef08a"/>
+            <circle cx="25" cy="64" r="2.6" fill="#fef08a"/>
           </svg>
         </div>
 
-        <div class="traffic-car rtl" id="carTop2" style="animation-duration: 7.2s; animation-delay: -3.2s;">
-          <svg viewBox="0 0 80 34" width="68" height="30" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="12" width="68" height="14" rx="5" fill="#3b82f6"/>
-            <path d="M18 12 L26 4 L52 4 L60 12 Z" fill="#93c5fd"/>
-            <rect x="28" y="6" width="20" height="5" rx="1" fill="#1e293b"/>
-            <circle cx="20" cy="27" r="5" fill="#0f172a"/>
-            <circle cx="20" cy="27" r="2" fill="#cbd5e1"/>
-            <circle cx="60" cy="27" r="5" fill="#0f172a"/>
-            <circle cx="60" cy="27" r="2" fill="#cbd5e1"/>
-            <rect x="3" y="15" width="4" height="5" rx="1" fill="#fef08a"/>
+        <div class="traffic-car" id="carDown2" style="left: 336px; animation-duration: 4.2s; animation-delay: -1.6s;">
+          <svg viewBox="0 0 36 72" width="36" height="68" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="6" width="22" height="60" rx="7" fill="#3b82f6"/>
+            <path d="M9 22 L12 14 L24 14 L27 22 Z" fill="#93c5fd"/>
+            <rect x="11" y="25" width="14" height="22" rx="3" fill="#1e293b"/>
+            <rect x="3" y="14" width="4" height="10" rx="2" fill="#0f172a"/>
+            <rect x="29" y="14" width="4" height="10" rx="2" fill="#0f172a"/>
+            <rect x="3" y="46" width="4" height="10" rx="2" fill="#0f172a"/>
+            <rect x="29" y="46" width="4" height="10" rx="2" fill="#0f172a"/>
+            <circle cx="11" cy="64" r="2.6" fill="#fef08a"/>
+            <circle cx="25" cy="64" r="2.6" fill="#fef08a"/>
           </svg>
         </div>
 
-        <div class="traffic-car ltr" id="carBottom1" style="animation-duration: 6.2s; animation-delay: -1.5s;">
-          <svg viewBox="0 0 80 34" width="68" height="30" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="12" width="68" height="14" rx="5" fill="#f59e0b"/>
-            <path d="M20 12 L28 4 L54 4 L62 12 Z" fill="#fde68a"/>
-            <rect x="30" y="6" width="20" height="5" rx="1" fill="#1e293b"/>
-            <circle cx="20" cy="27" r="5" fill="#0f172a"/>
-            <circle cx="20" cy="27" r="2" fill="#cbd5e1"/>
-            <circle cx="60" cy="27" r="5" fill="#0f172a"/>
-            <circle cx="60" cy="27" r="2" fill="#cbd5e1"/>
-            <rect x="73" y="15" width="4" height="5" rx="1" fill="#fef08a"/>
+        <div class="traffic-car" id="carDown3" style="left: 528px; animation-duration: 3.8s; animation-delay: -2.5s;">
+          <svg viewBox="0 0 36 72" width="36" height="68" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="6" width="22" height="60" rx="7" fill="#f59e0b"/>
+            <path d="M9 22 L12 14 L24 14 L27 22 Z" fill="#fde68a"/>
+            <rect x="11" y="25" width="14" height="22" rx="3" fill="#1e293b"/>
+            <rect x="3" y="14" width="4" height="10" rx="2" fill="#0f172a"/>
+            <rect x="29" y="14" width="4" height="10" rx="2" fill="#0f172a"/>
+            <rect x="3" y="46" width="4" height="10" rx="2" fill="#0f172a"/>
+            <rect x="29" y="46" width="4" height="10" rx="2" fill="#0f172a"/>
+            <circle cx="11" cy="64" r="2.6" fill="#fef08a"/>
+            <circle cx="25" cy="64" r="2.6" fill="#fef08a"/>
           </svg>
         </div>
 
-        <div class="traffic-car ltr" id="carBottom2" style="animation-duration: 8.4s; animation-delay: -4.6s;">
-          <svg viewBox="0 0 80 34" width="68" height="30" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="12" width="68" height="14" rx="5" fill="#a855f7"/>
-            <path d="M20 12 L28 4 L54 4 L62 12 Z" fill="#e9d5ff"/>
-            <rect x="30" y="6" width="20" height="5" rx="1" fill="#1e293b"/>
-            <circle cx="20" cy="27" r="5" fill="#0f172a"/>
-            <circle cx="20" cy="27" r="2" fill="#cbd5e1"/>
-            <circle cx="60" cy="27" r="5" fill="#0f172a"/>
-            <circle cx="60" cy="27" r="2" fill="#cbd5e1"/>
-            <rect x="73" y="15" width="4" height="5" rx="1" fill="#fef08a"/>
+        <div class="traffic-car" id="carDown4" style="left: 720px; animation-duration: 4.6s; animation-delay: -0.9s;">
+          <svg viewBox="0 0 36 72" width="36" height="68" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="6" width="22" height="60" rx="7" fill="#a855f7"/>
+            <path d="M9 22 L12 14 L24 14 L27 22 Z" fill="#e9d5ff"/>
+            <rect x="11" y="25" width="14" height="22" rx="3" fill="#1e293b"/>
+            <rect x="3" y="14" width="4" height="10" rx="2" fill="#0f172a"/>
+            <rect x="29" y="14" width="4" height="10" rx="2" fill="#0f172a"/>
+            <rect x="3" y="46" width="4" height="10" rx="2" fill="#0f172a"/>
+            <rect x="29" y="46" width="4" height="10" rx="2" fill="#0f172a"/>
+            <circle cx="11" cy="64" r="2.6" fill="#fef08a"/>
+            <circle cx="25" cy="64" r="2.6" fill="#fef08a"/>
           </svg>
         </div>
 
@@ -957,7 +947,7 @@
         <li>Advance one tile at a time by tapping the active glowing tile or pressing <strong>STEP</strong>.</li>
         <li>Safe tiles advance the chicken, increase the multiplier, and unlock <strong>CASH OUT</strong>.</li>
         <li>Payout includes your returned stake: <code>round(Stake × Current Multiplier)</code>.</li>
-        <li>Danger tiles bring a car crash and end the round immediately, forfeiting the round stake.</li>
+        <li>Danger tiles bring a car from above and end the round immediately, forfeiting the round stake.</li>
         <li>Reaching the end of the road automatically cashes out the final multiplier.</li>
       </ul>
       <button type="button" class="btn-primary-link" id="closeRulesBtn" style="width:100%;">Close</button>
@@ -1042,10 +1032,10 @@
       outcomeBanner: document.getElementById("outcomeBanner"),
       roadTrack: document.getElementById("roadTrack"),
       chickenSprite: document.getElementById("chickenSprite"),
-      carTop1: document.getElementById("carTop1"),
-      carTop2: document.getElementById("carTop2"),
-      carBottom1: document.getElementById("carBottom1"),
-      carBottom2: document.getElementById("carBottom2"),
+      carDown1: document.getElementById("carDown1"),
+      carDown2: document.getElementById("carDown2"),
+      carDown3: document.getElementById("carDown3"),
+      carDown4: document.getElementById("carDown4"),
       stakeBoundsLabel: document.getElementById("stakeBoundsLabel"),
       stakeInput: document.getElementById("stakeInput"),
       minusStakeBtn: document.getElementById("minusStakeBtn"),
@@ -1284,7 +1274,7 @@
     }
 
     // =========================================================================
-    // 6. ROAD, TRAFFIC CARS & CHICKEN RENDERING
+    // 6. ROAD, TOP-TO-BOTTOM TRAFFIC CARS & CHICKEN RENDERING
     // =========================================================================
     function renderRoad() {
       const cols = dom.roadTrack.querySelectorAll(".tile-column");
@@ -1365,29 +1355,33 @@
 
     function triggerCrashCarAtStep(stepIndex) {
       const centerX = stepIndex * GAME_CONFIG.laneWidth + GAME_CONFIG.laneWidth / 2;
-      const car = dom.carBottom1;
-      car.classList.remove("ltr", "rtl");
+      const car = dom.carDown1;
       car.classList.add("crash-car");
-      car.style.left = `${centerX + 55}px`;
-      car.style.transform = "translateX(-50%)";
+      car.style.left = `${centerX}px`;
+      car.style.top = "-80px";
+      car.style.transform = "translate(-50%, 0)";
+
+      const targetTop = Math.max(20, dom.roadTrack.clientHeight - 102);
       requestAnimationFrame(() => {
-        car.style.left = `${centerX}px`;
+        car.style.top = `${targetTop}px`;
       });
     }
 
     function resetTrafficCars() {
       const cars = [
-        { el: dom.carTop1, dir: "rtl", dur: "5.5s", delay: "0s" },
-        { el: dom.carTop2, dir: "rtl", dur: "7.2s", delay: "-3.2s" },
-        { el: dom.carBottom1, dir: "ltr", dur: "6.2s", delay: "-1.5s" },
-        { el: dom.carBottom2, dir: "ltr", dur: "8.4s", delay: "-4.6s" }
+        { el: dom.carDown1, left: "144px", dur: "3.4s", delay: "0s" },
+        { el: dom.carDown2, left: "336px", dur: "4.2s", delay: "-1.6s" },
+        { el: dom.carDown3, left: "528px", dur: "3.8s", delay: "-2.5s" },
+        { el: dom.carDown4, left: "720px", dur: "4.6s", delay: "-0.9s" }
       ];
       cars.forEach((c) => {
-        c.el.classList.remove("crash-car", "ltr", "rtl");
-        c.el.style.left = "";
-        c.el.style.transform = "";
+        c.el.classList.remove("crash-car");
+        c.el.style.top = "-75px";
+        c.el.style.left = c.left;
+        c.el.style.transform = "translateX(-50%)";
         void c.el.offsetWidth;
-        c.el.classList.add(c.dir);
+        c.el.style.transform = "";
+        c.el.style.top = "";
         c.el.style.animationDuration = c.dur;
         c.el.style.animationDelay = c.delay;
       });
