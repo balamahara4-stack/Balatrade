@@ -1,0 +1,806 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#078fbd">
+<title>BALATRADE Frog</title>
+
+<style>
+*{box-sizing:border-box}
+html,body{
+ margin:0;width:100%;height:100%;
+ overflow:hidden;
+ font-family:Arial,sans-serif;
+ background:#0799c6;color:#fff;
+ touch-action:manipulation;
+}
+header{
+ height:58px;background:#fff;color:#222;
+ display:flex;align-items:center;gap:12px;
+ padding:0 15px;font-weight:900;font-size:20px;
+}
+.back{font-size:30px;cursor:pointer}
+main{
+ height:calc(100dvh - 58px);
+ max-width:600px;margin:auto;
+ padding:10px 12px 12px;
+ display:flex;flex-direction:column;
+ overflow:hidden;
+ background:linear-gradient(#078fbd,#12b4d4);
+}
+.wood{
+ background:linear-gradient(#f7d093,#c18743,#9a5c27);
+ border:5px solid #77451e;border-radius:17px;
+ box-shadow:0 4px 0 #075c7a,inset 0 2px 5px #fff8;
+ color:#62350e;text-align:center;font-weight:900;
+}
+.title{
+ min-height:56px;flex-shrink:0;
+ display:flex;align-items:center;justify-content:center;
+ font-size:clamp(23px,6vw,34px);
+ padding:7px;margin-bottom:5px;
+}
+.multiplier{
+ flex-shrink:0;text-align:center;
+ font-size:clamp(32px,9vw,46px);
+ font-weight:900;text-shadow:0 3px 5px #00516b;
+ line-height:1.05;margin:4px 0;
+}
+.message{
+ flex-shrink:0;text-align:center;
+ min-height:35px;font-size:13px;
+ font-weight:bold;display:flex;
+ align-items:center;justify-content:center;
+ padding:3px;line-height:1.3;
+}
+.arena{
+ flex:1;min-height:0;
+ position:relative;overflow:hidden;
+ border-radius:18px;
+ border:2px solid #48c8e6;
+ background:
+  radial-gradient(ellipse at 50% 100%,#0b795e 0,#075c57 35%,#06475a 75%);
+ box-shadow:inset 0 0 25px #002d4566;
+}
+.decor{
+ position:absolute;bottom:0;width:100%;height:22%;
+ background:linear-gradient(#187d4c,#075b3b);
+ opacity:.8;
+}
+.pad{
+ position:absolute;width:17%;aspect-ratio:1;
+ border-radius:50%;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 30% 25%,#a8f35e,#55bd27 65%,#287c24);
+ border:3px solid #287c37;
+ box-shadow:inset 0 -5px 0 #216c27,0 4px 5px #002d3b55;
+ font-size:clamp(21px,6vw,36px);
+ transform:translate(-50%,-50%);
+ cursor:pointer;padding:0;
+}
+.pad:disabled{cursor:default}
+.pad.safe{
+ background:radial-gradient(circle at 30% 25%,#b1ffb0,#27b85c 70%);
+ border-color:#167843;
+}
+.pad.danger{
+ background:radial-gradient(circle at 30% 25%,#ffb0b7,#b8324d 70%);
+ border-color:#762b3d;
+}
+.pad.active{
+ outline:3px solid #fff8;
+ outline-offset:2px;
+}
+.pad.reveal{animation:pop .22s ease}
+@keyframes pop{
+ 0%{transform:translate(-50%,-50%) scale(.7)}
+ 70%{transform:translate(-50%,-50%) scale(1.15)}
+ 100%{transform:translate(-50%,-50%) scale(1)}
+}
+.frog{
+ position:absolute;z-index:5;
+ font-size:clamp(42px,12vw,66px);
+ left:50%;top:88%;
+ transform:translate(-50%,-50%);
+ filter:drop-shadow(0 5px 4px #002d4a66);
+ transition:left .4s ease,top .4s ease;
+ pointer-events:none;
+}
+.frog.jumping{animation:frogjump .4s ease}
+@keyframes frogjump{
+ 0%{margin-top:0;transform:translate(-50%,-50%) scale(1)}
+ 40%{margin-top:-38px;transform:translate(-50%,-50%) scale(1.12)}
+ 75%{margin-top:-10px;transform:translate(-50%,-50%) scale(.96)}
+ 100%{margin-top:0;transform:translate(-50%,-50%) scale(1)}
+}
+.feedback{
+ position:absolute;z-index:20;
+ top:35%;left:50%;
+ transform:translate(-50%,-50%) scale(.7);
+ font-size:clamp(35px,10vw,58px);
+ font-weight:1000;text-align:center;
+ white-space:nowrap;opacity:0;
+ pointer-events:none;
+ text-shadow:0 4px 12px #002b3d;
+ transition:opacity .2s,transform .2s;
+}
+.feedback.show{
+ opacity:1;transform:translate(-50%,-50%) scale(1);
+}
+.feedback.good{color:#4dff91}
+.feedback.bad{color:#ff4d62}
+.stats{
+ flex-shrink:0;margin-top:7px;
+ background:linear-gradient(#75451d,#4c2b14);
+ border:4px solid #a66b31;border-radius:15px;
+ box-shadow:0 4px 0 #075a78;
+ padding:8px;display:flex;align-items:center;
+ justify-content:space-around;font-weight:900;
+}
+.points{
+ color:#fff;background:#d9a360;
+ border:2px solid #865324;border-radius:8px;
+ padding:8px 12px;min-width:90px;text-align:center;
+}
+.controls{
+ flex-shrink:0;display:grid;
+ grid-template-columns:1fr 1.6fr 1fr;
+ gap:8px;margin-top:10px;
+}
+.btn{
+ min-height:54px;border:4px solid #75451e;
+ border-radius:15px;color:#fff;font-size:20px;
+ font-weight:900;box-shadow:0 4px 0 #075b7a;
+ cursor:pointer;
+}
+.orange{background:linear-gradient(#ffbd39,#e97900)}
+.green{background:linear-gradient(#8ef338,#48b600);font-size:30px}
+.btn:disabled{opacity:.55;filter:grayscale(.4)}
+.bet{
+ flex-shrink:0;margin-top:9px;padding:8px 10px;
+ background:#075d80;border:1px solid #55d2ed;border-radius:12px;
+}
+.betlabel{text-align:center;font-size:12px;font-weight:bold;margin-bottom:6px}
+.amountrow{display:flex;gap:7px}
+.amountrow button{
+ width:38px;border:0;border-radius:8px;
+ background:#174b64;color:#fff;font-size:22px;
+}
+#stake{
+ min-width:0;flex:1;text-align:center;
+ font-size:18px;font-weight:bold;border:2px solid #75451e;
+ border-radius:8px;
+}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.quick button{
+ padding:6px 2px;border:1px solid #ffffff55;
+ border-radius:7px;background:#164f6b;color:white;font-weight:bold;
+}
+.note{
+ flex-shrink:0;text-align:center;font-size:10px;
+ margin-top:7px;color:#e0f8ff;
+}
+@media(max-height:700px){
+ header{height:50px}
+ main{height:calc(100dvh - 50px);padding:6px 9px}
+ .title{min-height:43px;margin-bottom:2px}
+ .multiplier{margin:2px 0}
+ .message{min-height:27px;font-size:12px}
+ .stats{padding:5px;margin-top:5px}
+ .controls{margin-top:7px}
+ .btn{min-height:45px}
+ .bet{margin-top:6px;padding:6px}
+ .quick button{padding:4px}
+ .note{margin-top:4px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <span class="back" onclick="location.href='index.html'">‹</span>
+ BALATRADE FROG
+</header>
+
+<main>
+ <div class="wood title" id="title">Place a bet</div>
+ <div class="multiplier" id="multiplier">× 1.00</div>
+ <div class="message" id="message">Stake छान्नुहोस् र Play थिच्नुहोस्।</div>
+
+ <section class="arena" id="arena">
+  <div class="decor"></div>
+  <div class="frog" id="frog">🐸</div>
+ </section>
+
+ <div class="stats">
+  <span>COIN BALANCE</span>
+  <div class="points" id="points">Loading...</div>
+ </div>
+
+ <div class="controls">
+  <button class="btn orange" id="cashBtn" disabled>CASH</button>
+  <button class="btn green" id="playBtn" disabled>▶ PLAY</button>
+  <button class="btn orange" id="infoBtn">ⓘ</button>
+ </div>
+
+ <div class="bet">
+  <div class="betlabel">BET COINS</div>
+  <div class="amountrow">
+   <button id="minus">−</button>
+   <input id="stake" type="number" min="1" value="30" inputmode="numeric">
+   <button id="plus">+</button>
+  </div>
+  <div class="quick">
+   <button data-v="10">10</button>
+   <button data-v="30">30</button>
+   <button data-v="50">50</button>
+   <button data-v="100">100</button>
+  </div>
+ </div>
+
+ <div class="note">Coin balance · Firebase wallet</div>
+</main>
+
+<!-- Firebase compat SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<script>
+"use strict";
+
+/* Same Firebase project as your Plane Crash game */
+const firebaseConfig = {
+ apiKey:"AIzaSyCxADbw9ZmSHzfoNdt2eJLqBjYFaj3xJ7w",
+ authDomain:"trading-ca98c.firebaseapp.com",
+ projectId:"trading-ca98c",
+ storageBucket:"trading-ca98c.firebasestorage.app",
+ messagingSenderId:"62562061669",
+ appId:"1:62062061669:web:0e6763b05e6ebb6aa3658c",
+ measurementId:"G-945BEYMN47"
+};
+
+if(!firebase.apps.length){
+ firebase.initializeApp(firebaseConfig);
+}
+
+const auth=firebase.auth();
+const db=firebase.firestore();
+
+const MAX_STAGES=12;
+const PADS=5;
+
+const arena=document.getElementById("arena");
+const frog=document.getElementById("frog");
+const title=document.getElementById("title");
+const message=document.getElementById("message");
+const multiplierEl=document.getElementById("multiplier");
+const pointsEl=document.getElementById("points");
+const playBtn=document.getElementById("playBtn");
+const cashBtn=document.getElementById("cashBtn");
+const stakeInput=document.getElementById("stake");
+
+let currentUser=null;
+let walletLoaded=false;
+let walletBusy=false;
+let points=0;
+let stake=30;
+let roundStake=0;
+let phase="ready";
+let stage=0;
+let multiplier=1;
+let rowTypes=[];
+let inputLock=false;
+let activePads=[];
+let currentRow=1;
+let feedbackTimer=null;
+let cashoutBusy=false;
+let roundId=0;
+
+const feedback=document.createElement("div");
+feedback.className="feedback";
+arena.appendChild(feedback);
+
+function fmt(n){
+ return Number(n).toLocaleString("en-IN",{maximumFractionDigits:2});
+}
+function updatePoints(){
+ pointsEl.textContent=walletLoaded?fmt(points):"—";
+}
+function readStake(){
+ let n=Math.floor(Number(stakeInput.value));
+ if(!Number.isFinite(n)||n<1)n=1;
+ stake=n;
+ stakeInput.value=n;
+ return n;
+}
+
+/* Firebase wallet reference */
+function walletRef(){
+ if(!currentUser)throw new Error("Login आवश्यक छ");
+ return db.collection("wallets").doc(currentUser.uid);
+}
+
+/* Read actual realBalance coin field */
+async function loadWallet(user){
+ currentUser=user;
+ walletLoaded=false;
+ playBtn.disabled=true;
+ cashBtn.disabled=true;
+ pointsEl.textContent="Loading...";
+ message.textContent="Firebase wallet load हुँदैछ...";
+
+ try{
+  const ref=db.collection("wallets").doc(user.uid);
+  const snap=await ref.get();
+
+  if(!snap.exists){
+   /*
+    Wallet document नहुँदा खाली wallet बनाइन्छ।
+    कुनै realBalance coin स्वतः mint/credit गरिएको छैन।
+   */
+   await ref.set({
+    realBalance:0,
+    demoBalance:0,
+    email:user.email||"",
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+   points=0;
+  }else{
+   const data=snap.data()||{};
+   points=Number(data.realBalance||0);
+   if(!Number.isFinite(points)||points<0)points=0;
+  }
+
+  walletLoaded=true;
+  updatePoints();
+  message.textContent="Stake छान्नुहोस् र Play थिच्नुहोस्।";
+  playBtn.disabled=false;
+ }catch(err){
+  console.error("Wallet load error:",err);
+  pointsEl.textContent="Error";
+  message.textContent="Wallet load भएन: "+(err.message||"Firestore error");
+  playBtn.disabled=true;
+ }
+}
+
+/* Transaction: stake is deducted from realBalance coin field */
+async function deductStake(amount){
+ const ref=walletRef();
+
+ return await db.runTransaction(async transaction=>{
+  const snap=await transaction.get(ref);
+
+  if(!snap.exists){
+   throw new Error("Wallet document भेटिएन।");
+  }
+
+  const data=snap.data()||{};
+  const balance=Number(data.realBalance||0);
+
+  if(!Number.isFinite(balance)||balance<amount){
+   throw new Error("पर्याप्त coin छैन।");
+  }
+
+  const newBalance=balance-amount;
+  transaction.update(ref,{realBalance:newBalance});
+  return newBalance;
+ });
+}
+
+/* Transaction: winnings credited into realBalance */
+async function creditWinnings(amount){
+ const ref=walletRef();
+
+ return await db.runTransaction(async transaction=>{
+  const snap=await transaction.get(ref);
+
+  if(!snap.exists){
+   throw new Error("Wallet document भेटिएन।");
+  }
+
+  const data=snap.data()||{};
+  const balance=Number(data.realBalance||0);
+
+  if(!Number.isFinite(balance)||balance<0){
+   throw new Error("Wallet balance invalid छ।");
+  }
+
+  const newBalance=balance+amount;
+  transaction.update(ref,{realBalance:newBalance});
+  return newBalance;
+ });
+}
+
+/* Controls */
+document.getElementById("minus").onclick=()=>{
+ stakeInput.value=Math.max(1,readStake()-1);
+ readStake();
+};
+document.getElementById("plus").onclick=()=>{
+ stakeInput.value=readStake()+1;
+ readStake();
+};
+stakeInput.addEventListener("change",readStake);
+
+document.querySelectorAll("[data-v]").forEach(b=>{
+ b.onclick=()=>{
+  stakeInput.value=b.dataset.v;
+  readStake();
+ };
+});
+
+function safeCount(s){
+ if(s===1)return 3;
+ if(s===2)return 2;
+ if(s===3)return 2;
+ if(s===4)return 1;
+ return 1;
+}
+
+function shuffle(a){
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+function generateTypes(s){
+ const safe=safeCount(s);
+ return shuffle([
+  ...Array(safe).fill("safe"),
+  ...Array(PADS-safe).fill("danger")
+ ]);
+}
+function multiplierFor(s){
+ const values=[1.30,1.80,2.55,3.75,5.60,8.40,12.60,19,28.5,43,64.5,96];
+ return values[Math.min(s-1,values.length-1)];
+}
+
+const rowLayouts=[
+ [15,32,49,66,83],
+ [17,32,49,66,81],
+ [15,32,49,66,83],
+ [17,32,49,66,81]
+];
+
+function padY(rowIndex){
+ const h=arena.clientHeight;
+ const fractions=[.76,.58,.40,.22];
+ return Math.max(45,Math.min(h-35,(h-30)*fractions[rowIndex%4]+15));
+}
+
+function clearPads(){
+ arena.querySelectorAll(".pad").forEach(p=>p.remove());
+ activePads=[];
+}
+function hideFeedback(){
+ feedback.classList.remove("show","good","bad");
+ if(feedbackTimer)clearTimeout(feedbackTimer);
+}
+function showFeedback(text,good){
+ hideFeedback();
+ feedback.textContent=text;
+ feedback.classList.add(good?"good":"bad");
+ feedback.classList.add("show");
+}
+function makePads(stageNumber,types){
+ clearPads();
+ rowTypes=types.slice();
+ currentRow=stageNumber;
+
+ const layout=rowLayouts[(stageNumber-1)%rowLayouts.length];
+ const y=padY((stageNumber-1)%4);
+
+ types.forEach((type,i)=>{
+  const pad=document.createElement("button");
+  pad.type="button";
+  pad.className="pad";
+  pad.textContent="🍃";
+  pad.dataset.type=type;
+  pad.dataset.index=i;
+  pad.style.left=layout[i]+"%";
+  pad.style.top=y+"px";
+  pad.setAttribute("aria-label","Leaf "+(i+1));
+
+  pad.addEventListener("click",()=>{
+   choosePad(pad,type,i,stageNumber);
+  });
+
+  arena.appendChild(pad);
+  activePads.push(pad);
+ });
+}
+function resetFrog(){
+ frog.style.left="50%";
+ frog.style.top="88%";
+ frog.style.marginTop="0";
+ frog.classList.remove("jumping");
+}
+function animateJump(pad){
+ return new Promise(resolve=>{
+  const arenaRect=arena.getBoundingClientRect();
+  const padRect=pad.getBoundingClientRect();
+
+  const x=padRect.left+padRect.width/2-arenaRect.left;
+  const y=padRect.top+padRect.height/2-arenaRect.top;
+
+  frog.style.left=x+"px";
+  frog.style.top=y+"px";
+
+  frog.classList.remove("jumping");
+  void frog.offsetWidth;
+  frog.classList.add("jumping");
+
+  setTimeout(()=>{
+   frog.classList.remove("jumping");
+   resolve();
+  },400);
+ });
+}
+function disablePads(){
+ activePads.forEach(p=>p.disabled=true);
+}
+function revealRow(){
+ activePads.forEach(p=>{
+  p.disabled=true;
+  if(p.dataset.type==="safe"){
+   p.classList.add("safe");
+   p.textContent="✓";
+  }else{
+   p.classList.add("danger");
+   p.textContent="✕";
+  }
+ });
+}
+
+/* Start: atomically deduct bet first */
+async function startGame(){
+ if(phase==="playing"||walletBusy||!walletLoaded||!currentUser)return;
+
+ readStake();
+
+ if(stake>points){
+  message.textContent="पर्याप्त coin छैन।";
+  return;
+ }
+
+ walletBusy=true;
+ playBtn.disabled=true;
+ cashBtn.disabled=true;
+ message.textContent="Stake wallet बाट काटिँदैछ...";
+
+ try{
+  const newBalance=await deductStake(stake);
+  points=newBalance;
+  updatePoints();
+
+  roundStake=stake;
+  stage=0;
+  multiplier=1;
+  phase="playing";
+  inputLock=false;
+  cashoutBusy=false;
+  roundId++;
+
+  resetFrog();
+  hideFeedback();
+
+  title.textContent="Choose a safe pad";
+  multiplierEl.textContent="× 1.00";
+  message.textContent="पहिलो पात छान्नुहोस्।";
+
+  playBtn.disabled=true;
+  playBtn.textContent="PLAYING";
+  cashBtn.disabled=true;
+
+  makePads(1,generateTypes(1));
+ }catch(err){
+  console.error("Stake deduction failed:",err);
+  message.textContent=err.message||"Stake काट्न सकिएन।";
+  playBtn.disabled=false;
+  playBtn.textContent="▶ PLAY";
+ }finally{
+  walletBusy=false;
+ }
+}
+
+async function choosePad(pad,type,index,rowNumber){
+ if(phase!=="playing"||inputLock||walletBusy)return;
+ if(rowNumber!==stage+1)return;
+
+ inputLock=true;
+ disablePads();
+
+ await animateJump(pad);
+ pad.classList.add("reveal");
+
+ if(type==="danger"){
+  pad.classList.add("danger");
+  pad.textContent="❌";
+  showFeedback("❌ WRONG!",false);
+  revealRow();
+
+  phase="lost";
+  title.textContent="ROUND LOST";
+  message.textContent="खतरनाक Leaf! Stake coin हरायो।";
+
+  playBtn.disabled=false;
+  playBtn.textContent="↻ AGAIN";
+  cashBtn.disabled=true;
+  inputLock=false;
+  return;
+ }
+
+ pad.classList.add("safe");
+ pad.textContent="✅";
+ showFeedback("✅ SAFE!",true);
+
+ stage++;
+ multiplier=multiplierFor(stage);
+ multiplierEl.textContent="× "+multiplier.toFixed(2);
+
+ title.textContent="SAFE! Keep Going";
+ message.textContent="Stage "+stage+" सुरक्षित भयो। Cash वा अगाडि बढ्नुहोस्।";
+ cashBtn.disabled=false;
+
+ if(stage>=MAX_STAGES){
+  await cashOut(true);
+  inputLock=false;
+  return;
+ }
+
+ const oldLeft=frog.style.left;
+ const oldTop=frog.style.top;
+
+ setTimeout(()=>{
+  if(phase!=="playing")return;
+
+  makePads(stage+1,generateTypes(stage+1));
+
+  frog.style.left=oldLeft;
+  frog.style.top=oldTop;
+
+  inputLock=false;
+ },650);
+}
+
+/* Cashout: winnings credited exactly once using transaction */
+async function cashOut(auto=false){
+ if(phase!=="playing"||stage<1||cashoutBusy||walletBusy)return;
+
+ cashoutBusy=true;
+ walletBusy=true;
+ cashBtn.disabled=true;
+ playBtn.disabled=true;
+ inputLock=true;
+
+ const award=Math.floor(roundStake*multiplier*100)/100;
+
+ try{
+  const newBalance=await creditWinnings(award);
+  points=newBalance;
+  updatePoints();
+
+  phase="cashed";
+  revealRow();
+  showFeedback("💰 CASHED!",true);
+
+  title.textContent="CASHED OUT!";
+  message.textContent="+"+fmt(award)+" coin सुरक्षित भयो।";
+
+  if(auto){
+   message.textContent="सबै चरण पूरा! "+fmt(award)+" coin प्राप्त।";
+  }
+
+  playBtn.disabled=false;
+  playBtn.textContent="↻ AGAIN";
+ }catch(err){
+  console.error("Cashout failed:",err);
+  message.textContent="Cashout failed: "+(err.message||"Firestore error");
+  cashBtn.disabled=false;
+  playBtn.disabled=true;
+ }finally{
+  walletBusy=false;
+  cashoutBusy=false;
+  inputLock=false;
+ }
+}
+
+cashBtn.onclick=()=>cashOut(false);
+
+function initialPreview(){
+ clearPads();
+ const positions=[15,32,49,66,83];
+ const y=padY(0);
+
+ positions.forEach(x=>{
+  const p=document.createElement("div");
+  p.className="pad";
+  p.textContent="🍃";
+  p.style.left=x+"%";
+  p.style.top=y+"px";
+  p.style.opacity=".85";
+  p.style.pointerEvents="none";
+  arena.appendChild(p);
+ });
+}
+
+function resetGame(){
+ if(walletBusy)return;
+
+ phase="ready";
+ stage=0;
+ multiplier=1;
+ inputLock=false;
+ roundStake=0;
+
+ clearPads();
+ hideFeedback();
+ resetFrog();
+
+ title.textContent="Place a bet";
+ multiplierEl.textContent="× 1.00";
+ message.textContent=walletLoaded?
+  "Stake छान्नुहोस् र Play थिच्नुहोस्।":
+  "Firebase login/wallet पर्खँदै...";
+
+ playBtn.disabled=!walletLoaded;
+ playBtn.textContent="▶ PLAY";
+ cashBtn.disabled=true;
+
+ initialPreview();
+}
+
+playBtn.onclick=()=>{
+ if(phase==="ready")startGame();
+ else resetGame();
+};
+
+document.getElementById("infoBtn").onclick=()=>{
+ alert(
+  "BALATRADE Frog\n\n"+
+  "Stage 1: 3 safe / 2 danger\n"+
+  "Stage 2: 2 safe / 3 danger\n"+
+  "Safe Leaf मा jump गर्दा multiplier बढ्छ।\n"+
+  "Cashout गर्दा जितेको coin Firebase realBalance मा थपिन्छ।\n"+
+  "यो game client-side random gameplay हो।"
+ );
+};
+
+/* Preserve current pad pattern on resize */
+window.addEventListener("resize",()=>{
+ if(phase==="playing"&&activePads.length){
+  const savedTypes=rowTypes.slice();
+  makePads(currentRow,savedTypes);
+ }
+});
+
+/* Firebase Auth: user must already be logged in through index.html */
+auth.onAuthStateChanged(async user=>{
+ if(!user){
+  currentUser=null;
+  walletLoaded=false;
+  pointsEl.textContent="Login";
+  playBtn.disabled=true;
+  cashBtn.disabled=true;
+  message.textContent="पहिले index.html बाट login गर्नुहोस्।";
+  return;
+ }
+
+ if(currentUser&&currentUser.uid!==user.uid){
+  resetGame();
+ }
+
+ await loadWallet(user);
+ resetGame();
+});
+
+readStake();
+resetFrog();
+initialPreview();
+</script>
+</body>
+</html>
