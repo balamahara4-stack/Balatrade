@@ -873,7 +873,7 @@
 
   <script>
     // =========================================================================
-    // 1. EXISTING FIREBASE CONFIGURATION & SAFE INITIALIZATION
+    // 1. FIREBASE CONFIGURATION (index.html) & SAFE INITIALIZATION
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyCxADbw9ZmSHzfoNdt2eJLqBjYFaj3xJ7w",
@@ -964,7 +964,9 @@
       lockTitle: document.getElementById("lockTitle"),
       lockMessage: document.getElementById("lockMessage"),
       retrySyncBtn: document.getElementById("retrySyncBtn"),
-      rulesModal: document.getElementById("rulesModal")
+      rulesModal: document.getElementById("rulesModal"),
+      openRulesBtn: document.getElementById("openRulesBtn"),
+      closeRulesBtn: document.getElementById("closeRulesBtn")
     };
 
     // =========================================================================
@@ -1068,22 +1070,25 @@
 
       const walletRef = db.collection("wallets").doc(uid);
       state.walletUnsubscribe = walletRef.onSnapshot(
-        (snapshot) => {
+        async (snapshot) => {
           if (!snapshot.exists) {
-            state.walletExists = false;
-            state.realBalance = null;
-            dom.walletBalanceText.textContent = "--";
-            setTxStatus("Wallet missing");
-            if (state.roundState === ROUND_STATES.READY || state.roundState === ROUND_STATES.ERROR) {
+            try {
+              await walletRef.set({ realBalance: 0 }, { merge: true });
+              return;
+            } catch (createErr) {
+              state.walletExists = false;
+              state.realBalance = null;
+              dom.walletBalanceText.textContent = "--";
+              setTxStatus("Wallet missing");
               state.roundState = ROUND_STATES.ERROR;
+              showLockScreen(
+                "Wallet Not Found",
+                `No wallet document exists at wallets/${uid}. Please open index.html first so your wallet is initialized.`,
+                true
+              );
+              syncUI();
+              return;
             }
-            showLockScreen(
-              "Wallet Not Found",
-              `No wallet document exists at wallets/${uid}. Please open index.html first so your wallet is initialized.`,
-              true
-            );
-            syncUI();
-            return;
           }
 
           const data = snapshot.data() || {};
@@ -1341,7 +1346,7 @@
             throw new Error("Insufficient coin balance.");
           }
 
-          const nextBalance = Math.round((currentBal - stakeToDeduct) * 100) / 100;
+          const nextBalance = Math.floor(currentBal) - stakeToDeduct;
           if (nextBalance < 0) {
             throw new Error("Balance cannot be negative");
           }
@@ -1489,7 +1494,7 @@
             return currentBal;
           }
 
-          const updatedBal = Math.round((currentBal + payoutAmount) * 100) / 100;
+          const updatedBal = Math.floor(currentBal) + payoutAmount;
           if (updatedBal < 0) {
             throw new Error("Negative balance prevented");
           }
