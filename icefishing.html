@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -374,11 +373,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
    </div>
 
    <div class="multiplier-grid">
-    <div class="multiplier m-red">HUGE REDS<strong>50x · 20x · 130x</strong></div>
-    <div class="multiplier m-orange">BIG ORANGES<strong>24x · 102x · 22x</strong></div>
-    <div class="multiplier m-blue">LIL BLUES<strong>126x · 40x</strong></div>
-    <div class="multiplier m-ice">ICE LEFT<strong>2x</strong></div>
-    <div class="multiplier m-ice">ICE RIGHT<strong>2x</strong></div>
+    <div class="multiplier m-red">HUGE REDS<strong>2x · 3x · 4x</strong></div>
+    <div class="multiplier m-orange">BIG ORANGES<strong>2x · 3x · 1x</strong></div>
+    <div class="multiplier m-blue">LIL BLUES<strong>3x · 4x</strong></div>
+    <div class="multiplier m-ice">ICE LEFT<strong>4x</strong></div>
+    <div class="multiplier m-ice">ICE RIGHT<strong>4x</strong></div>
     <div class="multiplier m-ice">ROUND<strong id="roundDisplay">1</strong></div>
    </div>
 
@@ -393,7 +392,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
    <div class="bet-grid">
     <div class="bet-card ice-left" data-bet="left">
-     <div class="bet-head">❄️ ICE LEFT <span class="multiplier">2x</span></div>
+     <div class="bet-head">❄️ ICE LEFT <span class="multiplier">4x</span></div>
      <div class="bet-controls">
       <button data-change="-1" data-key="left">−</button>
       <div class="bet-amount" id="amount-left">Rs.0</div>
@@ -402,7 +401,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
     </div>
 
     <div class="bet-card ice-right" data-bet="right">
-     <div class="bet-head">🧊 ICE RIGHT <span class="multiplier">2x</span></div>
+     <div class="bet-head">🧊 ICE RIGHT <span class="multiplier">4x</span></div>
      <div class="bet-controls">
       <button data-change="-1" data-key="right">−</button>
       <div class="bet-amount" id="amount-right">Rs.0</div>
@@ -411,7 +410,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
     </div>
 
     <div class="bet-card red" data-bet="huge">
-     <div class="bet-head">🐡 HUGE REDS <span class="multiplier">20x-130x</span></div>
+     <div class="bet-head">🐡 HUGE REDS <span class="multiplier">2x-4x</span></div>
      <div class="bet-controls">
       <button data-change="-1" data-key="huge">−</button>
       <div class="bet-amount" id="amount-huge">Rs.0</div>
@@ -420,7 +419,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
     </div>
 
     <div class="bet-card orange" data-bet="orange">
-     <div class="bet-head">🐠 BIG ORANGES <span class="multiplier">22x-102x</span></div>
+     <div class="bet-head">🐠 BIG ORANGES <span class="multiplier">1x-3x</span></div>
      <div class="bet-controls">
       <button data-change="-1" data-key="orange">−</button>
       <div class="bet-amount" id="amount-orange">Rs.0</div>
@@ -429,7 +428,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
     </div>
 
     <div class="bet-card blue" data-bet="blue">
-     <div class="bet-head">🐟 LIL BLUES <span class="multiplier">40x-126x</span></div>
+     <div class="bet-head">🐟 LIL BLUES <span class="multiplier">3x-4x</span></div>
      <div class="bet-controls">
       <button data-change="-1" data-key="blue">−</button>
       <div class="bet-amount" id="amount-blue">Rs.0</div>
@@ -539,24 +538,24 @@ const MIN_BET = 20;
 const ROUND_SECONDS = 12;
 
 const zones = {
- huge:{label:"HUGE REDS",multipliers:[50,20,130]},
- orange:{label:"BIG ORANGES",multipliers:[24,102,22]},
- blue:{label:"LIL BLUES",multipliers:[126,40]},
- left:{label:"ICE LEFT",multipliers:[2]},
- right:{label:"ICE RIGHT",multipliers:[2]}
+ huge:{label:"HUGE REDS",multipliers:[2,3,4]},
+ orange:{label:"BIG ORANGES",multipliers:[2,3,1]},
+ blue:{label:"LIL BLUES",multipliers:[3,4]},
+ left:{label:"ICE LEFT",multipliers:[4]},
+ right:{label:"ICE RIGHT",multipliers:[4]}
 };
 
 const wheelSegments = [
- {zone:"huge",multiplier:50},
- {zone:"orange",multiplier:24},
- {zone:"blue",multiplier:126},
- {zone:"huge",multiplier:20},
- {zone:"orange",multiplier:102},
- {zone:"blue",multiplier:40},
- {zone:"huge",multiplier:130},
- {zone:"orange",multiplier:22},
- {zone:"left",multiplier:2},
- {zone:"right",multiplier:2}
+ {zone:"huge",multiplier:2},
+ {zone:"orange",multiplier:2},
+ {zone:"blue",multiplier:3},
+ {zone:"huge",multiplier:3},
+ {zone:"orange",multiplier:3},
+ {zone:"blue",multiplier:4},
+ {zone:"huge",multiplier:4},
+ {zone:"orange",multiplier:1},
+ {zone:"left",multiplier:4},
+ {zone:"right",multiplier:4}
 ];
 
 const wheelColors = [
