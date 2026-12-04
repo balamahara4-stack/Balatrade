@@ -373,7 +373,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
    </div>
 
    <div class="multiplier-grid">
-    <div class="multiplier m-red">HUGE REDS<strong>2x · 3x · 4x</strong></div>
+    <div class="multiplier m-red">HUGE REDS<strong>0x · 3x · 4x</strong></div>
     <div class="multiplier m-orange">BIG ORANGES<strong>2x · 3x · 1x</strong></div>
     <div class="multiplier m-blue">LIL BLUES<strong>3x · 4x</strong></div>
     <div class="multiplier m-ice">ICE LEFT<strong>4x</strong></div>
@@ -410,7 +410,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
     </div>
 
     <div class="bet-card red" data-bet="huge">
-     <div class="bet-head">🐡 HUGE REDS <span class="multiplier">2x-4x</span></div>
+     <div class="bet-head">🐡 HUGE REDS <span class="multiplier">0x-4x</span></div>
      <div class="bet-controls">
       <button data-change="-1" data-key="huge">−</button>
       <div class="bet-amount" id="amount-huge">Rs.0</div>
@@ -538,7 +538,7 @@ const MIN_BET = 20;
 const ROUND_SECONDS = 12;
 
 const zones = {
- huge:{label:"HUGE REDS",multipliers:[2,3,4]},
+ huge:{label:"HUGE REDS",multipliers:[0,3,4]},
  orange:{label:"BIG ORANGES",multipliers:[2,3,1]},
  blue:{label:"LIL BLUES",multipliers:[3,4]},
  left:{label:"ICE LEFT",multipliers:[4]},
@@ -546,7 +546,7 @@ const zones = {
 };
 
 const wheelSegments = [
- {zone:"huge",multiplier:2},
+ {zone:"huge",multiplier:0},
  {zone:"orange",multiplier:2},
  {zone:"blue",multiplier:3},
  {zone:"huge",multiplier:3},
